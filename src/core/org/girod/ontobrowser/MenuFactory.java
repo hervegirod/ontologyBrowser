@@ -161,6 +161,7 @@ public class MenuFactory extends AbstractMDIMenuFactory {
             openInYed();
          }
       };
+      updateYedActions();
 
       AbstractAction searchAction = new AbstractAction("Search", searchIcon) {
          @Override
@@ -313,10 +314,14 @@ public class MenuFactory extends AbstractMDIMenuFactory {
          panel.updateTreeSelectionMode();
       }
    }
+   
+   private void updateYedActions() {
+      openInYedAction.setEnabled(bconf.hasYedExeDirectory() && bconf.getYedExeDirectory() != null);
+   }
 
    @Override
    public void updateMenus() {
-      openInYedAction.setEnabled(bconf.hasYedExeDirectory() && bconf.getYedExeDirectory() != null);
+      updateYedActions();
    }
 
    @Override
