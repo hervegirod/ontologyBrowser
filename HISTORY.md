@@ -1,10 +1,10 @@
 # History
 
 # 0.18
- - Use docJGenerator 1.6.15
+ - Use docJGenerator 1.6.16
  - Use ScriptHelper 1.6.12
- - Use MDIFramework 1.4.12
- - Use MDIUtilities 1.3.21
+ - Use MDIFramework 1.4.14.1
+ - Use MDIUtilities 1.3.24
  - Use jEditor 1.2.34
  - Revert the order of presentation in the HISTORY file
  - Disable the Open in yEd command if yEd is not present
