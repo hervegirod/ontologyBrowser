@@ -43,6 +43,7 @@
       <li>"Show Properties": checked if datatype properties will be included in the exported diagrams</li>
       <li>"Show Individuals": checked if Individuals will be included in the exported diagrams</li>
       <li>"Show inter-package connections": checked if connections between <ref id="Packages" /> will be included</li>
+      <li>"Show Package Parents as Packages": checked if parents of <ref id="Packages" /> will be included, even if they have not been configured as Packages</li>
       <li>"Maximum Class Radius": the maximum distance in the graph of Classes included in the diagram relative to those selected in the export</li>
       <li>"Show Alias": checked if the link between Alias Classes should be shown in the diagrams</li>
    </ul>

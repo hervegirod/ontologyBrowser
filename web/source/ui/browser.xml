@@ -56,6 +56,7 @@
    <title level="2" title="Options menu" />
    <moreInfo id="configuration" />
    The Options &rArr; Settings action allows to edit the configuration of the tool.
+   The Options &rArr; Refresh Settings action allows to refresh the configuration of the tools if a file used in the configuration has been changed externally.
 
    <title level="2" title="Tools menu" />
    <moreInfo>
