@@ -8,6 +8,9 @@
  - Use jEditor 1.2.34
  - Revert the order of presentation in the HISTORY file
  - Disable the Open in yEd command if yEd is not present
+ - Add an option to refresh the settings
+ - Fix properties and individuals presented outside packages even if they were in packages
+ - Add a setting to avoid to show in the diagrams the parent of a package as a package
 
 # 0.17.2
  - Use docJGenerator 1.6.11.1
