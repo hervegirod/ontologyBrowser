@@ -62,7 +62,7 @@ import org.mdi.bootstrap.MDIApplication;
 /**
  * The Action that save schemas as yEd diagrams.
  *
- * @version 0.15
+ * @version 0.18
  */
 public class ExportGraphAction extends AbstractExportGraphAction {
    private boolean showPackages = false;
@@ -97,54 +97,59 @@ public class ExportGraphAction extends AbstractExportGraphAction {
             return node;
          } else {
             ElementKey superclassKey = superClass.getKey();
-            if (!processedPackages.contains(superclassKey)) {
-               getPackageNode(superClass, superclassKey);
-            }
-            if (packagesNodes.containsKey(superclassKey)) {
-               GraphMLGroupNode superclassNode = packagesNodes.get(superclassKey);
-               GraphMLGroupNode node = superclassNode.addGroupNode();
-               elementToNode.put(key, node);
-               setGroupNodeStyle(node, theClass.getDisplayedName());
-               packagesNodes.put(key, node);
-               processedPackages.add(key);
-               return node;
-            } else {
+            if (!showPackageParentsAsPackages && packagesConfiguration.isForgettingPackage(superclassKey)) {
                GraphMLGroupNode node = graph.addGroupNode();
                elementToNode.put(key, node);
                setGroupNodeStyle(node, theClass.getDisplayedName());
                packagesNodes.put(key, node);
                processedPackages.add(key);
                return node;
+            } else {
+               if (!processedPackages.contains(superclassKey)) {
+                  getPackageNode(superClass, superclassKey);
+               }
+               if (packagesNodes.containsKey(superclassKey)) {
+                  GraphMLGroupNode superclassNode = packagesNodes.get(superclassKey);
+                  GraphMLGroupNode node = superclassNode.addGroupNode();
+                  elementToNode.put(key, node);
+                  setGroupNodeStyle(node, theClass.getDisplayedName());
+                  packagesNodes.put(key, node);
+                  processedPackages.add(key);
+                  return node;
+               } else {
+                  GraphMLGroupNode node = graph.addGroupNode();
+                  elementToNode.put(key, node);
+                  setGroupNodeStyle(node, theClass.getDisplayedName());
+                  packagesNodes.put(key, node);
+                  processedPackages.add(key);
+                  return node;
+               }
             }
          }
       }
    }
 
    private GraphMLGroupNode getGroupParent(ElementKey key, OwlClass owlClass) {
-      if (packagesNodes == null || !owlClass.isInUniquePackage()) {
+      if (packagesNodes == null || !owlClass.isPackageOrInPackage()) {
          return null;
       } else {
-         ElementKey thePackageKey = owlClass.getPackage();
+         ElementKey thePackageKey = owlClass.getPackage(false);
          return packagesNodes.get(thePackageKey);
       }
    }
 
-   private GraphMLNode addIndividual(OwlClass owlClass, GraphMLNode node, OwlIndividual individual) {
+   private GraphMLNode addIndividual(OwlClass owlClass, GraphMLGroupNode groupNode, GraphMLNode node, OwlIndividual individual) {
       GraphMLNode inode;
-      if (owlClass.isPackageOrInPackage()) {
-         ElementKey packageKey = owlClass.getPackage(false);
-         GraphMLGroupNode groupNode = packagesNodes.get(packageKey);
-         if (groupNode == null) {
-            inode = graph.addNode();
-         } else {
-            inode = groupNode.addNode();
-         }
-      } else {
+      if (groupNode == null) {
          inode = graph.addNode();
+      } else {
+         inode = groupNode.addNode();
       }
+
       inode.getShapeNode().setType(ShapeType.ROUNDRECTANGLE);
       inode.getShapeNode().setFillColor(customStyles.getBackgroundColor(CustomGraphStyles.INDIVIDUAL));
       NodeLabel ilabel = inode.createLabel(true);
+
       ilabel.setFontSize(11);
       ilabel.setLabel(individual.getDisplayedName());
       GraphMLEdge edge = graph.addEdge(node, inode);
@@ -153,16 +158,17 @@ public class ExportGraphAction extends AbstractExportGraphAction {
          edge.setPortConstraint(PortConstraints.SOURCE, PortConstraints.POSITION_NORTH);
       }
       Arrows arrows = edge.getArrows();
+
       arrows.setSource(Arrows.NONE);
+
       arrows.setTarget(Arrows.NONE);
       return inode;
    }
 
    private GraphMLNode addDataProperty(OwlClass owlClass, OwlDatatypeProperty dataProperty) {
+      GraphMLGroupNode groupNode = getGroupParent(owlClass.getKey(), owlClass);
       GraphMLNode propertyNode;
-      if (owlClass.isPackageOrInPackage()) {
-         ElementKey packageKey = owlClass.getPackage(false);
-         GraphMLGroupNode groupNode = packagesNodes.get(packageKey);
+      if (groupNode != null) {
          propertyNode = groupNode.addNode();
       } else {
          propertyNode = graph.addNode();
@@ -205,7 +211,7 @@ public class ExportGraphAction extends AbstractExportGraphAction {
          Iterator<OwlIndividual> it2 = owlClass.getIndividuals().values().iterator();
          while (it2.hasNext()) {
             OwlIndividual individual = it2.next();
-            addIndividual(owlClass, node, individual);
+            addIndividual(owlClass, groupNode, node, individual);
          }
       }
       return node;

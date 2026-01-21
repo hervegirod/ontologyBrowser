@@ -82,7 +82,7 @@ import org.mdiutil.swing.GenericDialog;
 /**
  * This class creates the Menus for the application.
  *
- * @version 0.17
+ * @version 0.18
  */
 public class MenuFactory extends AbstractMDIMenuFactory {
    private final JMenu filemenu = new JMenu("File");
@@ -92,6 +92,7 @@ public class MenuFactory extends AbstractMDIMenuFactory {
    private final JMenu optionsmenu = new JMenu("Options");
    private AbstractAction aboutAction;
    private AbstractAction openInYedAction = null;
+   private AbstractAction refreshSettingsAction = null;
    private final SearchDialog searchDialog = new SearchDialog();
    private final SearchDialogListener searchDialogListener = new SearchDialogListener();
    private boolean startSearch = false;
@@ -153,6 +154,12 @@ public class MenuFactory extends AbstractMDIMenuFactory {
       AbstractAction exportAction = new AbstractAction("Export as graphml") {
          public void actionPerformed(ActionEvent ae) {
             exportModel();
+         }
+      };
+      
+      refreshSettingsAction = new AbstractAction("Refresh Settings") {
+         public void actionPerformed(ActionEvent ae) {
+            refreshSettings();
          }
       };
 
@@ -283,6 +290,7 @@ public class MenuFactory extends AbstractMDIMenuFactory {
       settingsAction.initialize();
 
       optionsmenu.add(new JMenuItem((AbstractSettingsAction) settingsAction));
+      optionsmenu.add(refreshSettingsAction);
 
       // create main menus
       filemenu.add(openItem);
@@ -301,6 +309,10 @@ public class MenuFactory extends AbstractMDIMenuFactory {
       Mbar.add(toolsmenu);
       Mbar.add(viewmenu);
       Mbar.add(helpmenu);
+   }
+   
+   private void refreshSettings() {
+      bconf.refreshSettings();
    }
 
    /**

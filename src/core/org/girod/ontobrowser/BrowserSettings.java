@@ -93,6 +93,7 @@ public class BrowserSettings {
    private JCheckBox showPropertiesCb;
    private JCheckBox showIndividualsCb;
    private JCheckBox showInterPackageConnectionsCb;
+   private JCheckBox showPackageParentsAsPackagesCb;
    private final SpinnerNumberModel maximumRadiusSpinnerModel = new SpinnerNumberModel(1, 1, 10, 1);
    private JSpinner maximumRadiusSpinner;   
    // Packages
@@ -559,6 +560,13 @@ public class BrowserSettings {
          conf.showInterPackageConnections = showInterPackageConnectionsCb.isSelected();
       });
       
+      showPackageParentsAsPackagesCb = new JCheckBox("", conf.showPackageParentsAsPackages);
+      showPackageParentsAsPackagesCb.setBackground(Color.WHITE);
+      showPackageParentsAsPackagesCb.addActionListener((ActionEvent e) -> {
+         conf.showPackageParentsAsPackages = showPackageParentsAsPackagesCb.isSelected();
+      });      
+      
+      
       maximumRadiusSpinner = new JSpinner(maximumRadiusSpinnerModel);
       maximumRadiusSpinner.setEditor(new JSpinner.NumberEditor(maximumRadiusSpinner, "##"));
       maximumRadiusSpinner.setMaximumSize(maximumRadiusSpinner.getPreferredSize());
@@ -813,6 +821,7 @@ public class BrowserSettings {
       diagramsSettings.addProperty(showPropertiesCb, "", "Show Properties");
       diagramsSettings.addProperty(showIndividualsCb, "", "Show Individuals");
       diagramsSettings.addProperty(showInterPackageConnectionsCb, "", "Show Inter-package Connections");
+      diagramsSettings.addProperty(showPackageParentsAsPackagesCb, "", "Show Package Parents as Packages");
       diagramsSettings.addProperty(maximumRadiusSpinner, "", "Maximum Class Radius");
       diagramsSettings.addProperty(showAliasCb, "", "Show Alias");
       diagramsSettings.setVisible(true);

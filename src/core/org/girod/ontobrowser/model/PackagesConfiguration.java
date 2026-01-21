@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 Hervé Girod
+Copyright (c) 2023, 2025 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -40,7 +40,7 @@ import java.util.Set;
 /**
  * The set of packages to process specifically.
  *
- * @since 0.5
+ * @version 0.18
  */
 public class PackagesConfiguration {
    private final Map<ElementKey, Short> classes = new HashMap<>();
@@ -97,6 +97,21 @@ public class PackagesConfiguration {
          }
       } else {
          return classes.get(key);
+      }
+   }
+
+   /**
+    * Return true if a package should be forgotten.
+    *
+    * @param key the package key
+    * @return true if the package should be forgotten
+    */
+   public boolean isForgettingPackage(ElementKey key) {
+      String namespace = key.getNamespace();
+      if (namespace != null && forgetNameSpaces.contains(namespace)) {
+         return true;
+      } else {
+         return false;
       }
    }
 

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2025 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -62,6 +62,7 @@ import org.girod.ontobrowser.model.OwlDatatypeProperty;
 import org.girod.ontobrowser.model.OwlObjectProperty;
 import org.girod.ontobrowser.model.OwlProperty;
 import org.girod.ontobrowser.model.OwlSchema;
+import org.girod.ontobrowser.model.PackagesConfiguration;
 import org.girod.ontobrowser.parsers.graph.NodeSorter;
 import org.mdi.bootstrap.MDIApplication;
 import org.mdi.bootstrap.swing.AbstractMDIAction;
@@ -70,7 +71,7 @@ import org.girod.ontobrowser.parsers.graph.LayoutOptions;
 /**
  * An abstract class which exports a doiagram as a GraphML graoh.
  *
- * @version 0.15
+ * @version 0.18
  */
 public abstract class AbstractExportGraphAction extends AbstractMDIAction {
    protected static final String DEFAULT_NS = "http://www.w3.org/2001/XMLSchema#";
@@ -103,12 +104,14 @@ public abstract class AbstractExportGraphAction extends AbstractMDIAction {
    protected final CustomGraphStyles customStyles;
    protected final Set<ElementKey> processedPackages = new HashSet<>();
    private final BrowserConfiguration conf = BrowserConfiguration.getInstance();
+   protected final PackagesConfiguration packagesConfiguration;
    protected final boolean hasLayoutOption;
    protected final boolean hasSuperClassLayout;
    protected final boolean hasChildrenLayout;
    protected final boolean showProperties;
    protected final boolean showIndividuals;
    protected final boolean showInterPackageConnections;
+   protected final boolean showPackageParentsAsPackages;
 
    /**
     * Create the export File Action.
@@ -124,10 +127,12 @@ public abstract class AbstractExportGraphAction extends AbstractMDIAction {
       this.file = file;
       this.diagram = diagram;
       this.schema = diagram.getSchema();
-      this.customStyles = BrowserConfiguration.getInstance().getCustomGraphStyles();
+      this.customStyles = conf.getCustomGraphStyles();
+      this.packagesConfiguration = conf.getPackagesConfiguration();
       this.showProperties = conf.showProperties;
       this.showIndividuals = conf.showIndividuals;
       this.showInterPackageConnections = conf.showInterPackageConnections;
+      this.showPackageParentsAsPackages = conf.showPackageParentsAsPackages;
       switch (conf.layoutOptions) {
          case LayoutOptions.ANY_POSITION:
             this.hasLayoutOption = false;

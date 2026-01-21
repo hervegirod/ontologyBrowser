@@ -56,7 +56,7 @@ import org.girod.ontobrowser.parsers.graph.LayoutOptions;
 /**
  * The browser configuration.
  *
- * @version 0.17.2
+ * @version 0.18
  */
 public class BrowserConfiguration implements Configuration {
    private static BrowserConfiguration conf = null;
@@ -98,6 +98,7 @@ public class BrowserConfiguration implements Configuration {
    public boolean showProperties = true;
    public boolean showIndividuals = true;
    public boolean showInterPackageConnections = true;
+   public boolean showPackageParentsAsPackages = false;
    public int maximumRadius = 1;
    public short layoutOptions = LayoutOptions.ANY_POSITION;
    /*
@@ -484,6 +485,16 @@ public class BrowserConfiguration implements Configuration {
          this.schemasRepositoryFile = null;
       }
    }
+   
+   /**
+    * Refresh the settings.
+    */
+   public void refreshSettings() {
+      setSchemasRepository(schemasRepositoryFile);
+      setCustomStylesConfiguration(customGraphStylesFile);
+      setAlternateLocations();
+      this.setPackagesConfiguration(packagesConfigurationFile);
+   }
 
    @Override
    public void putConfiguration(Preferences p, File dir) {
@@ -504,6 +515,8 @@ public class BrowserConfiguration implements Configuration {
       p.putBoolean("showProperties", showProperties); 
       p.putBoolean("showIndividuals", showIndividuals); 
       p.putBoolean("showInterPackageConnections", showInterPackageConnections); 
+      p.putBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages); 
+      
       p.putBoolean("showAlias", showAlias);
       p.putInt("maximumRadius", maximumRadius);
       p.putInt("superClassPosition", (int)layoutOptions);
@@ -572,6 +585,7 @@ public class BrowserConfiguration implements Configuration {
       showIndividuals = p.getBoolean("showIndividuals", showIndividuals);
       maximumRadius = p.getInt("maximumRadius", maximumRadius);
       showInterPackageConnections = p.getBoolean("showInterPackageConnections", showInterPackageConnections);
+      showPackageParentsAsPackages = p.getBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages); 
       layoutOptions = (short)p.getInt("superClassPosition", layoutOptions);
 
       // parsing
