@@ -35,16 +35,23 @@ package org.girod.ontobrowser.actions;
 import org.girod.ontobrowser.model.OwlRepresentationType;
 import com.mxgraph.view.mxGraph;
 import java.io.File;
+import java.net.MalformedURLException;
 import java.net.URI;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
 import javax.xml.namespace.QName;
 import org.apache.jena.ontology.OntModel;
 import org.apache.jena.ontology.OntModelSpec;
 import org.apache.jena.ontology.OntologyException;
 import org.apache.jena.ontology.impl.OntModelImpl;
+import org.apache.jena.rdf.model.InfModel;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.ResourceRequiredException;
+import org.apache.jena.reasoner.rulesys.GenericRuleReasoner;
+import org.apache.jena.reasoner.rulesys.Rule;
 import org.apache.jena.riot.RiotException;
 import org.apache.jena.riot.system.ErrorHandlerFactory;
 import org.apache.jena.util.FileManager;
@@ -167,9 +174,20 @@ public abstract class AbstractOpenModelAction extends AbstractUpdateModelAction 
       }
    }
 
+   private InfModel applyRules(OntModel model) throws MalformedURLException {
+      BrowserConfiguration conf = BrowserConfiguration.getInstance();
+      URL url = conf.getReasonerConfiguration().toURI().toURL();
+      List<Rule> rules = new ArrayList<>();
+      rules.addAll(Rule.rulesFromURL(url.toExternalForm()));
+      GenericRuleReasoner reasoner = new GenericRuleReasoner(rules);
+      InfModel infModel = ModelFactory.createInfModel(reasoner, model);
+      return infModel;
+   }
+
    private void parseImpl(short owlType) {
       BrowserConfiguration conf = BrowserConfiguration.getInstance();
       URI uri = file.toURI();
+      InfModel infModel = null;
       OntoErrorHandler errorHandler = new OntoErrorHandler((GUIApplication) app);
       ErrorHandlerFactory.setDefaultErrorHandler(errorHandler);
       OntModel model = createModel("OWL_MEM");
@@ -187,13 +205,23 @@ public abstract class AbstractOpenModelAction extends AbstractUpdateModelAction 
          // getting a raw model is necessary because if we don't do that, we will use the reasoner when getting the individuals, and if can take a
          // very long time
          // see https://stackoverflow.com/questions/27645110/method-listindividual-takes-more-than-15-mins-with-dbpedia-2014-owl-2mb-siz
-         Model _model = model.getRawModel();
-         model = new OntModelImpl(OntModelSpecTypes.getOntModelSpec(conf.modelSpec), _model);
-         model.setStrictMode(conf.strictMode);
+         if (model instanceof OntModel) {
+            OntModel ontModel = (OntModel) model;
+            Model _model = ontModel.getRawModel();
+            ontModel = new OntModelImpl(OntModelSpecTypes.getOntModelSpec(conf.modelSpec), _model);
+            ontModel.setStrictMode(conf.strictMode);
+            model = ontModel;
+         }
+         if (conf.isEffectivelyUsingReasoner()) {
+            try {
+               infModel = applyRules(model);
+            } catch (MalformedURLException ex) {
+            }
+         }
 
          boolean addThingClass = conf.addThingClass;
          boolean showPackages = conf.showPackages;
-         GraphExtractor extractor = new GraphExtractor(file, model, addThingClass, showPackages);
+         GraphExtractor extractor = new GraphExtractor(file, model, infModel, addThingClass, showPackages);
          schema = extractor.getGraph();
          diagram = new OwlDiagram(file.getName());
          diagram.setRepresentationType(owlRepresentationType);

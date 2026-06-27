@@ -68,7 +68,7 @@ import org.mdiutil.io.FileUtilities;
 /**
  * Encapsulate a SPARQL request.
  *
- * @version 0.17.2
+ * @version 0.18
  */
 public class SparqlActionHelper {
    private static final Pattern TRIM_LEFT = Pattern.compile("(\\s*)(.*)");
@@ -252,25 +252,29 @@ public class SparqlActionHelper {
          String uri = "http://www.w3.org/2006/time";
          buf.append("PREFIX time").append(": <").append(uri).append(">\n");
          alreadyExists.add(uri);
-      }      
+      }
 
-      Map<String, String> prefixMap = schema.getPrefixMap();
-      Iterator<Map.Entry<String, String>> it = prefixMap.entrySet().iterator();
+      Map<String, String> prefixToNamespaceMap = schema.getPrefixToNamespaceMap();
+      Iterator<Map.Entry<String, String>> it = prefixToNamespaceMap.entrySet().iterator();
       while (it.hasNext()) {
          Map.Entry<String, String> entry = it.next();
-         String uri = entry.getKey();
-         String prefix = entry.getValue();
+         String prefix = entry.getKey();
+         String uri = entry.getValue();
          if (uri.endsWith("/#")) {
             uri = uri.substring(0, uri.length() - 2);
          }
          if (prefix.isEmpty()) {
             prefix = conf.basePrefix;
          }
-         if (!alreadyExists.contains(uri)) {
+         if (!alreadyExists.contains(prefix)) {
             buf.append("PREFIX ").append(prefix).append(": <").append(uri).append(">");
             buf.append("\n");
-            alreadyExists.add(uri);
+            alreadyExists.add(prefix);
          }
+      }
+      if (schema.hasEmptyPrefix()) {
+         buf.append("PREFIX ").append(": <").append(schema.getEmptyPrefixNamespace()).append(">");
+         buf.append("\n");
       }
       String queryAsString = buf.toString() + sparql;
       return queryAsString;

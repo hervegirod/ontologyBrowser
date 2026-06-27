@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023, 2024, 2025 Hervé Girod
+Copyright (c) 2021, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -56,17 +56,19 @@ import javax.xml.stream.events.StartElement;
 import javax.xml.stream.events.XMLEvent;
 import org.apache.jena.ontology.OntClass;
 import org.apache.jena.ontology.OntModel;
+import org.apache.jena.rdf.model.InfModel;
 import org.apache.jena.rdf.model.Resource;
 import org.girod.ontobrowser.utils.SchemaUtils;
 
 /**
  * Specifies the graph of an Owl ontology.
  *
- * @version 0.17.1
+ * @version 0.19
  */
 public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDeclaredSchema, OwlSchemaProperties, Cloneable, Serializable {
    private File file = null;
    private final OntModel ontModel;
+   private InfModel infModel;
    private OwlClass owlThingClass;
    private boolean includeIndividuals = true;
    private String defaultNamespace = null;
@@ -135,6 +137,37 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
     */
    public File getFile() {
       return file;
+   }
+
+   /**
+    * Set the inference model.
+    *
+    * @param infModel the inference model
+    */
+   public void setInfModel(InfModel infModel) {
+      this.infModel = infModel;
+   }
+
+   /**
+    * Return the inference model.
+    *
+    * @return the inference model
+    */
+   public InfModel getInfModel() {
+      return infModel;
+   }
+
+   /**
+    * Return the effective inference model.
+    *
+    * @return the effective inference model
+    */
+   public InfModel getEffectiveInfModel() {
+      if (infModel != null) {
+         return infModel;
+      } else {
+         return ontModel;
+      }
    }
 
    /**
@@ -244,7 +277,7 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
    private String getAbout() {
       try {
          String about = null;
-         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+         try ( BufferedReader reader = new BufferedReader(new FileReader(file))) {
             XMLInputFactory factory = XMLInputFactory.newInstance();
             XMLEventReader xmlreader = factory.createXMLEventReader(reader);
 
@@ -426,6 +459,24 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
    }
 
    /**
+    * Return true if there is an empty prefix.
+    *
+    * @return true if there is an empty prefix
+    */
+   public boolean hasEmptyPrefix() {
+      return prefixToNamespace.containsKey("");
+   }
+
+   /**
+    * Return the namespace for the empty prefix.
+    *
+    * @return the namespace for the empty prefix
+    */
+   public String getEmptyPrefixNamespace() {
+      return prefixToNamespace.get("");
+   }
+
+   /**
     * Return the map from namespaces to prefix.
     *
     * @return the map from namespaces to prefix
@@ -536,8 +587,7 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
    }
 
    /**
-    * Return the packages in the model. Note that the returned value may be null if the model was not created with
-    * packages.
+    * Return the packages in the model. Note that the returned value may be null if the model was not created with packages.
     *
     * @return the packages
     */
@@ -707,9 +757,9 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
          case HAS_PACKAGES:
             return hasPackages();
          case HAS_DEFAULT_NAMESPACE:
-            return hasDefaultNamespace();      
+            return hasDefaultNamespace();
          case HAS_DEFAULT_PREFIX:
-            return hasDefaultPrefix();               
+            return hasDefaultPrefix();
          case IS_EMPTY:
             return isEmpty();
          default:

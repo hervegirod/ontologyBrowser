@@ -82,7 +82,7 @@ import org.mdiutil.swing.GenericDialog;
 /**
  * This class creates the Menus for the application.
  *
- * @version 0.18
+ * @version 0.19
  */
 public class MenuFactory extends AbstractMDIMenuFactory {
    private final JMenu filemenu = new JMenu("File");
@@ -274,11 +274,12 @@ public class MenuFactory extends AbstractMDIMenuFactory {
                + "building date: " + conf.date, "About", JOptionPane.INFORMATION_MESSAGE);
          }
       };
-      settingsAction.getSettingsComponent().setPreferredSize(new Dimension(700, 500));
+      settingsAction.setDimension(new Dimension(700, 500));
       settingsAction.addNode(null, "General", settings.getGeneralSettings(), null);
       settingsAction.addNode(null, "Diagrams", settings.getDiagramsSettings(), null);
       settingsAction.addNode(null, "Parsing", settings.getParsingSettings(), null);
       settingsAction.addNode(null, "Schemas", settings.getSchemasSettings(), null);
+      settingsAction.addNode(null, "Reasoner", settings.getReasonerSettings(), null);
       settingsAction.addNode(null, "SPARQL", settings.getSPARQLSettings(), null);
       settingsAction.addNode(null, "Scripts", settings.getScriptsSettings(), null);
       settingsAction.addNode(null, "Style", settings.getStyleSettings(), null);

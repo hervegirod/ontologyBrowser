@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:element name="connexionStyles" type="connexionStyles" />
+   <xs:complexType name="connexionStyles">
+      <xs:sequence>
+         <xs:element minOccurs="0" maxOccurs="unbounded" name="connexionType" type="connexionStyle" />
+      </xs:sequence>
+      <xs:attribute name="desc" type="xs:string" />
+      <xs:attribute name="defaultWidth" type="xs:decimal" />
+      <xs:attribute name="defaultColor" type="xs:string" />
+   </xs:complexType>
+   <xs:complexType name="connexionStyle">
+      <xs:attribute name="from" type="xs:positiveInteger" />
+      <xs:attribute name="width" type="xs:decimal" />
+      <xs:attribute name="color" type="xs:string" />
+   </xs:complexType>    
+</xs:schema>

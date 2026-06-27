@@ -23,6 +23,10 @@
    The the dependencies for the <code>Class2</code> Class will show:
    <img id="classDependenciesClass2" />
    
+   <title title="Individuals associated with the Class" />
+   Depending on the "Show Only Direct Individuals in Dependencies" <ref id="settings#General settings" desc="settings" />, only the
+   direct Individuals will be shown, or all, the Individuals, including those of Sub-Classes of the selected Class.
+   
    <see id="Dependencies window" />
    <cat id="browser" />
 </article>

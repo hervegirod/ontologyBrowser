@@ -1,10 +1,23 @@
 # History
 
+# 0.19
+ - Use docJGenerator 1.6.17
+ - Use MDIFramework 1.4.16.1
+ - Use MDIUtilities 1.3.28
+ - Use ScriptHelper 1.6.12.1
+ - Use jEditor 1.2.38
+ - Fix the SPARQL syntax highlighting
+ - Support the ASK construct in the SPARQL execution
+ - If there is an empty prefix, take into account this empty prefix in the SPARQL execution
+ - Add options to use a reasoner with reasoner rules
+ - Allow to show Individuals for a Class and all its Sub-Classes in the Settings
+ - Fix cases where if the same uri was associated to two different prefix, only one PREFIX construct would be added in the SPARQL execution
+
 # 0.18
- - Use docJGenerator 1.6.16
+ - Use docJGenerator 1.6.15
  - Use ScriptHelper 1.6.12
- - Use MDIFramework 1.4.14.1
- - Use MDIUtilities 1.3.24
+ - Use MDIFramework 1.4.12
+ - Use MDIUtilities 1.3.21
  - Use jEditor 1.2.34
  - Revert the order of presentation in the HISTORY file
  - Disable the Open in yEd command if yEd is not present

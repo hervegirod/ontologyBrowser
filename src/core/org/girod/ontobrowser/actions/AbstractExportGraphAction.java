@@ -55,6 +55,7 @@ import org.girod.jgraphml.model.ShapeType;
 import org.girod.ontobrowser.BrowserConfiguration;
 import org.girod.ontobrowser.OwlDiagram;
 import org.girod.ontobrowser.gui.CustomGraphStyles;
+import org.girod.ontobrowser.gui.PackageConnexionStyles;
 import org.girod.ontobrowser.model.ElementKey;
 import org.girod.ontobrowser.model.OwlClass;
 import org.girod.ontobrowser.model.OwlDatatype;
@@ -71,7 +72,7 @@ import org.girod.ontobrowser.parsers.graph.LayoutOptions;
 /**
  * An abstract class which exports a doiagram as a GraphML graoh.
  *
- * @version 0.18
+ * @version 0.19
  */
 public abstract class AbstractExportGraphAction extends AbstractMDIAction {
    protected static final String DEFAULT_NS = "http://www.w3.org/2001/XMLSchema#";
@@ -112,6 +113,8 @@ public abstract class AbstractExportGraphAction extends AbstractMDIAction {
    protected final boolean showIndividuals;
    protected final boolean showInterPackageConnections;
    protected final boolean showPackageParentsAsPackages;
+   protected final boolean showPackagesDependencies;
+   protected PackageConnexionStyles packageConnStyles;
 
    /**
     * Create the export File Action.
@@ -133,6 +136,11 @@ public abstract class AbstractExportGraphAction extends AbstractMDIAction {
       this.showIndividuals = conf.showIndividuals;
       this.showInterPackageConnections = conf.showInterPackageConnections;
       this.showPackageParentsAsPackages = conf.showPackageParentsAsPackages;
+      this.packageConnStyles = conf.getPackageConnexionStyles();
+      if (this.packageConnStyles == null) {
+         this.packageConnStyles = new PackageConnexionStyles();
+      }
+      this.showPackagesDependencies = conf.showPackagesDependencies;
       switch (conf.layoutOptions) {
          case LayoutOptions.ANY_POSITION:
             this.hasLayoutOption = false;

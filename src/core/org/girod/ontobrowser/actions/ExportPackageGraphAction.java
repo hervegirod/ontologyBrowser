@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -64,7 +64,7 @@ import org.mdi.bootstrap.MDIApplication;
 /**
  * The Action that save schemas as yEd diagrams.
  *
- * @version 0.13
+ * @version 0.19
  */
 public class ExportPackageGraphAction extends AbstractExportGraphAction {
    private final OwlClass thePackage;
@@ -156,7 +156,7 @@ public class ExportPackageGraphAction extends AbstractExportGraphAction {
    private boolean checkForPackage(ElementKey key) {
       if (key.equals(thePackageKey)) {
          return true;
-      } else if (! schema.hasOwlClass(key)) {
+      } else if (!schema.hasOwlClass(key)) {
          return false;
       } else {
          OwlClass theClass = schema.getOwlClass(key);
@@ -435,6 +435,10 @@ public class ExportPackageGraphAction extends AbstractExportGraphAction {
    }
 
    private Set<ElementKey> addDomainProperties() {
+      Map<EdgeKey, EdgeContent> edges = null;
+      if (showPackagesDependencies) {
+         edges = new HashMap<>();
+      }
       Set<ElementKey> processedProperties = new HashSet<>();
       Iterator<Entry<ElementKey, OwlClass>> it2 = allOwlClasses.entrySet().iterator();
       while (it2.hasNext()) {
@@ -503,7 +507,6 @@ public class ExportPackageGraphAction extends AbstractExportGraphAction {
                            label.setLabel(targetClass.getDisplayedName());
                            elementToNode.put(rangeClassKey, node);
                         }
-
                         GraphMLEdge edge = graph.addEdge(node, theNode);
                         EdgeLabel elabel = edge.createLabel(true);
                         elabel.setLabel(property.getDisplayedName());

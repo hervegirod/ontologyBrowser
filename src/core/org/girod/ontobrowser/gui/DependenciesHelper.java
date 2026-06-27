@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 Hervé Girod
+Copyright (c) 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -56,7 +56,7 @@ import org.girod.ontobrowser.utils.SchemaUtils;
 /**
  * The dependencies helper.
  *
- * @since 0.13
+ * @version 0.19
  */
 public class DependenciesHelper {
    private final OwlSchema schema;
@@ -107,9 +107,9 @@ public class DependenciesHelper {
             while (it2.hasNext()) {
                ObjectPropertyValue theValue = it2.next();
                model.addElement(theValue.getTarget());
-            }            
+            }
          }
-      }  
+      }
       if (individual.hasObjectTargetPropertyValues()) {
          model.addElement("Object properties source");
 
@@ -121,9 +121,9 @@ public class DependenciesHelper {
             while (it2.hasNext()) {
                ObjectPropertyValue theValue = it2.next();
                model.addElement(theValue.getSource());
-            }                
+            }
          }
-      }         
+      }
    }
 
    /**
@@ -233,12 +233,39 @@ public class DependenciesHelper {
       }
 
       // individuals of the Class
+      boolean isStrict = BrowserConfiguration.getInstance().showStrictIndividuals;
       model.addElement("Individuals");
       SortedMap<ElementKey, OwlIndividual> mapi = new TreeMap<>(theClass.getIndividuals());
-      Iterator<OwlIndividual> iti = mapi.values().iterator();
+      if (isStrict) {
+         Iterator<OwlIndividual> iti = mapi.values().iterator();
+         while (iti.hasNext()) {
+            OwlIndividual individual = iti.next();
+            model.addElement(individual);
+         }
+      } else {
+         addAllIndividuals(mapi, theClass);
+         Iterator<OwlIndividual> iti = mapi.values().iterator();
+         while (iti.hasNext()) {
+            OwlIndividual individual = iti.next();
+            model.addElement(individual);
+         }
+      }
+   }
+
+   private void addAllIndividuals(SortedMap<ElementKey, OwlIndividual> map, OwlClass theClass) {
+      Iterator<OwlIndividual> iti = theClass.getIndividuals().values().iterator();
       while (iti.hasNext()) {
          OwlIndividual individual = iti.next();
-         model.addElement(individual);
+         ElementKey key = individual.getKey();
+         if (!map.containsKey(key)) {
+            map.put(key, individual);
+         }
+      }
+      Map<ElementKey, OwlClass> subClasses = theClass.getSubClasses();
+      Iterator<OwlClass> itc = subClasses.values().iterator();
+      while (itc.hasNext()) {
+         OwlClass subClass = itc.next();
+         addAllIndividuals(map, subClass);
       }
    }
 

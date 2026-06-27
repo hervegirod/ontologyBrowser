@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2022, 2023, 2024, 2025 Hervé Girod
+Copyright (c) 2021, 2022, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -41,10 +41,12 @@ import java.util.prefs.Preferences;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import org.girod.ontobrowser.gui.CustomGraphStyles;
+import org.girod.ontobrowser.gui.PackageConnexionStyles;
 import org.girod.ontobrowser.gui.errors.ErrorLevel;
 import org.girod.ontobrowser.model.OntModelSpecTypes;
 import org.girod.ontobrowser.model.PackagesConfiguration;
 import org.girod.ontobrowser.model.SchemasRepository;
+import org.girod.ontobrowser.parsers.PackageConnexionsParser;
 import org.girod.ontobrowser.parsers.SchemasRepositoryParser;
 import org.mdi.bootstrap.Configuration;
 import org.mdiutil.lang.swing.ResourceUILoader;
@@ -56,7 +58,7 @@ import org.girod.ontobrowser.parsers.graph.LayoutOptions;
 /**
  * The browser configuration.
  *
- * @version 0.18
+ * @version 0.19
  */
 public class BrowserConfiguration implements Configuration {
    private static BrowserConfiguration conf = null;
@@ -85,10 +87,13 @@ public class BrowserConfiguration implements Configuration {
    public boolean showOwnElementsInBold = false;
    public boolean includeForeignDisconnectedElements = true;
    public boolean includeParentRelations = false;
+   public boolean showStrictIndividuals = true;
    public boolean includeAlias = false;
    public short logLevel = ErrorLevel.WARNING;
    public boolean autoRefresh = false;
    public boolean multiSelection = false;
+   private boolean useReasoner = false;
+   private File reasonerRules = null;
    /*
     * Diagrams configuration
     */
@@ -98,6 +103,7 @@ public class BrowserConfiguration implements Configuration {
    public boolean showProperties = true;
    public boolean showIndividuals = true;
    public boolean showInterPackageConnections = true;
+   public boolean showPackagesDependencies = false;
    public boolean showPackageParentsAsPackages = false;
    public int maximumRadius = 1;
    public short layoutOptions = LayoutOptions.ANY_POSITION;
@@ -144,13 +150,17 @@ public class BrowserConfiguration implements Configuration {
     */
    public int padWidth = 15;
    public int padHeight = 10;
-   private boolean hasCustomStyles = false;
    private File customGraphStylesFile = null;
    public final CustomGraphStyles customGraphStyles = new CustomGraphStyles();
    // graph styles Schema
    private final URL graphStylesXSD;
    // packages configuration Schema
    private final URL packagesConfigurationXSD;
+   // packages connexion styles Schema
+   private final URL packageConnexionStylesXSD;
+   // connexion styles
+   private File packageConnexionStylesFile;
+   private PackageConnexionStyles packageConnexionStyles = new PackageConnexionStyles();
    /*
     * yEd
     */
@@ -167,7 +177,7 @@ public class BrowserConfiguration implements Configuration {
    /**
     * The turtlef file filter.
     */
-   public ExtensionFileFilter ttlfilter;   
+   public ExtensionFileFilter ttlfilter;
    /**
     * The graphml file filter.
     */
@@ -179,11 +189,15 @@ public class BrowserConfiguration implements Configuration {
    /**
     * The SPARQL file filter.
     */
-   public ExtensionFileFilter sparqlfilter;   
+   public ExtensionFileFilter sparqlfilter;
+   /**
+    * The rulesfilter.
+    */
+   public ExtensionFileFilter rulesfilter;   
    /**
     * The txt file filter.
     */
-   public ExtensionFileFilter txtfilter;     
+   public ExtensionFileFilter txtfilter;
 
    private BrowserConfiguration() {
       // load ressources
@@ -191,6 +205,7 @@ public class BrowserConfiguration implements Configuration {
       graphStylesXSD = loader.getURL("customGraphStyles.xsd");
       packagesConfigurationXSD = loader.getURL("packagesConfiguration.xsd");
       schemasRepositoryXSD = loader.getURL("ontologies.xsd");
+      packageConnexionStylesXSD = loader.getURL("packageConnexionStyles.xsd");
       defaultSchemasRepository = loader.getURL("ontologies.xml");
 
       PropertyResourceBundle prb = loader.getPropertyResourceBundle("browser.properties");
@@ -204,24 +219,27 @@ public class BrowserConfiguration implements Configuration {
       defaultDir = new File(System.getProperty("user.dir"));
       String[] ext1 = {"owl", "rdf", "ttl"};
       owlfilter = new ExtensionFileFilter(ext1, "OWL/RDF Files");
-      
+
       String[] ext7 = {"ttl"};
-      ttlfilter = new ExtensionFileFilter(ext7, "Turtle Files");      
+      ttlfilter = new ExtensionFileFilter(ext7, "Turtle Files");
 
       String[] ext2 = {"graphml"};
       graphmlfilter = new ExtensionFileFilter(ext2, "graphml Files");
 
       String[] ext3 = {"groovy"};
       scriptfilter = new ExtensionFileFilter(ext3, "Script");
-      
+
       String[] ext4 = {"xml"};
-      xmlfilter = new ExtensionFileFilter(ext4, "xml Files");   
-      
+      xmlfilter = new ExtensionFileFilter(ext4, "xml Files");
+
       String[] ext5 = {"sparql"};
-      sparqlfilter = new ExtensionFileFilter(ext5, "SPARQL requests");    
-      
+      sparqlfilter = new ExtensionFileFilter(ext5, "SPARQL requests");
+
       String[] ext6 = {"txt"};
-      txtfilter = new ExtensionFileFilter(ext6, "ext6 files");          
+      txtfilter = new ExtensionFileFilter(ext6, "Text files");
+
+      String[] ext8 = {"rules"};
+      txtfilter = new ExtensionFileFilter(ext8, "Rules files");      
    }
 
    /**
@@ -255,12 +273,96 @@ public class BrowserConfiguration implements Configuration {
    }
 
    /**
+    * Set if the browser uses a reasoner.
+    *
+    * @param useReasoner true if the browser uses a reasoner
+    */
+   public void useReasoner(boolean useReasoner) {
+      this.useReasoner = useReasoner;
+   }
+   
+   /**
+    * Return true if the browser uses a reasoner.
+    *
+    * @return true if the browser uses a reasoner
+    */
+   public boolean isEffectivelyUsingReasoner() {
+      return useReasoner && reasonerRules != null;
+   }      
+   
+   /**
+    * Return true if the browser uses a reasoner.
+    *
+    * @return true if the browser uses a reasoner
+    */
+   public boolean isUsingReasoner() {
+      return useReasoner;
+   }   
+
+   /**
+    * Set the reasoner rules.
+    *
+    * @param reasonerRules he reasoner rules
+    */
+   public void setReasonerConfiguration(File reasonerRules) {
+      this.reasonerRules = reasonerRules;
+   }
+
+   /**
+    * Return the reasoner rules.
+    *
+    * @return the reasoner rules
+    */
+   public File getReasonerConfiguration() {
+      return reasonerRules;
+   }
+
+   /**
     * Return the graph styles Schema.
     *
     * @return the graph styles Schema
     */
    public URL getGraphStylesSchema() {
       return graphStylesXSD;
+   }
+
+   /**
+    * Return the package connexion styles Schema.
+    *
+    * @return the package connexion styles Schema
+    */
+   public URL getPackageConnexionStylesSchema() {
+      return packageConnexionStylesXSD;
+   }
+
+   /**
+    * Set the packages connexion styles file.
+    *
+    * @param connexionStylesFile the packages connexion styles file
+    */
+   public void setPackageConnexionStyles(File connexionStylesFile) {
+      PackageConnexionsParser parser = new PackageConnexionsParser();
+      PackageConnexionStyles styles = parser.parse(connexionStylesFile);
+      this.packageConnexionStylesFile = connexionStylesFile;
+      this.packageConnexionStyles = styles;
+   }
+
+   /**
+    * Return the packages connexion styles file.
+    *
+    * @return the packages connexion styles file
+    */
+   public File getPackageConnexionStylesFile() {
+      return packageConnexionStylesFile;
+   }
+
+   /**
+    * Return the packages connexion styles.
+    *
+    * @return the packages connexion styles
+    */
+   public PackageConnexionStyles getPackageConnexionStyles() {
+      return packageConnexionStyles;
    }
 
    /**
@@ -343,24 +445,13 @@ public class BrowserConfiguration implements Configuration {
       return customGraphStylesFile;
    }
 
-   /**
-    * Return true if there are custom graph styles.
-    *
-    * @return true if there are custom graph styles
-    */
-   public boolean hasCustomStyles() {
-      return hasCustomStyles;
-   }
-
    public void setCustomStylesConfiguration(File customGraphStylesFile) {
       if (customGraphStylesFile != null && customGraphStylesFile.exists()) {
          CustomGraphStylesParser parser = new CustomGraphStylesParser();
          try {
             parser.parse(customGraphStylesFile);
             this.customGraphStylesFile = customGraphStylesFile;
-            this.hasCustomStyles = true;
          } catch (Exception e) {
-            this.hasCustomStyles = false;
             this.customGraphStylesFile = null;
             JErrorPane pane = new JErrorPane(e, JOptionPane.ERROR_MESSAGE);
             JDialog dialog = pane.createDialog(null, "Exception");
@@ -369,7 +460,6 @@ public class BrowserConfiguration implements Configuration {
 
          }
       } else {
-         this.hasCustomStyles = false;
          this.customGraphStylesFile = null;
       }
    }
@@ -485,7 +575,7 @@ public class BrowserConfiguration implements Configuration {
          this.schemasRepositoryFile = null;
       }
    }
-   
+
    /**
     * Refresh the settings.
     */
@@ -502,24 +592,30 @@ public class BrowserConfiguration implements Configuration {
       PreferencesHelper.putFile(p, "defaultDir", defaultDir);
       p.putBoolean("autoRefresh", autoRefresh);
       p.putBoolean("multiSelection", multiSelection);
-      p.putBoolean("showIndirectRelations", showIndirectRelations);      
+      p.putBoolean("showIndirectRelations", showIndirectRelations);
       p.putBoolean("showOwnElementsInBold", showOwnElementsInBold);
       p.putBoolean("showComments", showComments);
       p.putBoolean("includeParentRelations", includeParentRelations);
       p.putBoolean("includeAlias", includeAlias);
+      p.putBoolean("showStrictIndividuals", showStrictIndividuals);
       p.putInt("logLevel", (int) logLevel);
       
+      // reasoner
+      p.putBoolean("useReasoner", useReasoner);
+      PreferencesHelper.putFile(p, "reasonerRules", reasonerRules);   
+
       // diagrams
       p.putBoolean("showRelationsConstraints", showRelationsConstraints);
-      p.putBoolean("showDataPropertiesTypes", showDataPropertiesTypes); 
-      p.putBoolean("showProperties", showProperties); 
-      p.putBoolean("showIndividuals", showIndividuals); 
-      p.putBoolean("showInterPackageConnections", showInterPackageConnections); 
-      p.putBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages); 
-      
+      p.putBoolean("showDataPropertiesTypes", showDataPropertiesTypes);
+      p.putBoolean("showProperties", showProperties);
+      p.putBoolean("showIndividuals", showIndividuals);
+      p.putBoolean("showInterPackageConnections", showInterPackageConnections);
+      p.putBoolean("showPackagesDependencies", showPackagesDependencies);
+      p.putBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages);
+
       p.putBoolean("showAlias", showAlias);
       p.putInt("maximumRadius", maximumRadius);
-      p.putInt("superClassPosition", (int)layoutOptions);
+      p.putInt("superClassPosition", (int) layoutOptions);
 
       // parsing
       p.putBoolean("includeIndividuals", includeIndividuals);
@@ -545,10 +641,9 @@ public class BrowserConfiguration implements Configuration {
       // styles
       p.putInt("padWidth", padWidth);
       p.putInt("padHeight", padHeight);
-      p.putBoolean("hasCustomStyles", hasCustomStyles);
       PreferencesHelper.putFileRelativeTo(p, "customGraphStyles", customGraphStylesFile, dir);
-      p.putBoolean("hasCustomStyles", hasCustomStyles);
       PreferencesHelper.putFileRelativeTo(p, "customGraphStyles", customGraphStylesFile, dir);
+      PreferencesHelper.putFileRelativeTo(p, "packageConnexionStyles", packageConnexionStylesFile, dir);
 
       // packages
       p.putBoolean("showPackages", showPackages);
@@ -575,7 +670,12 @@ public class BrowserConfiguration implements Configuration {
       includeForeignDisconnectedElements = p.getBoolean("includeForeignDisconnectedElements", includeForeignDisconnectedElements);
       includeParentRelations = p.getBoolean("includeParentRelations", includeParentRelations);
       includeAlias = p.getBoolean("includeAlias", includeAlias);
+      showStrictIndividuals = p.getBoolean("showStrictIndividuals", showStrictIndividuals);
       logLevel = (short) p.getInt("logLevel", logLevel);
+      
+      // reasoner
+      useReasoner = p.getBoolean("useReasoner", useReasoner);
+      reasonerRules = PreferencesHelper.getFile(p, "reasonerRules", reasonerRules);
 
       // diagrams
       showAlias = p.getBoolean("showAlias", showAlias);
@@ -585,8 +685,9 @@ public class BrowserConfiguration implements Configuration {
       showIndividuals = p.getBoolean("showIndividuals", showIndividuals);
       maximumRadius = p.getInt("maximumRadius", maximumRadius);
       showInterPackageConnections = p.getBoolean("showInterPackageConnections", showInterPackageConnections);
-      showPackageParentsAsPackages = p.getBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages); 
-      layoutOptions = (short)p.getInt("superClassPosition", layoutOptions);
+      showPackagesDependencies = p.getBoolean("showPackagesDependencies", showPackagesDependencies);
+      showPackageParentsAsPackages = p.getBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages);
+      layoutOptions = (short) p.getInt("superClassPosition", layoutOptions);
 
       // parsing
       includeIndividuals = p.getBoolean("includeIndividuals", includeIndividuals);
@@ -604,7 +705,7 @@ public class BrowserConfiguration implements Configuration {
       // SPARQL
       addPrefixInSPARQL = p.getBoolean("addPrefixInSPARQL", addPrefixInSPARQL);
       addGeoSPARQLPrefixInSPARQL = p.getBoolean("addGeoSPARQLPrefixInSPARQL", addGeoSPARQLPrefixInSPARQL);
-      addOwlTimePrefixInSPARQL = p.getBoolean("addOwlTimePrefixInSPARQL", addOwlTimePrefixInSPARQL);    
+      addOwlTimePrefixInSPARQL = p.getBoolean("addOwlTimePrefixInSPARQL", addOwlTimePrefixInSPARQL);
       basePrefix = p.get("basePrefix", basePrefix);
 
       // scripts
@@ -614,11 +715,16 @@ public class BrowserConfiguration implements Configuration {
       padWidth = p.getInt("padWidth", padWidth);
       padHeight = p.getInt("padHeight", padHeight);
       customGraphStylesFile = PreferencesHelper.getFileRelativeTo(p, "customGraphStyles", customGraphStylesFile, dir);
-      hasCustomStyles = p.getBoolean("hasCustomStyles", hasCustomStyles);
       if (customGraphStylesFile != null && customGraphStylesFile.exists()) {
          setCustomStylesConfiguration(customGraphStylesFile);
       } else {
          customGraphStyles.reset();
+      }
+      packageConnexionStylesFile = PreferencesHelper.getFileRelativeTo(p, "packageConnexionStyles", packageConnexionStylesFile, dir);
+      if (packageConnexionStylesFile != null && packageConnexionStylesFile.exists()) {
+         setPackageConnexionStyles(packageConnexionStylesFile);
+      } else {
+         packageConnexionStyles.reset();
       }
 
       // yEd
@@ -627,7 +733,7 @@ public class BrowserConfiguration implements Configuration {
 
       // packages
       showPackages = p.getBoolean("showPackages", showPackages);
-      acceptSubPackages =  p.getBoolean("acceptSubPackages", acceptSubPackages);
+      acceptSubPackages = p.getBoolean("acceptSubPackages", acceptSubPackages);
       showPackagesAsClosed = p.getBoolean("showPackagesAsClosed", showPackagesAsClosed);
       showPackagesInPackageView = p.getBoolean("showPackagesInPackageView", showPackagesInPackageView);
       hasPackagesConfiguration = p.getBoolean("hasPackagesConfiguration", hasPackagesConfiguration);

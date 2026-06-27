@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 Hervé Girod
+Copyright (c) 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -35,7 +35,6 @@ package org.girod.ontobrowser.actions;
 import com.mxgraph.view.mxGraph;
 import java.io.File;
 import org.girod.ontobrowser.BrowserConfiguration;
-import org.girod.ontobrowser.OwlDiagram;
 import org.girod.ontobrowser.gui.GraphPanel;
 import org.girod.ontobrowser.gui.errors.SwingErrorLogger;
 import org.girod.ontobrowser.parsers.graph.GraphExtractor;
@@ -46,7 +45,7 @@ import org.mdi.bootstrap.swing.SwingFileProperties;
 /**
  * The Action that refresh only the tree.
  *
- * @since 0.13
+ * @version 0.19
  */
 public class RefreshTreeAction extends AbstractUpdateModelAction {
    private int selectedTab = 0;
@@ -72,7 +71,7 @@ public class RefreshTreeAction extends AbstractUpdateModelAction {
 
       boolean addThingClass = conf.addThingClass;
       boolean showPackages = conf.showPackages;
-      GraphExtractor extractor = new GraphExtractor(file, diagram.getSchema().getOntModel(), addThingClass, showPackages);
+      GraphExtractor extractor = new GraphExtractor(file, diagram.getSchema().getOntModel(), diagram.getSchema().getInfModel(), addThingClass, showPackages);
       schema = extractor.getGraph();
       diagram.setSchema(schema);
       mxGraph graph = createGraph(schema);

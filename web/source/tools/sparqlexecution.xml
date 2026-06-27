@@ -29,11 +29,20 @@
    The Tools &rArr; Execute SPARQL action allows to execute a SPARQL query on the currently selected schema:
    <img id="sparqlquery" />
    
+   <messageBox type="warning">
+      SPARQL queries work with <code>SELECT</code> / <code>INSERT</code> / <code>DELETE</code> or <code>ASK</code> queries. For the moment
+      <code>CONSTRUCT</code> or <code>DESCRIBE</code> queries are not handled.
+   </messageBox>
+   
    The query window lets you save the query to the disk, or load a query on the disk.
 
    <title title="query result" />
-   If the query executes correctly, we will have the folowing result window:
+   If the query executes correctly, we will have the following result window:
    <img id="sparqlresult" />
+   
+   <messageBox type="info">
+      For an <code>ASK</code> query, the result will be true of false.
+   </messageBox>   
    
    The result window lets you save the query or the result to the disk.
 

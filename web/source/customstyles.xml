@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <article desc="custom styles">
    <meta desc="This article presents the customization of the graph style" />
-   The <ref id="configuration#Styles settings" desc="Styles settings" /> allows to configure the style of the diagram. This setting allows to specify
+   The <ref id="configuration#Custom Styles" desc="Custom Styles setting" /> allows to configure the style of the diagram. This setting allows to specify
    a file which will define the custom style for the diagram.
 
    <title title="file grammar" />
@@ -10,11 +10,11 @@
    <title title="file content"/>
    There are several <code>element</code> nodes for the different types of Owl/RDF elements:
    <ul>
-      <li>The <code>class</code> is used for the representation of a Class</li>
-      <li>The <code>package</code> is used for the representation of a <ref id="packages" desc="package" /></li>
-      <li>The <code>individual</code> is used for the representation of an Individual</li>
-      <li>The <code>property</code> is used for the representation of a Data property</li>
-      <li>The <code>externalPackage</code> is used for the representation of an external package when exporting the content of a package</li>
+      <li>The <code>class</code> element is used for the representation of a Class</li>
+      <li>The <code>package</code> element is used for the representation of a <ref id="packages" desc="package" /></li>
+      <li>The <code>individual</code> element is used for the representation of an Individual</li>
+      <li>The <code>property</code> element is used for the representation of a Data property</li>
+      <li>The <code>externalPackage</code> element is used for the representation of an external package when exporting the content of a package</li>
    </ul>
    Under each of this element:
    <ul>

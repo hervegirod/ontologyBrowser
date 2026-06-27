@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article desc="Packages connexion styles">
+   <meta desc="This article presents the customization of the packages connexions" />
+   The <ref id="configuration#Packages Connexion Styles" desc="Packages Connexion Styles setting" /> allows to configure the style of the connexions between 
+   <ref id="Packages" />s.
+
+   <title title="file grammar" />
+   The <resource href="packageConnexionStyles.xsd">packageConnexionStyles.xsd</resource> specifies the grammar of the xml file specifying the Packages Connexion styles.
+
+   <title title="file content"/>
+   <title level="2" title="root element"/>
+   The <code>connexionStyles</code> root element has several optional attributes:
+   <ul>
+      <li>The <code>defaultWidth</code> specifies the default width of connexions between packages</li>
+      <li>The <code>defaultColor</code> specifies the default html color of connexions between packages</li>
+   </ul>
+   
+   <title level="2" title="children elements"/>
+   Each <code>connexionStyle</code> element specify a type of connexion:
+   <ul>
+      <li>The <code>from</code> specifies from how much connexions this style should be applied</li>
+      <li>The <code>width</code> specifies the width of the connexion</li>
+      <li>The <code>color</code> specifies the html color of the connexion</li>
+   </ul>
+
+   <title title="example"/>
+   <pre syntax="xml">
+      &lt;connexionStyles&gt;
+         &lt;connexionType from="5" width="2" color="black" /&gt;
+         &lt;connexionType from="15" width="3" color="black" /&gt;
+         &lt;connexionType from="50" width="5" color="orange" /&gt;
+         &lt;connexionType from="100" width="10" color="red" /&gt;
+      &lt;/connexionStyles&gt;
+   </pre>
+
+   <see id="configuration#Styles settings" desc="Styles settings" />
+   <see id="diagrams content" />
+   <cat id="general" />
+</article>

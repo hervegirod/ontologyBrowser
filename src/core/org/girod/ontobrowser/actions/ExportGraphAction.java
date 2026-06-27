@@ -38,8 +38,10 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import org.girod.jgraphml.model.Arrows;
+import org.girod.jgraphml.model.EdgeLabel;
 import org.girod.jgraphml.model.GraphMLEdge;
 import org.girod.jgraphml.model.GraphMLGroupNode;
 import org.girod.jgraphml.model.GraphMLNode;
@@ -51,6 +53,7 @@ import org.girod.jgraphml.model.ShapeType;
 import org.girod.ontobrowser.BrowserConfiguration;
 import org.girod.ontobrowser.OwlDiagram;
 import org.girod.ontobrowser.gui.CustomGraphStyles;
+import org.girod.ontobrowser.gui.PackageConnexionStyles;
 import org.girod.ontobrowser.model.ElementKey;
 import org.girod.ontobrowser.model.OwlClass;
 import org.girod.ontobrowser.model.OwlDatatypeProperty;
@@ -137,6 +140,15 @@ public class ExportGraphAction extends AbstractExportGraphAction {
          return packagesNodes.get(thePackageKey);
       }
    }
+   
+   private PackageParent getPackageParent(ElementKey key, OwlClass owlClass) {
+      if (packagesNodes == null || !owlClass.isPackageOrInPackage()) {
+         return null;
+      } else {
+         ElementKey thePackageKey = owlClass.getPackage(false);
+         return new PackageParent(thePackageKey, packagesNodes.get(thePackageKey));
+      }
+   }
 
    private GraphMLNode addIndividual(OwlClass owlClass, GraphMLGroupNode groupNode, GraphMLNode node, OwlIndividual individual) {
       GraphMLNode inode;
@@ -158,9 +170,7 @@ public class ExportGraphAction extends AbstractExportGraphAction {
          edge.setPortConstraint(PortConstraints.SOURCE, PortConstraints.POSITION_NORTH);
       }
       Arrows arrows = edge.getArrows();
-
       arrows.setSource(Arrows.NONE);
-
       arrows.setTarget(Arrows.NONE);
       return inode;
    }
@@ -243,6 +253,11 @@ public class ExportGraphAction extends AbstractExportGraphAction {
    }
 
    private void exportProperties(Map<ElementKey, OwlClass> owlClasses) {
+      Map<EdgeKey, EdgeContent> edges = null;
+      if (showPackagesDependencies) {
+         edges = new HashMap<>();
+      }
+
       Set<ElementKey> inversePropertiesToSkip = new HashSet<>();
       // properties
       Iterator<ElementKey> it = owlClasses.keySet().iterator();
@@ -290,16 +305,48 @@ public class ExportGraphAction extends AbstractExportGraphAction {
                                  pack2 = schema.getOwlClass(pack2.getPackage());
                                  IGraphMLNode pack1Node = elementToNode.get(pack1.getKey());
                                  IGraphMLNode pack2Node = elementToNode.get(pack2.getKey());
-                                 GraphMLEdge edge = graph.addEdge(pack1Node, pack2Node);
-                                 addLabelOnEdge(edge, objectProp);
+                                 if (edges == null) {
+                                    GraphMLEdge edge = graph.addEdge(pack1Node, pack2Node);
+                                    addLabelOnEdge(edge, objectProp);
+                                 } else {
+                                    EdgeKey edgeKey = new EdgeKey(pack1, pack2);
+                                    EdgeContent edgeContent;
+                                    if (edges.containsKey(edgeKey)) {
+                                       edgeContent = edges.get(edgeKey);
+                                    } else {
+                                       GraphMLEdge edge = graph.addEdge(pack1Node, pack2Node);
+                                       Arrows arrows = edge.getArrows();
+                                       arrows.setSource(Arrows.STANDARD);
+                                       arrows.setTarget(Arrows.NONE);
+                                       edgeContent = new EdgeContent(edge, pack1Node, pack2Node);
+                                       edges.put(edgeKey, edgeContent);
+                                    }
+                                    edgeContent.incrementCardinality();
+                                 }
                               }
                            }
                         } else {
                            IGraphMLNode rangeNode = elementToNode.get(propKey);
-                           GraphMLEdge edge = graph.addEdge(rangeNode, theNode);
-                           addLabelOnEdge(edge, objectProp);
-                           if (showRelationsConstraints) {
-                              addCardinalityRestriction(objectProp, edge);
+                           if (edges == null) {
+                              GraphMLEdge edge = graph.addEdge(theNode, rangeNode);
+                              addLabelOnEdge(edge, objectProp);
+                              if (showRelationsConstraints) {
+                                 addCardinalityRestriction(objectProp, edge);
+                              }
+                           } else {
+                              EdgeKey edgeKey = new EdgeKey(key, propKey);
+                              EdgeContent edgeContent;
+                              if (edges.containsKey(edgeKey)) {
+                                 edgeContent = edges.get(edgeKey);
+                              } else {
+                                 GraphMLEdge edge = graph.addEdge(theNode, rangeNode);
+                                 Arrows arrows = edge.getArrows();
+                                 arrows.setSource(Arrows.STANDARD);
+                                 arrows.setTarget(Arrows.NONE);
+                                 edgeContent = new EdgeContent(edge, theNode, rangeNode);
+                                 edges.put(edgeKey, edgeContent);
+                              }
+                              edgeContent.incrementCardinality();
                            }
                         }
                      }
@@ -326,6 +373,23 @@ public class ExportGraphAction extends AbstractExportGraphAction {
                   }
                }
             }
+         }
+      }
+      if (edges != null) {
+         Iterator<EdgeContent> it2 = edges.values().iterator();
+         while (it2.hasNext()) {
+            EdgeContent edgeContent = it2.next();
+            GraphMLEdge edge = edgeContent.getEdge();
+            EdgeLabel elabel = edge.createLabel(true);
+            elabel.setLabel("" + edgeContent.getCardinality());
+            EdgeLabel.ParamModel model = elabel.getParameterModel();
+            model.setAutoFlip(true);
+            model.setAutoRotate(true);
+
+            int cardinality = edgeContent.getCardinality();
+            PackageConnexionStyles.ConnexionStyle style = packageConnStyles.getStyle(cardinality);
+            edge.getLineStyle().setWidth(style.getWidth());
+            edge.getLineStyle().setColor(style.getColor());
          }
       }
    }
@@ -428,5 +492,41 @@ public class ExportGraphAction extends AbstractExportGraphAction {
 
       export();
       saveDiagram();
+   }
+   
+   private class PackageParent {
+      private final ElementKey packageKey;
+      private final GraphMLGroupNode packageNode;
+      
+      private PackageParent(ElementKey packageKey, GraphMLGroupNode packageNode) {
+         this.packageKey = packageKey;
+         this.packageNode = packageNode;         
+      }
+
+      @Override
+      public int hashCode() {
+         int hash = 5;
+         hash = 61 * hash + Objects.hashCode(this.packageKey);
+         return hash;
+      }
+
+      @Override
+      public boolean equals(Object obj) {
+         if (this == obj) {
+            return true;
+         }
+         if (obj == null) {
+            return false;
+         }
+         if (getClass() != obj.getClass()) {
+            return false;
+         }
+         final PackageParent other = (PackageParent) obj;
+         if (!Objects.equals(this.packageKey, other.packageKey)) {
+            return false;
+         }
+         return true;
+      }
+      
    }
 }

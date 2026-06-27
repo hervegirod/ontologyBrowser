@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2022, 2023, 2024, 2028 Hervé Girod
+Copyright (c) 2021, 2022, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -55,13 +55,14 @@ import org.girod.ontobrowser.parsers.graph.LayoutOptions;
 /**
  * This class encapsulates the settings.
  *
- * @version 0.17.2
+ * @version 0.19
  */
 public class BrowserSettings {
    private static BrowserSettings settings = null;
    private File dir = new File(System.getProperty("user.dir"));
    private MenuFactory factory = null;
    private final PropertyEditor generalSettings = new PropertyEditor();
+   private final PropertyEditor reasonerSettings = new PropertyEditor();
    private final PropertyEditor diagramsSettings = new PropertyEditor();
    private final PropertyEditor parsingSettings = new PropertyEditor();
    private final PropertyEditor schemasSettings = new PropertyEditor();
@@ -80,12 +81,17 @@ public class BrowserSettings {
    private JCheckBox includeForeignDisconnectedElementsCb;
    private JCheckBox includeParentRelationsCb;
    private JCheckBox includeAliasCb;
+   private JCheckBox showStrictIndividualsCb;
    private JComboBox logLevelCb;
+   private JCheckBox useReasonerCb;
+   private JFileSelector rulesFs;
+   
    // parsing
    private JCheckBox includeIndividualsCb;
    private JCheckBox addThingClassCb;
    private JCheckBox strictModeCb;
    private JComboBox modelSpecCb;
+   
    // diagrams
    private JCheckBox showAliasCb;
    private JCheckBox showRelationsConstraintsCb;
@@ -94,30 +100,38 @@ public class BrowserSettings {
    private JCheckBox showIndividualsCb;
    private JCheckBox showInterPackageConnectionsCb;
    private JCheckBox showPackageParentsAsPackagesCb;
+   private JCheckBox showPackagesDependenciesCb;
    private final SpinnerNumberModel maximumRadiusSpinnerModel = new SpinnerNumberModel(1, 1, 10, 1);
    private JSpinner maximumRadiusSpinner;   
+   
    // Packages
    private JCheckBox showPackagesCb;
    private JCheckBox acceptSubPackagesCb;
    private JCheckBox showPackagesAsClosedCb;
    private JCheckBox showPackagesInPackageViewCb;
+   
    // SPARQL
    private JCheckBox prefixInSPARQLCb;
    private JCheckBox prefixGeoSPARQLInSPARQLCb;
    private JCheckBox prefixOwlTimeInSPARQLCb;   
    private JTextField basePrefixTf;
+   
    // scripts
    private JCheckBox endAtFirstExceptionCb;
+   
    // Styles
    private final SpinnerNumberModel padWidthSpinnerModel = new SpinnerNumberModel(15, 0, 100, 1);
    private JSpinner padWidthSpinner;
    private final SpinnerNumberModel padHeightSpinnerModel = new SpinnerNumberModel(11, 0, 100, 1);
    private JSpinner padHeightSpinner;
    private JFileSelector customStylesFs;
+   private JFileSelector packageConnexionStylesFs;
    private JComboBox layoutOptionCb;
+   
    // yEd
    private JFileSelector yedExeDirectoryFs;
    private JFileSelector packagesConfigurationFs;
+   
    // schemas locations
    private JFileSelector schemasRepositoryFs;
    private JCheckBox builtinSchemasCb;
@@ -178,6 +192,15 @@ public class BrowserSettings {
    public PropertyEditor getSchemasSettings() {
       return schemasSettings;
    }
+   
+   /**
+    * Return the reasoner Settings.
+    *
+    * @return the reasoner Settings
+    */
+   public PropertyEditor getReasonerSettings() {
+      return reasonerSettings;
+   }   
 
    /**
     * Return the SPARQL Settings.
@@ -240,7 +263,18 @@ public class BrowserSettings {
       multiSelectionCb.setSelected(conf.multiSelection);
       includeParentRelationsCb.setSelected(conf.includeParentRelations);
       includeAliasCb.setSelected(conf.includeAlias);
+      showStrictIndividualsCb.setSelected(conf.showStrictIndividuals);
       logLevelCb.setSelectedItem(getLogItem(conf.logLevel));
+      
+      // Reasoner
+      useReasonerCb.setSelected(conf.isUsingReasoner());
+      if (conf.isUsingReasoner()) {         
+         rulesFs.setSelectedFile(conf.getReasonerConfiguration());
+      } else {
+         rulesFs.setSelectedFile(null);
+         rulesFs.setCurrentDirectory(dir);
+      }         
+      rulesFs.setEnabled(conf.isUsingReasoner());
 
       // diagrams
       showRelationsConstraintsCb.setSelected(conf.showRelationsConstraints);
@@ -249,6 +283,8 @@ public class BrowserSettings {
       showPropertiesCb.setSelected(conf.showProperties);
       showIndividualsCb.setSelected(conf.showIndividuals);
       showInterPackageConnectionsCb.setSelected(conf.showInterPackageConnections);
+      showPackagesDependenciesCb.setSelected(conf.showPackagesDependencies);
+      showPackageParentsAsPackagesCb.setSelected(conf.showPackageParentsAsPackages);            
       maximumRadiusSpinner.setValue(conf.maximumRadius);
 
       // parsing
@@ -266,6 +302,12 @@ public class BrowserSettings {
          customStylesFs.setSelectedFile(null);
          customStylesFs.setCurrentDirectory(dir);
       }
+      if (conf.getPackageConnexionStylesFile() != null) {
+         packageConnexionStylesFs.setSelectedFile(conf.getPackageConnexionStylesFile());
+      } else {
+         packageConnexionStylesFs.setSelectedFile(null);
+         packageConnexionStylesFs.setCurrentDirectory(dir);
+      }      
       layoutOptionCb.setSelectedItem(this.getLayoutOption(conf.layoutOptions));
 
       // Packages
@@ -313,6 +355,7 @@ public class BrowserSettings {
     */
    public void initialize() {
       initializeGeneralSettings();
+      initializeReasonerSettings();
       initializeDiagramSettings();
       initializeParsingSettings();
       initializeSchemasSettings();
@@ -371,6 +414,24 @@ public class BrowserSettings {
             }
          }
       });
+      
+      packageConnexionStylesFs = new JFileSelector("Packages Connexion Styles");
+      packageConnexionStylesFs.setHasOptionalFiles(true);
+      packageConnexionStylesFs.setCurrentDirectory(_dir);
+      packageConnexionStylesFs.setFileSelectionMode(JFileChooser.FILES_ONLY);
+      packageConnexionStylesFs.setFileFilter(conf.xmlfilter);
+      packageConnexionStylesFs.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            File file = ((JFileChooser) e.getSource()).getSelectedFile();
+            if (file != null) {
+               conf.setPackageConnexionStyles(file);
+               dir = file.getParentFile();
+            } else {
+               conf.setPackageConnexionStyles(null);
+            }
+         }
+      });      
 
       padWidthSpinner = new JSpinner(padWidthSpinnerModel);
       padWidthSpinner.setEditor(new JSpinner.NumberEditor(padWidthSpinner, "###"));
@@ -523,7 +584,8 @@ public class BrowserSettings {
     */
    private void initializeDiagramSettings() {
       BrowserConfiguration conf = BrowserConfiguration.getInstance();
-
+   
+      // show alias
       showAliasCb = new JCheckBox("", conf.showAlias);
       showAliasCb.setBackground(Color.WHITE);
       showAliasCb.addActionListener((ActionEvent e) -> {
@@ -558,6 +620,12 @@ public class BrowserSettings {
       showInterPackageConnectionsCb.setBackground(Color.WHITE);
       showInterPackageConnectionsCb.addActionListener((ActionEvent e) -> {
          conf.showInterPackageConnections = showInterPackageConnectionsCb.isSelected();
+      });
+      
+      showPackagesDependenciesCb = new JCheckBox("", conf.showPackagesDependencies);
+      showPackagesDependenciesCb.setBackground(Color.WHITE);
+      showPackagesDependenciesCb.addActionListener((ActionEvent e) -> {
+         conf.showPackagesDependencies = showPackagesDependenciesCb.isSelected();
       });
       
       showPackageParentsAsPackagesCb = new JCheckBox("", conf.showPackageParentsAsPackages);
@@ -628,7 +696,7 @@ public class BrowserSettings {
     */
    private void initializeGeneralSettings() {
       BrowserConfiguration conf = BrowserConfiguration.getInstance();
-
+      
       autoRefreshCb = new JCheckBox("", conf.autoRefresh);
       autoRefreshCb.setBackground(Color.WHITE);
       autoRefreshCb.addActionListener((ActionEvent e) -> {
@@ -677,7 +745,13 @@ public class BrowserSettings {
       includeAliasCb.addActionListener((ActionEvent e) -> {
          conf.includeAlias = includeAliasCb.isSelected();
       });
-
+      
+      showStrictIndividualsCb = new JCheckBox("", conf.showStrictIndividuals);
+      showStrictIndividualsCb.setBackground(Color.WHITE);
+      showStrictIndividualsCb.addActionListener((ActionEvent e) -> {
+         conf.showStrictIndividuals = showStrictIndividualsCb.isSelected();
+      });      
+      
       // log level
       String[] logLevelType = {"No Logging", "Log All", "Log Warnings", "Log Errors"};
       logLevelCb = new JComboBox<>(logLevelType);
@@ -687,7 +761,32 @@ public class BrowserSettings {
          public void itemStateChanged(ItemEvent e) {
             conf.logLevel = getLogLevel(logLevelCb.getSelectedItem().toString());
          }
-      });
+      });           
+   }
+   
+   private void initializeReasonerSettings() {
+      BrowserConfiguration conf = BrowserConfiguration.getInstance();
+      File _dir = conf.getDefaultDirectory();      
+      
+      // reasoner
+      useReasonerCb = new JCheckBox("", conf.isUsingReasoner());
+      useReasonerCb.setBackground(Color.WHITE);
+      useReasonerCb.addActionListener((ActionEvent e) -> {
+         conf.useReasoner(useReasonerCb.isSelected());
+         rulesFs.setEnabled(useReasonerCb.isSelected());
+      });   
+      
+      rulesFs = new JFileSelector("Reasoner Rules");
+      rulesFs.setCurrentDirectory(_dir);
+      rulesFs.setFileSelectionMode(JFileChooser.FILES_ONLY);
+      rulesFs.setFileFilter(conf.rulesfilter);
+      rulesFs.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            File file = ((JFileChooser) e.getSource()).getSelectedFile();
+            conf.setReasonerConfiguration(file);
+         }
+      });    
    }
 
    private short getLogLevel(String logItem) {
@@ -703,7 +802,7 @@ public class BrowserSettings {
          default:
             return ErrorLevel.NO_LOGGING;
       }
-   }
+   } 
 
    private String getLogItem(short logLevel) {
       switch (logLevel) {
@@ -813,6 +912,7 @@ public class BrowserSettings {
       generalSettings.addProperty(showOwnElementsInBoldCb, "", "Show Own Elements in Bold");
       generalSettings.addProperty(includeParentRelationsCb, "", "Include Parent Relations in Dependencies");
       generalSettings.addProperty(includeAliasCb, "", "Include Alias Relations in Dependencies");
+      generalSettings.addProperty(showStrictIndividualsCb, "", "Show Only Direct Individuals in Dependencies");
       generalSettings.addProperty(logLevelCb, "", "Log Level");
       generalSettings.setVisible(true);
 
@@ -822,6 +922,7 @@ public class BrowserSettings {
       diagramsSettings.addProperty(showIndividualsCb, "", "Show Individuals");
       diagramsSettings.addProperty(showInterPackageConnectionsCb, "", "Show Inter-package Connections");
       diagramsSettings.addProperty(showPackageParentsAsPackagesCb, "", "Show Package Parents as Packages");
+      diagramsSettings.addProperty(showPackagesDependenciesCb, "", "Show Packages Dependencies Only");
       diagramsSettings.addProperty(maximumRadiusSpinner, "", "Maximum Class Radius");
       diagramsSettings.addProperty(showAliasCb, "", "Show Alias");
       diagramsSettings.setVisible(true);
@@ -837,6 +938,10 @@ public class BrowserSettings {
       schemasSettings.addProperty(builtinSchemasCb, "", "Use Built-in Schemas");
       schemasSettings.addProperty(schemasLocationsFs, "", "Schemas Alternate Locations");
       schemasSettings.setVisible(true);
+      
+      reasonerSettings.addProperty(useReasonerCb, "", "Use Reasoner");
+      reasonerSettings.addProperty(rulesFs, "", "Reasoner Rules");      
+      reasonerSettings.setVisible(true);      
 
       sparqlSettings.addProperty(prefixInSPARQLCb, "", "Add Prefix in SPARQL Requests");
       sparqlSettings.addProperty(prefixGeoSPARQLInSPARQLCb, "", "Add GeoSPARQL PREFIX in SPARQL Requests");
@@ -850,6 +955,7 @@ public class BrowserSettings {
       styleSettings.addProperty(padWidthSpinner, "", "Width Padding");
       styleSettings.addProperty(padHeightSpinner, "", "Height Padding");
       styleSettings.addProperty(customStylesFs, "", "Custom Styles");
+      styleSettings.addProperty(packageConnexionStylesFs, "", "Packages Connexion Styles");
       styleSettings.addProperty(layoutOptionCb, "", "Layout Option");
       styleSettings.setVisible(true);
 

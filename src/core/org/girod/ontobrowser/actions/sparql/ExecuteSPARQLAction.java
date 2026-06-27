@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -44,7 +44,6 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import org.apache.jena.ontology.OntModel;
 import org.apache.jena.query.Query;
 import org.apache.jena.query.QueryExecution;
 import org.apache.jena.query.QueryExecutionFactory;
@@ -52,6 +51,7 @@ import org.apache.jena.query.QueryFactory;
 import org.apache.jena.query.QueryParseException;
 import org.apache.jena.query.ResultSet;
 import org.apache.jena.query.ResultSetFormatter;
+import org.apache.jena.rdf.model.InfModel;
 import org.girod.ontobrowser.BrowserConfiguration;
 import org.girod.ontobrowser.gui.errors.SwingErrorLogger;
 import org.girod.ontobrowser.model.OwlSchema;
@@ -65,7 +65,7 @@ import org.mdiutil.io.FileUtilities;
 /**
  * A Sparql action, which executes a SPARQL query.
  *
- * @version 0.13
+ * @version 0.19
  */
 public class ExecuteSPARQLAction extends AbstractMDIAction {
    private final OwlSchema schema;
@@ -92,7 +92,7 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
 
    @Override
    public void run() throws Exception {
-      OntModel model = schema.getOntModel();
+      InfModel model = schema.getEffectiveInfModel();
       BrowserConfiguration conf = BrowserConfiguration.getInstance();
       boolean addPrefix = conf.addPrefixInSPARQL;
       if (conf.addGeoSPARQLPrefixInSPARQL) {
@@ -111,8 +111,15 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
       try {
          Query query = QueryFactory.create(queryAsString);
          try ( QueryExecution qexec = QueryExecutionFactory.create(query, model)) {
-            ResultSet resultsSet = qexec.execSelect();
-            resultAsString = ResultSetFormatter.asText(resultsSet);
+            if (query.isSelectType()) {
+               ResultSet resultsSet = qexec.execSelect();
+               resultAsString = ResultSetFormatter.asText(resultsSet);
+            } else if (query.isAskType()) {
+               boolean b = qexec.execAsk();
+               resultAsString = b ? "true" : "false";
+            } else {
+               resultAsString = "Undefined Query type";
+            }
          }
       } catch (QueryParseException e) {
          SPARQLErrorWindow error = new SPARQLErrorWindow(sparql, offset, e);

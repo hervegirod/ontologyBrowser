@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <article desc="configuration">
-   <meta desc="This article presents the configuration of the application" />
+   <altTitle desc="settings" />
+   <meta desc="This article presents the settings of the application" />
    The Options &rArr; Settings action allows to edit the configuration of the tool.
 
    The configuration of the tool has the following categories of settings:
@@ -31,6 +32,7 @@
       <li>"Show Own Elements in Bold": checked if elements which are in the default namespace are presented in Bold in the tree</li>         
       <li>"Include Parent Relations in Dependencies": checked if the Superclass relations must be shown in the Dependencies window for a Class</li>
       <li>"Include Alias Relations in Dependencies": checked if the Alias relations must be shown in the Dependencies window for a Class</li>
+      <li>"Show Only Direct Individuals in Dependencies": checked if only the directn indivisduals of  Class are shown in the <ref id="Class dependencies" /> window</li>
       <li>"Log Level": specifies the Log level which will be shown in the console</li>
    </ul>
 
@@ -100,13 +102,21 @@
    </ul>
 
    <title title="Styles settings" />
-   <moreInfo id="custom styles" />
+   <moreInfo>
+      <info id="custom styles" />
+      <info id="Packages connexion styles" />
+   </moreInfo>
    These settings are about the diagrams style.
    <img id="configStyles" />
    <ul>
       <li>"Width Padding" : the padding for the boxes widths</li>
       <li>"Height Padding" : the padding for the boxes height</li>
-      <li>"Custom Styles": Specify the XML file for the custom style of diagrams</li>
+      <li>
+         <anchor id="Custom Styles" />"Custom Styles": Specify the XML file for the custom style of diagrams. See also <ref id="custom styles" />
+      </li>
+      <li>
+         <anchor id="Packages Connexion Styles" />"Packages Connexion Styles": Specify the XML file for the styles of <ref id="Packages" /> connexions. See also <ref id="Packages connexion styles" />
+      </li>
       <li>"Layout option": Specify how the layout of diagrams is computed for the <ref id="Yed"/> export. See also <ref id="Diagrams export layout" /></li>
    </ul>
 

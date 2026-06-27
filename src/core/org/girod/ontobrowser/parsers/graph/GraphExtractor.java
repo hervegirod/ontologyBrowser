@@ -59,6 +59,7 @@ import org.apache.jena.ontology.OntologyException;
 import org.apache.jena.ontology.Restriction;
 import org.apache.jena.ontology.SomeValuesFromRestriction;
 import org.apache.jena.ontology.UnionClass;
+import org.apache.jena.rdf.model.InfModel;
 import org.apache.jena.rdf.model.Literal;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
@@ -100,7 +101,7 @@ import org.girod.ontobrowser.utils.DatatypeUtils;
 /**
  * This class allows to extract the graph from an Owl model.
  *
- * @version 0.17.1
+ * @version 0.19
  */
 public class GraphExtractor extends AbstractWarningAction {
    private static final ElementKey TYPE_NS = ElementKey.create("http://www.w3.org/1999/02/22-rdf-syntax-ns#", "type");
@@ -108,6 +109,7 @@ public class GraphExtractor extends AbstractWarningAction {
    private static final ElementKey DESCRIPTION_NS = ElementKey.create("http://purl.org/dc/terms/#", "Description");
    private final File file;
    private final OntModel model;
+   private final InfModel infModel;
    private OwlSchema graph = null;
    private ElementKey thingKey = null;
    private final boolean addThingClass;
@@ -126,14 +128,16 @@ public class GraphExtractor extends AbstractWarningAction {
     *
     * @param file the file
     * @param model the Owl model
+    * @param infModel the inference model
     */
-   public GraphExtractor(File file, OntModel model) {
-      this(file, model, true, false);
+   public GraphExtractor(File file, OntModel model, InfModel infModel) {
+      this(file, model, infModel, true, false);
    }
 
-   public GraphExtractor(File file, OntModel model, boolean addThingClass, boolean showPackages) {
+   public GraphExtractor(File file, OntModel model, InfModel infModel, boolean addThingClass, boolean showPackages) {
       this.file = file;
       this.model = model;
+      this.infModel = infModel;
       this.showPackages = showPackages;
       if (showPackages) {
          this.addThingClass = false;
@@ -286,6 +290,7 @@ public class GraphExtractor extends AbstractWarningAction {
    public OwlSchema getGraph() throws OntologyException {
       BrowserConfiguration conf = BrowserConfiguration.getInstance();
       graph = new OwlSchema(model, representationType, file);
+      graph.setInfModel(infModel);
       namespaceFromFile = graph.getPotentialNamespaceFromFile();
       defaultNamespace = graph.getDefaultNamespace();
       defaultSquashedNamespace = graph.getDefaultSquashedNamespace();
