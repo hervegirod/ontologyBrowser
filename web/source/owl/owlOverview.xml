@@ -77,7 +77,6 @@
    This request will retrieve the name and email for all the individuals of the <code>Person</code> class in the <code>foaf</code> ontology.
 
    <title title="Geosparql" />
-   <moreInfo id="Geosparql support" />
    The GeoSPARQL standard supports representing and querying geospatial data on the Semantic Web.
    GeoSPARQL defines a vocabulary for representing geospatial data in RDF, and it defines an extension to the SPARQL query language for processing geospatial data.
 
