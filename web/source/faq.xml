@@ -3,8 +3,9 @@
    <meta desc="Frequently Asked Questions" />
 
    <title title="What is ontologyBrowser"/>
-   The ontologyBrowser application allows to browse the content of an OWL/RDF model. Note that you can't edit the ontology in the tool and must use a decicated
-   tool such as <a href="https://protege.stanford.edu/">Protege</a> to do it.
+   The ontologyBrowser application allows to browse the content of an <ref id="Owl Overview" desc="OWL/RDF" /> model. 
+   
+   Note that you can't edit the ontology in the tool and must use a dedicated tool such as <a href="https://protege.stanford.edu/">Protege</a> to do it.
 
    <title title="Which version of Java should I use?"/>
    The latest version of the project require Java 8 or greater.

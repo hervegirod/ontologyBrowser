@@ -4,7 +4,8 @@
    <meta desc="This article presents the OwlScriptHelper class" />
    The script always has access to an instance of the <javadoc api="api" path="org.girod.ontobrowser.script.OwlScriptHelper"/> class called <code>helper</code>.
 
-   This class has several utility methods:
+   <title title="Utility methods to get elements"/>
+   This class has several utility methods to get elements:
    <ul>
       <li>The <javadoc api="api" path="org.girod.ontobrowser.script.OwlScriptHelper" member="getDataProperties(org.girod.ontobrowser.model.OwlClass, org.girod.ontobrowser.model.ElementFilter)"/>
          method allows to get the Data properties associated with a Class</li>
@@ -62,7 +63,7 @@
    </pre>
    
    <title title="adding elements in the Schema"/>
-   It is possible to modify the underlying Owl/RDF schema in the script.
+   It is possible to modify the underlying <ref id="Owl Overview" desc="OWL/RDF" /> schema in the script.
    
    <messageBox type="info">
       Note that you can get the key for a prefix or a name using the script helper. See <ref id="ElementKey#creating a key for an element" desc="ElementKey"/>
@@ -136,6 +137,13 @@
       String targetName = ... // the key for the target Individual   
       helper.addIndividualDataPropertyValue(individualKey, propertyName, targetName);
    </pre>   
+   
+   <title level="2" title="setting the GEOSPARQL position of an element"/>
+   The following methods method allow to set the GEOSPARQL position of an Individual:  
+   <ul>
+      <li>The <javadoc api="api" path="org.girod.ontobrowser.script.OwlScriptHelper" member="setPosition(org.girod.ontobrowser.model.ElementKey element, double lat, double lon)" /> method</li>
+      <li>The <javadoc api="api" path="org.girod.ontobrowser.script.OwlScriptHelper" member="setPosition(org.girod.ontobrowser.model.OwlIndividual individual, double lat, double lon)" /> method</li>      
+   </ul>
    
    <title level="2" title="getting datatype properties values"/>   
    One global method allows to get the datatype properties value for an individual:

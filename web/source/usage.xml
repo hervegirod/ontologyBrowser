@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <article desc="Usage">
    <meta desc="This article presents the usage of the application" />
-   This application allows to open a OWL/RDF model, and generate a GraphML diagram compatible with the popular yEd editor.
+   This application allows to open an <ref id="Owl Overview" desc="OWL/RDF" /> model, and generate a GraphML diagram compatible with the popular yEd editor.
 
    The tool present the class hierarchy, and also the relations between classes and Data properties.
 
@@ -46,5 +46,6 @@
    The Options &rArr; Settings action allows to edit the configuration of the tool.
 
    <see id="Browser" />
+   <see id="Owl Overview" />
    <cat id="general" />
 </article>

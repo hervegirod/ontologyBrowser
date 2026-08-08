@@ -21,7 +21,7 @@
    <ul>
       <li>"File": To open an Owl/RDF graph or save the selected graph as a graphML diagram (compatible with the <ref id="yEd" /> free editor)</li>
       <li>"Options": To set the <ref id="#configuration" desc="configuration" /></li>
-      <li>"Tools": Procides tools to use with the currently opened Schema. Currently it only contains a tool to execute SPARQL queries</li>
+      <li>"Tools": Procides tools to use with the currently opened Schema</li>
       <li>"View": To change the layout of the selected graph</li>
       <li>"Help": shows the version of the tool</li>
    </ul>
@@ -60,11 +60,13 @@
 
    <title level="2" title="Tools menu" />
    <moreInfo>
+      <info id="Show Ontology overview" />
       <info id="SPARQL execution" />
       <info id="Scripting" />
    </moreInfo>
    The Tools menu has the following elements:
    <ul>
+      <li>Show Ontology overview: <ref id="Show Ontology overview" desc="show an overview of the numebr of elements" /> on the currently selected schema</li>
       <li>Execute SPARQL: <ref id="SPARQL execution" desc="execute a SPARQL query" /> on the currently selected schema</li>
       <li>Execute Script: <ref id="Scripting" desc="execute a Script" /> on the currently selected schema</li>
       <li>Debug Script: <ref id="Debugging scripts" desc="debug a Script" /> on the currently selected schema</li>

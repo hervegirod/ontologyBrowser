@@ -50,6 +50,7 @@
       <image id="sparqlquery" url="sparqlquery.png" />
       <image id="sparqlresult" url="sparqlresult.png" />
    </category>
+   <image id="ontologyoverview" url="ontologyoverview.png" />
    <image id="treecomments" url="treecomments.png" />
    <category desc="protege">
       <image id="protegeexportowl" url="protegeexportowl.png" />

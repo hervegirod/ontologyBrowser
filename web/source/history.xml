@@ -196,6 +196,36 @@
       <li>Use jEditor 1.2.32</li>
       <li>Handle geosparql requests in SPARQL</li>
    </ul>      
-
+   
+   <title title="Version 0.18" />
+   <ul>
+      <li>Use docJGenerator 1.6.15</li>
+      <li>Use ScriptHelper 1.6.12</li>
+      <li>Use MDIFramework 1.4.12</li>
+      <li>Use MDIUtilities 1.3.21</li>
+      <li>Use jEditor 1.2.34</li>
+      <li>Revert the order of presentation in the HISTORY file</li>
+      <li>Disable the Open in yEd command if yEd is not present</li>
+      <li>Add an option to refresh the settings</li>
+      <li>Fix properties and individuals presented outside packages even if they were in packages</li>
+      <li>Add a setting to avoid to show in the diagrams the parent of a package as a package</li>     
+   </ul>      
+   
+   <title title="Version 0.19" />
+   <ul>
+      <li>Use docJGenerator 1.6.17</li>
+      <li>Use MDIFramework 1.4.16.1</li>
+      <li>Use MDIUtilities 1.3.28</li>
+      <li>Use ScriptHelper 1.6.12.1</li>
+      <li>Use jEditor 1.2.38</li>
+      <li>Fix the SPARQL syntax highlighting</li>
+      <li>Support the ASK construct in the SPARQL execution</li>
+      <li>If there is an empty prefix, take into account this empty prefix in the SPARQL execution</li>
+      <li>Add options to use a reasoner with reasoner rules</li>
+      <li>Allow to show Individuals for a Class and all its Sub-Classes in the Settings</li>
+      <li>Fix cases where if the same uri was associated to two different prefix, only one PREFIX construct would be added in the SPARQL execution</li>
+      <li>Add a method in the script helper to set the GEOSPARQL position of an individual</li> 
+      <li>Add a tool showing the number of elements in the selected Ontology</li>
+   </ul>
    <cat id="general" />
 </article>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article desc="Owl Overview" >
+   <meta desc="This article presents a quick overview of the Owl technology" />
+   The <a href="https://www.w3.org/2001/sw/wiki/OWL">Web Ontology Language (OWL)</a> is a Semantic Web language designed to represent rich and complex knowledge
+   about things, groups of things, and relations between things.
+
+   OWL is a computational logic-based language such that knowledge expressed in OWL can be exploited by computer programs,
+   e.g., to verify the consistency of that knowledge or to make implicit knowledge explicit.
+
+   OWL documents, known as ontologies, can be published in the World Wide Web and may refer to or be referred from other OWL ontologies.
+
+   OWL is part of the W3C Semantic Web technology stack, which includes:
+   <ul>
+      <li>RDF: <a href="https://www.w3.org/2001/sw/wiki/RDF">Resource Description Framework (RDF)</a></li>
+      <li>SPARQL: <a href="https://www.w3.org/2001/sw/wiki/SPARQL">SPARQL Query Language for RDF</a></li>
+      <li>etc...</li>
+   </ul>
+
+   <title title="RDF" />
+   RDF is a standard model for data interchange on the Web. RDF has features that facilitate data merging even if the underlying schemas differ,
+   and it specifically supports the evolution of schemas over time without requiring all the data consumers to be changed.
+
+   RDF extends the linking structure of the Web to use URIs to name the relationship between things as well as the two ends of the link
+   (this is usually referred to as a "triple"). Using this simple model, it allows structured and semi-structured data to be mixed, exposed, and
+   shared across different applications.
+
+   This linking structure forms a directed, labeled graph, where the edges represent the named link between two resources, represented by the graph nodes.
+   This graph view is the easiest possible mental model for RDF and is often used in easy-to-understand visual explanations.
+   
+   <title title="Abox and TBox" />
+   The terms <code>TBox</code> and <code>ABox</code> are used to describe two different types of statements in knowledge bases:
+   <ul>
+      <li><code>TBox</code> statements are the "terminology component", and describe a domain of interest by defining classes and properties as a domain vocabulary</li>
+      <li><code>ABox</code> statements are the "assertion component" — facts associated with the TBox's conceptual model or ontologies</li>
+   </ul>
+   Together ABox and TBox statements make up a knowledge base or a knowledge graph.
+
+   TBox statements are sometimes associated with object-oriented classes and ABox statements associated with instances of those classes.   
+
+   <title title="SPARQL" />
+   <ref id="#RDF" desc="RDF" />  is a directed, labeled graph data format for representing information in the Web. This specification defines the syntax and
+   semantics of the SPARQL query language for RDF.
+
+   SPARQL can be used to express queries across diverse data sources, whether the data is stored natively as RDF or viewed as RDF via middleware.
+   SPARQL contains capabilities for querying required and optional graph patterns along with their conjunctions and disjunctions.
+   SPARQL also supports extensible value testing and constraining queries by source RDF graph. The results of SPARQL queries can be results sets or RDF graphs.
+   
+   <title level="2" title="Triple patterns" />
+   Each SPARQL query contain a set of <b>Triple patterns</b>. Each <b>Triple pattern</b> has:
+   <ul>
+      <li>A subject specifying the element on which the pattern applies</li>
+      <li>An object specifying the element which is in relation to the subject</li>
+      <li>A predicate specifying the relation between the subjet and the object</li>      
+   </ul>
+   For example:
+   <ul>
+      <li>The <code>?person rdf:type foaf:Person</code> 
+         <b>Triple pattern</b> specifies that the variable <code>?person</code> (the subject) is of the type <code>foaf:Person</code> (the object).
+         Here the type <code>rdf:type</code> is the predicate</li>
+      <li>The <code>?person foaf:name ?name</code> 
+         <b>Triple pattern</b> specifies that the variable <code>?person</code> (the subject) has a property <code>foaf:name</code> which is the variable <code>?name</code> 
+         <code>foaf:Person</code> (the object)
+         Here the property <code>foaf:name</code> is the predicate</li>         
+   </ul>
+   
+   <title level="2" title="example"/>
+   <pre syntax="sparql">
+      PREFIX foaf: &lt;http://xmlns.com/foaf/0.1/&gt;
+      SELECT ?name ?email
+      WHERE
+      {
+      _ ?person  a          foaf:Person .
+      _ ?person  foaf:name  ?name .
+      _ ?person  foaf:mbox  ?email .
+      }      
+   </pre>
+   This request will retrieve the name and email for all the individuals of the <code>Person</code> class in the <code>foaf</code> ontology.
+
+   <title title="Geosparql" />
+   <moreInfo id="Geosparql support" />
+   The GeoSPARQL standard supports representing and querying geospatial data on the Semantic Web.
+   GeoSPARQL defines a vocabulary for representing geospatial data in RDF, and it defines an extension to the SPARQL query language for processing geospatial data.
+
+   GeoSPARQL provides:
+   <ul>
+      <li>An ontology in RDFS/OWL for representation using eography Markup Language (GML) and well-known text representation of geometry (WKT) literals</li>
+      <li>Topological relationship vocabularies and ontologies for qualitative reasoning</li>
+      <li>A set of topological SPARQL extension functions for quantitative reasoning</li>
+   </ul>
+   
+   <title level="2" title="Geosparql classes" />
+   The main classes of the GeoSPARQL ontology are:
+   <ul>
+      <li>
+         <code>Feature</code>: a spatial phenomenon. Basically, your object which have a geometry must be subclasses of this class</li>
+      <li>
+         <code>Geometry</code>: a set of geometrical positions</li>
+   </ul>
+   
+   <title level="2" title="example" />
+   <pre syntax="sparql">
+      PREFIX geo: &lt;http://www.opengis.net/ont/geosparql#&gt;
+      PREFIX geof: &lt;http://www.opengis.net/def/function/geosparql/&gt;
+
+      SELECT ?what
+      WHERE {
+      _ ?what geo:hasGeometry ?geometry .
+
+      FILTER(geof:sfWithin(?geometry,
+      _ "POLYGON((-77.089005 38.913574,-77.029953 38.913574,-77.029953 38.886321,-77.089005 38.886321,-77.089005 38.913574))"^^geo:wktLiteral))
+      }
+   </pre> 
+
+   <title title="Owl standards list" />
+   See the <a href="https://www.w3.org/OWL/">OWL Web Ontology Language standards</a>.
+
+   <cat id="general" />
+</article>
