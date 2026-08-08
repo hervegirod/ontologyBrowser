@@ -102,6 +102,7 @@ public class BrowserConfiguration implements Configuration {
    public boolean showDataPropertiesTypes = false;
    public boolean showProperties = true;
    public boolean showIndividuals = true;
+   public boolean showIndividualsInTree = true;
    public boolean showInterPackageConnections = true;
    public boolean showPackagesDependencies = false;
    public boolean showPackageParentsAsPackages = false;
@@ -193,7 +194,7 @@ public class BrowserConfiguration implements Configuration {
    /**
     * The rulesfilter.
     */
-   public ExtensionFileFilter rulesfilter;   
+   public ExtensionFileFilter rulesfilter;
    /**
     * The txt file filter.
     */
@@ -239,7 +240,7 @@ public class BrowserConfiguration implements Configuration {
       txtfilter = new ExtensionFileFilter(ext6, "Text files");
 
       String[] ext8 = {"rules"};
-      txtfilter = new ExtensionFileFilter(ext8, "Rules files");      
+      txtfilter = new ExtensionFileFilter(ext8, "Rules files");
    }
 
    /**
@@ -280,7 +281,7 @@ public class BrowserConfiguration implements Configuration {
    public void useReasoner(boolean useReasoner) {
       this.useReasoner = useReasoner;
    }
-   
+
    /**
     * Return true if the browser uses a reasoner.
     *
@@ -288,8 +289,8 @@ public class BrowserConfiguration implements Configuration {
     */
    public boolean isEffectivelyUsingReasoner() {
       return useReasoner && reasonerRules != null;
-   }      
-   
+   }
+
    /**
     * Return true if the browser uses a reasoner.
     *
@@ -297,7 +298,7 @@ public class BrowserConfiguration implements Configuration {
     */
    public boolean isUsingReasoner() {
       return useReasoner;
-   }   
+   }
 
    /**
     * Set the reasoner rules.
@@ -599,16 +600,17 @@ public class BrowserConfiguration implements Configuration {
       p.putBoolean("includeAlias", includeAlias);
       p.putBoolean("showStrictIndividuals", showStrictIndividuals);
       p.putInt("logLevel", (int) logLevel);
-      
+
       // reasoner
       p.putBoolean("useReasoner", useReasoner);
-      PreferencesHelper.putFile(p, "reasonerRules", reasonerRules);   
+      PreferencesHelper.putFile(p, "reasonerRules", reasonerRules);
 
       // diagrams
       p.putBoolean("showRelationsConstraints", showRelationsConstraints);
       p.putBoolean("showDataPropertiesTypes", showDataPropertiesTypes);
       p.putBoolean("showProperties", showProperties);
       p.putBoolean("showIndividuals", showIndividuals);
+      p.putBoolean("showIndividualsInTree", showIndividualsInTree);
       p.putBoolean("showInterPackageConnections", showInterPackageConnections);
       p.putBoolean("showPackagesDependencies", showPackagesDependencies);
       p.putBoolean("showPackageParentsAsPackages", showPackageParentsAsPackages);
@@ -672,7 +674,7 @@ public class BrowserConfiguration implements Configuration {
       includeAlias = p.getBoolean("includeAlias", includeAlias);
       showStrictIndividuals = p.getBoolean("showStrictIndividuals", showStrictIndividuals);
       logLevel = (short) p.getInt("logLevel", logLevel);
-      
+
       // reasoner
       useReasoner = p.getBoolean("useReasoner", useReasoner);
       reasonerRules = PreferencesHelper.getFile(p, "reasonerRules", reasonerRules);
@@ -683,6 +685,7 @@ public class BrowserConfiguration implements Configuration {
       showDataPropertiesTypes = p.getBoolean("showDataPropertiesTypes", showDataPropertiesTypes);
       showProperties = p.getBoolean("showProperties", showProperties);
       showIndividuals = p.getBoolean("showIndividuals", showIndividuals);
+      showIndividualsInTree = p.getBoolean("showIndividualsInTree", showIndividualsInTree);
       maximumRadius = p.getInt("maximumRadius", maximumRadius);
       showInterPackageConnections = p.getBoolean("showInterPackageConnections", showInterPackageConnections);
       showPackagesDependencies = p.getBoolean("showPackagesDependencies", showPackagesDependencies);

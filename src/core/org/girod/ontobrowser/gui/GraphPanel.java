@@ -107,7 +107,7 @@ import org.mdiutil.io.FileUtilities;
 /**
  * The panel for one ontology graph.
  *
- * @version 0.16
+ * @version 0.19
  */
 public class GraphPanel extends JSplitPane implements GUITabTypes {
    private final GUIApplication browser;
@@ -159,13 +159,15 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
    private final Map<ElementKey, DefaultMutableTreeNode> keyToAnnotationNode = new HashMap<>();
    private final Map<ElementKey, DefaultMutableTreeNode> keyToDatatypeNode = new HashMap<>();
    private final Map<ElementKey, DefaultMutableTreeNode> keyToIndividualNode = new HashMap<>();
+   private final boolean showIndividualsInTree = BrowserConfiguration.getInstance().showIndividualsInTree;
 
    public GraphPanel(GUIApplication browser) {
       super(JSplitPane.HORIZONTAL_SPLIT);
+      individualsTree.setLargeModel(true);
       this.browser = browser;
       registerToolTips();
    }
-   
+
    /**
     * Reset the content of the panel.
     */
@@ -206,7 +208,7 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          individualsTree.revalidate();
       }
       registerToolTips();
-   }   
+   }
 
    /**
     * Reset the content of the panel.
@@ -218,25 +220,24 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
       keyToDatatypeNode.clear();
       keyToIndividualNode.clear();
 
-      
       // Classes tree
       thingRoot = new DefaultMutableTreeNode("Thing");
       classTreeModel = new DefaultTreeModel(thingRoot);
-      
+
       // Properties tree
       propertiesRoot = new DefaultMutableTreeNode(PROPERTIES_NAME);
       dataPropertiesRoot = new DefaultMutableTreeNode(DATA_PROPERTIES_NAME);
       objectPropertiesRoot = new DefaultMutableTreeNode(OBJECT_PROPERTIES_NAME);
       propertiesTreeModel = new DefaultTreeModel(propertiesRoot);
-      
+
       // Datatypes tree
       datatypesRoot = new DefaultMutableTreeNode(DATATYPES_NAME);
       datatypesTreeModel = new DefaultTreeModel(datatypesRoot);
-      
+
       // annotations tree
       annotationsRoot = new DefaultMutableTreeNode(ANNOTATIONS_NAME);
       annotationsTreeModel = new DefaultTreeModel(annotationsRoot);
-      
+
       // individual tree
       individualsRoot = new DefaultMutableTreeNode(INDIVIDUALS_NAME);
       individualsTreeModel = new DefaultTreeModel(individualsRoot);
@@ -246,7 +247,7 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          public void run() {
             resetImpl();
          }
-      });      
+      });
    }
 
    public int getSelectedTab() {
@@ -455,7 +456,7 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
       individualsTree.setCellRenderer(treeRenderer);
       OntologyTreeRenderer prefixTreeRenderer = new OntologyTreeRenderer();
       prefixTree.setCellRenderer(prefixTreeRenderer);
-      
+
       if (schema.hasPackages()) {
          thingPackagesRoot = new DefaultMutableTreeNode("Packages");
          packagesModel = new DefaultTreeModel(thingPackagesRoot);
@@ -477,8 +478,6 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
       computeAnnotationsTree();
       computeDatatypesTree();
       computeIndividualsTree();
-
-      // expands rows for the trees
       expandTrees();
 
       // add listeners for the trees
@@ -519,7 +518,7 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
             }
          }
       });
-      this.setDividerLocation(350);      
+      this.setDividerLocation(350);
       return treeRenderer;
    }
 
@@ -1246,20 +1245,22 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
    }
 
    private void computeIndividualsTree() {
-      schema = diagram.getSchema();
-      SortedMap<ElementKey, OwlIndividual> sortedMap = new TreeMap<>();
-      // first created a sorted map for the individuals keys
-      Iterator<OwlIndividual> it = schema.getIndividuals().values().iterator();
-      while (it.hasNext()) {
-         OwlIndividual individual = it.next();
-         sortedMap.put(individual.getKey(), individual);
-      }
-      // now create the nodes
-      it = sortedMap.values().iterator();
-      while (it.hasNext()) {
-         OwlIndividual individual = it.next();
-         DefaultMutableTreeNode node = createIndividualNode(individual);
-         individualsRoot.add(node);
+      if (showIndividualsInTree) {
+         schema = diagram.getSchema();
+         SortedMap<ElementKey, OwlIndividual> sortedMap = new TreeMap<>();
+         // first created a sorted map for the individuals keys
+         Iterator<OwlIndividual> it = schema.getIndividuals().values().iterator();
+         while (it.hasNext()) {
+            OwlIndividual individual = it.next();
+            sortedMap.put(individual.getKey(), individual);
+         }
+         // now create the nodes
+         it = sortedMap.values().iterator();
+         while (it.hasNext()) {
+            OwlIndividual individual = it.next();
+            DefaultMutableTreeNode node = createIndividualNode(individual);
+            individualsRoot.add(node);
+         }
       }
    }
 

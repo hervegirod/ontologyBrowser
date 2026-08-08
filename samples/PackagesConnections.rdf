@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8/"
+     xml:base="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo1 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo1">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class2"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo2 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo2">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class3"/>
+    </owl:ObjectProperty>
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo3 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo3">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class3"/>
+    </owl:ObjectProperty>    
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo4 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo4">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class3"/>
+    </owl:ObjectProperty>        
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo5 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo5">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class2"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class4"/>
+    </owl:ObjectProperty>       
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo6 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo6">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class5"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1"/>
+    </owl:ObjectProperty>     
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo7 -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#IsConnectedTo7">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class6"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1"/>
+    </owl:ObjectProperty>         
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class1">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package1"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class2 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class2">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package1"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class3 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class3">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package2"/>
+    </owl:Class>
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class4 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class4">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package2"/>
+    </owl:Class>    
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class5 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class5">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package2"/>
+    </owl:Class>       
+    
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class6 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Class6">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package3"/>
+    </owl:Class>           
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package1 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package1"/>
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package2 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package2"/>
+    
+
+
+    <!-- http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package3 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/herve/ontologies/2026/4/untitled-ontology-8#Package3"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

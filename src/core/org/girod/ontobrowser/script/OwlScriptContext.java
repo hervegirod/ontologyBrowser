@@ -43,7 +43,7 @@ import org.scripthelper.context.ScriptHelper;
 /**
  * A Script Context passed to browser Scripts.
  *
- * @version 0.16
+ * @version 0.19
  */
 public class OwlScriptContext extends DefaultScriptContext {
    private OntoBrowserGUI app = null;
@@ -118,7 +118,7 @@ public class OwlScriptContext extends DefaultScriptContext {
     *
     * @return the element
     */
-   public NamedElement gettCurrentElement() {
+   public NamedElement getCurrentElement() {
       return currentElt;
    }
 

@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22/"
+     xml:base="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:friends="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#hasFriend -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#hasFriend">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#hasName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#hasName">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Anton -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Anton">
+        <rdf:type rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <friends:hasName>Anton</friends:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Ivy -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Ivy">
+        <rdf:type rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <friends:hasFriend rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Kevin"/>
+        <friends:hasName>Ivy</friends:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#John -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#John">
+        <rdf:type rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <friends:hasName>John</friends:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Kevin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Kevin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <friends:hasFriend rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Ivy"/>
+        <friends:hasName>Kevin</friends:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Paul -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Paul">
+        <rdf:type rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Person"/>
+        <friends:hasFriend rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Anton"/>
+        <friends:hasFriend rdf:resource="http://www.semanticweb.org/scdsahv/ontologies/2026/4/untitled-ontology-22#Kevin"/>
+        <friends:hasName>Paul</friends:hasName>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

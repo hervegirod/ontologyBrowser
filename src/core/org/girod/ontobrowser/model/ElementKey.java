@@ -36,13 +36,16 @@ import java.io.Serializable;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * The element key, with a name and namespace.
  *
- * @version 0.8
+ * @version 0.19
  */
 public class ElementKey implements Comparable<ElementKey>, Cloneable, Serializable {
+   private static Pattern IRI_PAT = Pattern.compile("([a-zA-Z-0-9\\/:]+#)([a-zA-Z-0-9\\/]+)");
    public static final String XML_NAMESPACE = "http://www.w3.org/2001/XMLSchema#";
    /**
     * The Thing key.
@@ -99,8 +102,18 @@ public class ElementKey implements Comparable<ElementKey>, Cloneable, Serializab
       }
    }
 
+   private boolean isIRI(String s) {
+      Matcher m = IRI_PAT.matcher(s);
+      return m.matches();
+   }
+
    public URI toURI() {
-      String uriAsString = namespace + name;
+      String uriAsString;
+      if (isIRI(name)) {
+         uriAsString = name;
+      } else {
+         uriAsString = namespace + name;
+      }
       try {
          return new URI(uriAsString);
       } catch (URISyntaxException ex) {

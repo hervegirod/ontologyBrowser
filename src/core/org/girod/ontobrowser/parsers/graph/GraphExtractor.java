@@ -247,13 +247,23 @@ public class GraphExtractor extends AbstractWarningAction {
    public AnnotationsHelper getAnnotationsHelper() {
       return annotationsHelper;
    }
+   
+   private String getNamespace(Individual individual) {
+      String uri = individual.getURI();
+      int index = uri.indexOf("#");
+      if (index != -1) {
+         return uri.substring(0, index + 1);
+      } else {
+         return individual.getNameSpace();
+      }
+   }
 
    private OwlIndividual createOwlIndividual(Map<ElementKey, OwlClass> parentClasses, Individual individual) {
       OwlIndividual owlIndividual;
       if (defaultNamespace == null) {
          owlIndividual = new OwlDeclaredIndividual(parentClasses, individual);
       } else {
-         String namespace = individual.getNameSpace();
+         String namespace = getNamespace(individual);
          if (namespace.startsWith(namespaceFromFile)) {
             owlIndividual = new OwlDeclaredIndividual(parentClasses, individual, defaultNamespace);
          } else {

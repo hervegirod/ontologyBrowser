@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023, 2024 Hervé Girod
+Copyright (c) 2021, 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -39,7 +39,7 @@ import java.util.Map;
 /**
  * Represents a named Owl element.
  *
- * @version 0.11
+ * @version 0.19
  * @param <T> the element type
  */
 public abstract class NamedOwlElement<T extends NamedOwlElement> extends AnnotatedElement implements NamedElement, Cloneable {
@@ -71,6 +71,18 @@ public abstract class NamedOwlElement<T extends NamedOwlElement> extends Annotat
       this.namespace = namespace;
       this.name = name;
    }
+   
+   public NamedOwlElement(String uri) {
+      super();
+      int index = uri.indexOf("#");
+      if (index != -1) {
+         this.namespace = uri.substring(0, index + 1);
+         this.name = uri.substring(index + 1);
+      } else {
+         this.namespace = "";
+         this.name = uri;
+      }
+   }   
 
    /**
     * Set if the element is foreign (does not belong to the default namespace - in the case where there is a default namespace.

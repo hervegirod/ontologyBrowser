@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023, 2024, 2025 Hervé Girod
+Copyright (c) 2021, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -62,6 +62,7 @@ import org.girod.ontobrowser.actions.ExportGraphAction;
 import org.girod.ontobrowser.actions.OpenInYedAction;
 import org.girod.ontobrowser.actions.OpenModelAction;
 import org.girod.ontobrowser.actions.SaveModelAction;
+import org.girod.ontobrowser.actions.ShowOverviewAction;
 import org.girod.ontobrowser.actions.sparql.SparqlActionHelper;
 import org.girod.ontobrowser.gui.GraphPanel;
 import org.girod.ontobrowser.gui.search.SearchDialog;
@@ -226,6 +227,15 @@ public class MenuFactory extends AbstractMDIMenuFactory {
       JMenu layoutMenu = new JMenu("Layout");
       createLayoutMenu(layoutMenu);
       viewmenu.add(layoutMenu);
+      
+      AbstractAction overviewAction = new AbstractAction("Show Ontology Overview") {
+         @Override
+         public void actionPerformed(ActionEvent ae) {
+            showOverview();
+         }
+      };
+      toolsmenu.add(overviewAction);     
+      toolsmenu.addSeparator();
 
       AbstractAction sparqlAction = new AbstractAction("Execute SPARQL") {
          @Override
@@ -389,6 +399,15 @@ public class MenuFactory extends AbstractMDIMenuFactory {
             ApplyDebugScriptAction scriptAction = new ApplyDebugScriptAction(appli, scriptFile, graphPanel);
             appli.executeAction(scriptAction);
          }
+      }
+   }
+   
+   private void showOverview() {
+      OwlDiagram elt = getElement();
+      if (elt != null) {
+         OwlSchema schema = elt.getSchema();
+         ShowOverviewAction overviewAction = new ShowOverviewAction(appli, schema);
+         appli.executeAction(overviewAction);
       }
    }
 

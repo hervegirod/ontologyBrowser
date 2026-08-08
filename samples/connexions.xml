@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+    Document   : connexions
+-->
+<connexionStyles>
+   <connexionType from="2" width="2" color="red" />
+   <connexionType from="15" width="3" color="black" />
+   <connexionType from="50" width="5" color="orange" />
+   <connexionType from="100" width="10" color="red" />
+</connexionStyles>

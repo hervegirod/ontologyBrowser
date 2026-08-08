@@ -12,6 +12,9 @@
  - Add options to use a reasoner with reasoner rules
  - Allow to show Individuals for a Class and all its Sub-Classes in the Settings
  - Fix cases where if the same uri was associated to two different prefix, only one PREFIX construct would be added in the SPARQL execution
+ - Add a method in the script helper to set the GEOSPARQL position of an individual 
+ - Add a tool showing the number of elements in the selected Ontology
+ - Fix cases where individuals namespaces where not correctly parsed
 
 # 0.18
  - Use docJGenerator 1.6.15

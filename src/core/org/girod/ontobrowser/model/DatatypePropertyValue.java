@@ -35,13 +35,13 @@ package org.girod.ontobrowser.model;
 /**
  * Represents a datatype property value.
  *
- * @since 0.8
+ * @version 0.19
  */
 public class DatatypePropertyValue extends PropertyValue<OwlDatatypeProperty> {
    private final OwlDatatype datatype;
-   private final String value;
+   private final Object value;
 
-   public DatatypePropertyValue(OwlDatatypeProperty property, OwlIndividual source, OwlDatatype datatype, String value) {
+   public DatatypePropertyValue(OwlDatatypeProperty property, OwlIndividual source, OwlDatatype datatype, Object value) {
       super(property, source);
       this.datatype = datatype;
       this.value = value;
@@ -70,12 +70,12 @@ public class DatatypePropertyValue extends PropertyValue<OwlDatatypeProperty> {
     *
     * @return the value
     */
-   public String getValue() {
+   public Object getValue() {
       return value;
    }
 
    @Override
    public String toString() {
-      return value;
+      return value.toString();
    }
 }

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023, 2024, 2025 Hervé Girod
+Copyright (c) 2021, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -42,7 +42,7 @@ import org.apache.jena.rdf.model.Resource;
 /**
  * Represents an Individual.
  *
- * @version 0.17
+ * @version 0.19
  * @param <I> the type of the underlying class
  */
 public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndividual> {
@@ -79,7 +79,7 @@ public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndivi
    }
 
    public OwlIndividual(Map<ElementKey, OwlClass> parentClasses, I individual, String namespace) {
-      super(namespace, individual.getLocalName());
+      super(individual.getURI());
       this.parentClasses = parentClasses;
       this.individual = individual;
       updateNameSpace();

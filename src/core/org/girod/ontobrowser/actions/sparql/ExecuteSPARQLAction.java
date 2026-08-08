@@ -39,6 +39,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -73,6 +74,7 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
    private final SparqlActionHelper helper;
    private String resultAsString = null;
    private Exception exception = null;
+   private long time = -1;
 
    /**
     * Constructor.
@@ -109,6 +111,7 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
          queryAsString = sparql;
       }
       try {
+         long initTime = System.currentTimeMillis();
          Query query = QueryFactory.create(queryAsString);
          try ( QueryExecution qexec = QueryExecutionFactory.create(query, model)) {
             if (query.isSelectType()) {
@@ -121,6 +124,7 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
                resultAsString = "Undefined Query type";
             }
          }
+         time = System.currentTimeMillis() - initTime;
       } catch (QueryParseException e) {
          SPARQLErrorWindow error = new SPARQLErrorWindow(sparql, offset, e);
          error.setVisible(true);
@@ -167,6 +171,15 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
          area.setText(resultAsString);
          builder.setResizable(true);
          builder.addVerticalDialogPart(new JScrollPane(area));
+         if (time != -1) {
+            JLabel timeLbl = new JLabel();
+            if (time < 1000) {
+               timeLbl.setText("SPARQL request performed in " + time + " ms");
+            } else {
+               timeLbl.setText("SPARQL request performed in " + (float)(time /1000) + " s");
+            }
+            builder.addVerticalDialogPart(timeLbl);
+         }
          GUIApplication guiAppli = (GUIApplication) app;
          guiAppli.showDialog(builder, MDIDialogType.UNIQUE_INSTANCE);
       }

@@ -32,6 +32,8 @@ the project website at the project page on https://github.com/hervegirod/ontolog
  */
 package org.girod.ontobrowser.script;
 
+import org.girod.ontobrowser.script.geom.GeosparqlUtils;
+import io.github.galbiston.geosparql_jena.implementation.GeometryWrapper;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
@@ -45,9 +47,15 @@ import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 import org.apache.jena.ontology.Individual;
+import org.apache.jena.ontology.OntClass;
 import org.apache.jena.ontology.OntModel;
 import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.rdf.model.impl.ResourceImpl;
 import org.girod.ontobrowser.model.DatatypePropertyValue;
 import org.girod.ontobrowser.model.ElementKey;
 import org.girod.ontobrowser.model.OwlClass;
@@ -72,9 +80,11 @@ import org.xml.sax.helpers.DefaultHandler;
 /**
  * The script helper.
  *
- * @version 0.17
+ * @version 0.19
  */
 public class OwlScriptHelper implements ScriptHelper {
+   private static Pattern IRI_PAT = Pattern.compile("([a-zA-Z-0-9\\/:]+#)([a-zA-Z-0-9\\/]+)");
+   private static final String GEOSPARQL_LITERAL_URI = "http://www.opengis.net/ont/geosparql#wktLiteral";
    private static final Pattern ID_PAT = Pattern.compile("(\\d+\\s*)(.*)");
    private final OwlScriptContext context;
    private final OwlSchema schema;
@@ -102,7 +112,7 @@ public class OwlScriptHelper implements ScriptHelper {
          individualsHelper = new IndividualsHelper(schema);
       }
    }
-   
+
    public static ElementKey normalizeKey(ElementKey key) {
       String name = key.getName();
       String namespace = key.getNamespace();
@@ -198,7 +208,7 @@ public class OwlScriptHelper implements ScriptHelper {
    public ElementKey getKeyFromPrefix(String prefix, String name) {
       String namespace = schema.getNamespaceFromPrefix(prefix);
       if (namespace != null) {
-         ElementKey key = ElementKey.create(namespace, name); 
+         ElementKey key = ElementKey.create(namespace, name);
          return normalizeKey(key);
       } else {
          return getKeyFromDefaultNamespace(name);
@@ -212,7 +222,7 @@ public class OwlScriptHelper implements ScriptHelper {
     * @return the key
     */
    public ElementKey getKeyFromDefaultNamespace(String name) {
-      ElementKey key =  ElementKey.create(schema.getDefaultNamespace(), name);
+      ElementKey key = ElementKey.create(schema.getDefaultNamespace(), name);
       return normalizeKey(key);
    }
 
@@ -282,15 +292,41 @@ public class OwlScriptHelper implements ScriptHelper {
          return null;
       }
    }
+   
+   /**
+    * Return the key corresponding to an Individual associated with a name or an IRI.
+    *
+    * @param name the name or IRI of the Individual
+    * @return the key of the Individual
+    */
+   public ElementKey getIndividualKey(String name) {
+      ElementKey key;
+      if (isIRI(name)) {
+         key = getKeyFromIRI(name);
+      } else {
+         key = getKeyFromDefaultNamespace(name);
+      }
+      if (schema.hasIndividual(key)) {
+         return key;
+      } else {
+         context.echo("Tried to get an Individual, Individual of key " + key + " does not exist", "red");
+         return null;
+      }
+   }   
 
    /**
-    * Return the Owl Individual corresponding to a name.
+    * Return the Owl Individual corresponding to a name or an IRI.
     *
-    * @param name the name
+    * @param name the name or IRI
     * @return the Owl Individual
     */
    private OwlIndividual getIndividual(String name) {
-      ElementKey key = getKeyFromDefaultNamespace(name);
+      ElementKey key;
+      if (isIRI(name)) {
+         key = getKeyFromIRI(name);
+      } else {
+         key = getKeyFromDefaultNamespace(name);
+      }
       if (schema.hasIndividual(key)) {
          return schema.getIndividual(key);
       } else {
@@ -622,6 +658,118 @@ public class OwlScriptHelper implements ScriptHelper {
    }
 
    /**
+    * Set the position of an individual.
+    *
+    * @param owlIndividual the individual
+    * @param lat the latitude
+    * @param lon the longitude
+    */
+   public void setPosition(OwlIndividual owlIndividual, double lat, double lon) {
+      OntModel model = schema.getOntModel();
+      String nameSpace = schema.getDefaultNamespace();
+      Individual individual = (Individual) owlIndividual.getIndividual();
+      Property prop = model.getProperty(nameSpace + "hasExactGeometry");
+      Property wktprop = model.getProperty(nameSpace + "asWKT");
+      String propertyValue = owlIndividual.getName() + "ExactGeom";
+
+      Statement statement = individual.getProperty(prop);
+      if (statement == null) {
+         Resource resource = new ResourceImpl(nameSpace, propertyValue);
+         individual.setPropertyValue(prop, resource);
+         statement = individual.getProperty(prop);
+      } else {
+         Individual toRemove = model.getIndividual(nameSpace + propertyValue);
+         individual.removeProperty(prop, toRemove);
+
+         Resource resource = new ResourceImpl(nameSpace, propertyValue);
+         individual.setPropertyValue(prop, resource);
+         statement = individual.getProperty(prop);
+      }
+
+      String geomInstanceName = statement.getResource().toString();
+      Individual geomIndividual = model.getIndividual(geomInstanceName);
+      if (geomIndividual == null) {
+         String individualName = geomInstanceName;
+         int index = individualName.lastIndexOf('#');
+         if (index != -1) {
+            individualName = individualName.substring(index + 1);
+         }
+         geomIndividual = addOrGetIndividual(nameSpace, individualName, "Point");
+      }
+      org.locationtech.jts.geom.Geometry jtsGeometry = GeosparqlUtils.createJTSGeometry(lat, lon);
+      GeometryWrapper wrapper = new GeometryWrapper(jtsGeometry, GEOSPARQL_LITERAL_URI);
+      Literal literal = wrapper.asLiteral();
+      StmtIterator it = geomIndividual.listProperties();
+      if (it.hasNext()) {
+         statement = it.nextStatement();
+         if (statement == null) {
+            geomIndividual.addLiteral(wktprop, literal);
+         } else {
+            Literal oldLiteral = statement.getLiteral();
+            geomIndividual.removeProperty(wktprop, oldLiteral);
+            geomIndividual.addLiteral(wktprop, literal);
+         }
+      } else {
+         geomIndividual.addLiteral(wktprop, literal);
+      }
+   }
+
+   /**
+    * Set the position of an individual.
+    *
+    * @param individualKey the individual
+    * @param lat the latitude
+    * @param lon the longitude
+    * @return true if the individual could be found
+    */
+   public boolean setPosition(ElementKey individualKey, double lat, double lon) {
+      OwlIndividual individual = getIndividual(individualKey);
+      if (individual != null) {
+         setPosition(individual, lat, lon);
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   /**
+    * Add or get an individual.
+    *
+    * @param theNameSpace the namespace to create the instance
+    * @param instanceName the instance name
+    * @param className the Class name
+    * @return the Individual
+    */
+   public Individual addOrGetIndividual(String theNameSpace, String instanceName, String className) {
+      OntModel model = schema.getOntModel();
+      OntClass parentClass = model.getOntClass(theNameSpace + className);
+      try {
+         Individual individual = model.getIndividual(theNameSpace + instanceName);
+         if (individual == null) {
+            individual = model.createIndividual(theNameSpace + instanceName, parentClass);
+         }
+         return individual;
+      } catch (Exception e) {
+         return null;
+      }
+   }
+
+   private boolean isIRI(String s) {
+      Matcher m = IRI_PAT.matcher(s);
+      return m.matches();
+   }
+
+   private ElementKey getKeyFromIRI(String iri) {
+      Matcher m = IRI_PAT.matcher(iri);
+      if (m.matches()) {
+         ElementKey key = new ElementKey(m.group(1), m.group(2));
+         return key;
+      } else {
+         return getKeyFromDefaultNamespace((String) iri);
+      }
+   }
+
+   /**
     * Add an individual.
     *
     * @param classObj the class name or key
@@ -646,7 +794,11 @@ public class OwlScriptHelper implements ScriptHelper {
          classKey = null;
       }
       if (individualObj instanceof String) {
-         individualKey = getKeyFromDefaultNamespace((String) individualObj);
+         if (isIRI(individualObj.toString())) {
+            individualKey = getKeyFromIRI(individualObj.toString());
+         } else {
+            individualKey = getKeyFromDefaultNamespace((String) individualObj);
+         }
       } else if (classObj instanceof ElementKey) {
          individualKey = (ElementKey) individualObj;
       } else {
@@ -750,7 +902,7 @@ public class OwlScriptHelper implements ScriptHelper {
          propertyKey = null;
       }
       if (individualKey != null && propertyKey != null) {
-         return addIndividualDataPropertyValueFromKey(individualKey, propertyKey, value.toString());
+         return addIndividualDataPropertyValueFromKey(individualKey, propertyKey, value);
       } else {
          context.echo("Tried to add a DatatypeProperty on an Individual, type of Individual reference (" + individualObj.getClass().getName() + ") and/ or DatatypeProperty reference (" + propertyObj.getClass().getName() + ") is incorrrect", "red");
          return false;
@@ -766,7 +918,7 @@ public class OwlScriptHelper implements ScriptHelper {
     * @param value the value
     * @return true if the value could be added
     */
-   private boolean addIndividualDataPropertyValueFromKey(ElementKey individualKey, ElementKey propertyKey, String value) {
+   private boolean addIndividualDataPropertyValueFromKey(ElementKey individualKey, ElementKey propertyKey, Object value) {
       if (individualKey == null) {
          context.echo("Tried to add a DatatypeProperty on an Individual, Individual key is null", "red");
          return false;
@@ -779,11 +931,20 @@ public class OwlScriptHelper implements ScriptHelper {
                OntProperty property = owlproperty.getProperty();
                OwlIndividual owlIndividual = schema.getIndividual(individualKey);
                Resource resource = owlIndividual.getIndividual();
-               resource.addProperty(property, value);
+               if (value instanceof String) {
+                  resource.addProperty(property, value.toString());
+               } else if (value instanceof Float) {
+                  resource.addLiteral(property, (Float) value);
+               } else if (value instanceof Double) {
+                  resource.addLiteral(property, (Double) value);
+               } else if (value instanceof Boolean) {
+                  resource.addLiteral(property, (Boolean) value);
+               } else {
+                  resource.addProperty(property, value.toString());
+               }
                OwlDatatypeProperty datatypeproperty = (OwlDatatypeProperty) owlproperty;
                OwlDatatype datatype = datatypeproperty.getFirstType();
                if (datatype != null) {
-                  //value = escapeValue(value);
                   DatatypePropertyValue propValue = new DatatypePropertyValue(datatypeproperty, owlIndividual, datatype, value);
                   owlIndividual.addDatatypePropertyValue(propValue);
                   return true;

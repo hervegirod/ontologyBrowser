@@ -98,6 +98,7 @@ public class BrowserSettings {
    private JCheckBox showDataPropertiesTypesCb;
    private JCheckBox showPropertiesCb;
    private JCheckBox showIndividualsCb;
+   private JCheckBox showIndividualsInTreeCb; 
    private JCheckBox showInterPackageConnectionsCb;
    private JCheckBox showPackageParentsAsPackagesCb;
    private JCheckBox showPackagesDependenciesCb;
@@ -282,6 +283,7 @@ public class BrowserSettings {
       showAliasCb.setSelected(conf.showAlias);
       showPropertiesCb.setSelected(conf.showProperties);
       showIndividualsCb.setSelected(conf.showIndividuals);
+      showIndividualsInTreeCb.setSelected(conf.showIndividualsInTree);
       showInterPackageConnectionsCb.setSelected(conf.showInterPackageConnections);
       showPackagesDependenciesCb.setSelected(conf.showPackagesDependencies);
       showPackageParentsAsPackagesCb.setSelected(conf.showPackageParentsAsPackages);            
@@ -615,6 +617,12 @@ public class BrowserSettings {
       showIndividualsCb.addActionListener((ActionEvent e) -> {
          conf.showIndividuals = showIndividualsCb.isSelected();
       });
+      
+      showIndividualsInTreeCb = new JCheckBox("", conf.showIndividualsInTree);
+      showIndividualsInTreeCb.setBackground(Color.WHITE);
+      showIndividualsInTreeCb.addActionListener((ActionEvent e) -> {
+         conf.showIndividualsInTree = showIndividualsInTreeCb.isSelected();
+      });          
 
       showInterPackageConnectionsCb = new JCheckBox("", conf.showInterPackageConnections);
       showInterPackageConnectionsCb.setBackground(Color.WHITE);
@@ -633,8 +641,7 @@ public class BrowserSettings {
       showPackageParentsAsPackagesCb.addActionListener((ActionEvent e) -> {
          conf.showPackageParentsAsPackages = showPackageParentsAsPackagesCb.isSelected();
       });      
-      
-      
+            
       maximumRadiusSpinner = new JSpinner(maximumRadiusSpinnerModel);
       maximumRadiusSpinner.setEditor(new JSpinner.NumberEditor(maximumRadiusSpinner, "##"));
       maximumRadiusSpinner.setMaximumSize(maximumRadiusSpinner.getPreferredSize());
@@ -920,11 +927,12 @@ public class BrowserSettings {
       diagramsSettings.addProperty(showDataPropertiesTypesCb, "", "Show DataProperties Types");
       diagramsSettings.addProperty(showPropertiesCb, "", "Show Properties");
       diagramsSettings.addProperty(showIndividualsCb, "", "Show Individuals");
+      diagramsSettings.addProperty(showIndividualsInTreeCb, "", "Show Individuals in Tree");  
       diagramsSettings.addProperty(showInterPackageConnectionsCb, "", "Show Inter-package Connections");
       diagramsSettings.addProperty(showPackageParentsAsPackagesCb, "", "Show Package Parents as Packages");
       diagramsSettings.addProperty(showPackagesDependenciesCb, "", "Show Packages Dependencies Only");
       diagramsSettings.addProperty(maximumRadiusSpinner, "", "Maximum Class Radius");
-      diagramsSettings.addProperty(showAliasCb, "", "Show Alias");
+      diagramsSettings.addProperty(showAliasCb, "", "Show Alias");   
       diagramsSettings.setVisible(true);
 
       parsingSettings.addProperty(includeIndividualsCb, "", "Include Individuals");
