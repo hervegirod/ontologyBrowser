@@ -380,7 +380,7 @@ public class GraphExtractor extends AbstractWarningAction {
                Property prop = statement.getPredicate();
                ElementKey theKey = ElementKey.create(prop.getNameSpace(), prop.getLocalName());
                OwlAnnotation annotation = graph.getOrCreateAnnotation(theKey);
-               annotationsHelper.addAnnotationValue(thisClass, owlClass, annotation, prop);
+               annotationsHelper.addAnnotationValue(thisClass, owlClass, annotation, statement);
             }
          }
          if (owlClass != null) {

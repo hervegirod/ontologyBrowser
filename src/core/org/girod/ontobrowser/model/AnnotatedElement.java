@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -32,13 +32,15 @@ the project website at the project page on https://github.com/hervegirod/ontolog
  */
 package org.girod.ontobrowser.model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * An annotated element.
  *
- * @version 0.13
+ * @version 0.20
  */
 public abstract class AnnotatedElement {
    public static final ElementKey DUBLINCORE_DESCRIPTION = ElementKey.create("http://purl.org/dc/terms/", "description");
@@ -55,7 +57,7 @@ public abstract class AnnotatedElement {
    public static final OwlAnnotation DEFINED_BY_ANNOTATION = new OwlAnnotation(DEFINED_BY);
    public static final OwlAnnotation VERSION_INFO_ANNOTATION = new OwlAnnotation(VERSION_INFO);
    public static final OwlAnnotation LABEL_ANNOTATION = new OwlAnnotation(LABEL);
-   public final Map<ElementKey, AnnotationValue> annotations = new HashMap<>();
+   public final Map<ElementKey, List<AnnotationValue>> annotations = new HashMap<>();
    private ElementDocumentation elementDoc = null;
    /**
     * The element label.
@@ -82,7 +84,14 @@ public abstract class AnnotatedElement {
    }
 
    public void addAnnotation(ElementKey key, AnnotationValue value) {
-      annotations.put(key, value);
+      List<AnnotationValue> values;
+      if (annotations.containsKey(key)) {
+         values = annotations.get(key);
+      } else {
+         values = new ArrayList<>();
+         annotations.put(key, values);
+      }
+      values.add(value);
       if (key.equals(DUBLINCORE_DESCRIPTION) || key.equals(DUBLINCORE_DESCRIPTION2))  {
          createDocumentation().setDescription(value.toString());
       } 
@@ -99,12 +108,12 @@ public abstract class AnnotatedElement {
    }
 
    /**
-    * Return the annotation of a specific key.
+    * Return the annotations for a specific key.
     *
     * @param key the annotation key
-    * @return the annotation of a specific key
+    * @return the annotations
     */
-   public AnnotationValue getAnnotation(ElementKey key) {
+   public List<AnnotationValue> getAnnotation(ElementKey key) {
       return annotations.get(key);
    }
 
@@ -113,7 +122,7 @@ public abstract class AnnotatedElement {
     *
     * @return the element annotations
     */
-   public Map<ElementKey, AnnotationValue> getAnnotations() {
+   public Map<ElementKey, List<AnnotationValue>> getAnnotations() {
       return annotations;
    }
    
@@ -155,7 +164,7 @@ public abstract class AnnotatedElement {
     */
    public void setIsDefinedBy(AnnotationValue isDefinedBy) {
       if (isDefinedBy != null) {
-         annotations.put(DEFINED_BY, isDefinedBy);
+         addAnnotation(DEFINED_BY, isDefinedBy);
          createDocumentation().setIsDefinedBy(isDefinedBy);
       }
    }
@@ -167,7 +176,8 @@ public abstract class AnnotatedElement {
     */
    public void setVersionInfo(String versionInfo) {
       if (versionInfo != null) {
-         annotations.put(VERSION_INFO, new AnnotationValue.LiteralAnnotationValue(VERSION_INFO_ANNOTATION, versionInfo));
+         AnnotationValue value = new AnnotationValue.LiteralAnnotationValue(VERSION_INFO_ANNOTATION, versionInfo);
+         addAnnotation(VERSION_INFO, value);
          createDocumentation().setVersionInfo(versionInfo);
       }
    }
@@ -179,7 +189,7 @@ public abstract class AnnotatedElement {
     */
    public void setSeeAlso(AnnotationValue seeAlso) {
       if (seeAlso != null) {
-         annotations.put(SEE_ALSO, seeAlso);
+         addAnnotation(SEE_ALSO, seeAlso);
          createDocumentation().setSeeAlso(seeAlso);
       }
    }
@@ -257,7 +267,8 @@ public abstract class AnnotatedElement {
    public void setLabel(String label) {
       if (label != null) {
          this.label = label;
-         annotations.put(LABEL, new AnnotationValue.LiteralAnnotationValue(LABEL_ANNOTATION, label));
+         AnnotationValue value = new AnnotationValue.LiteralAnnotationValue(LABEL_ANNOTATION, label);
+         addAnnotation(LABEL, value);
          createDocumentation().setLabel(label);
       }
    }

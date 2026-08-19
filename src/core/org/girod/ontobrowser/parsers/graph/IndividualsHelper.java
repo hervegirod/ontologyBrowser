@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -51,7 +51,7 @@ import org.girod.ontobrowser.model.OwlSchema;
 /**
  * A helper for individuals.
  *
- * @version 0.13
+ * @version 0.20
  */
 public class IndividualsHelper {
    private final OwlSchema graph;
@@ -88,15 +88,19 @@ public class IndividualsHelper {
                OwlDatatypeProperty datatypeproperty = (OwlDatatypeProperty) owlProperty;
                Literal literal = node.asLiteral();
                String value = literal.getString();
+               String lang = literal.getLanguage();
+               if (lang != null && lang.isEmpty()) {
+                  lang = null;
+               }
                String datatypeURI = literal.getDatatypeURI();
                ElementKey datatypeKey = ElementKey.createFromURI(datatypeURI);
-               if (! graph.hasDatatype(datatypeKey)) {
+               if (!graph.hasDatatype(datatypeKey)) {
                   OwlDatatype datatype = new OwlDatatype(datatypeKey);
                   graph.addDatatype(datatype);
                }
                if (datatypeKey != null && graph.hasDatatype(datatypeKey)) {
                   OwlDatatype datatype = graph.getDatatype(datatypeKey);
-                  DatatypePropertyValue propValue = new DatatypePropertyValue(datatypeproperty, owlIndividual, datatype, value);
+                  DatatypePropertyValue propValue = new DatatypePropertyValue(datatypeproperty, owlIndividual, datatype, value, lang);
                   owlIndividual.addDatatypePropertyValue(propValue);
                }
             }

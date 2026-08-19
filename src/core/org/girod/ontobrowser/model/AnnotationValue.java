@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -37,7 +37,7 @@ import java.net.URI;
 /**
  * The value of an annotation on an element.
  *
- * @version 0.13
+ * @version 0.20
  */
 public interface AnnotationValue {
    public static final short LITERAL_TYPE = 0;
@@ -192,12 +192,20 @@ public interface AnnotationValue {
 
    public static class LiteralAnnotationValue implements AnnotationValue {
       private final String literal;
+      private final String lang;
       private final OwlAnnotation annotation;
 
       public LiteralAnnotationValue(OwlAnnotation annotation, String literal) {
          this.literal = literal;
+         this.lang = null;
          this.annotation = annotation;
       }
+      
+      public LiteralAnnotationValue(OwlAnnotation annotation, String literal, String lang) {
+         this.literal = literal;
+         this.lang = lang;
+         this.annotation = annotation;
+      }      
       
       /**
        * Return the associated annotation.
@@ -211,8 +219,16 @@ public interface AnnotationValue {
 
       @Override
       public String toString() {
-         return getLiteral();
+         if (lang == null) {
+            return literal;
+         } else {
+            return "\"" + literal + "\"@" + lang;
+         }
       }
+      
+      public String getLanguage() {
+         return lang;
+      }      
 
       @Override
       public String getLiteral() {

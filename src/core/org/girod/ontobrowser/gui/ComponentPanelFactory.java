@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 Hervé Girod
+Copyright (c) 2023, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -69,9 +69,9 @@ import org.girod.ontobrowser.model.OwlSchema;
 import org.girod.ontobrowser.model.SchemasRepository;
 
 /**
- * The Compoent panel factory.
+ * The Component panel factory.
  *
- * @version 0.8
+ * @version 0.20
  */
 public class ComponentPanelFactory {
    private final GraphPanel panel;
@@ -181,22 +181,26 @@ public class ComponentPanelFactory {
       final JTable table = new JTable();
       tablemodel.addColumn("Annotation");
       tablemodel.addColumn("Value");
-      Iterator<Entry<ElementKey, AnnotationValue>> it = schema.getAnnotations().entrySet().iterator();
+      Iterator<Entry<ElementKey, List<AnnotationValue>>> it = schema.getAnnotations().entrySet().iterator();
       while (it.hasNext()) {
-         Entry<ElementKey, AnnotationValue> entry = it.next();
-         Vector v = new Vector();
-         v.add(entry.getKey().toString());
-         AnnotationValue value = entry.getValue();
-         if (value instanceof AnnotationValue.URIAnnotationValue) {
-            v.add(value);
-         } else if (value instanceof AnnotationValue.ElementAnnotationValue) {
-            v.add(value);
-         } else {
-            v.add(getAnnotationText(value.toString()));
+         Entry<ElementKey, List<AnnotationValue>> entry = it.next();
+         String annotName = entry.getKey().toString();
+         List<AnnotationValue> values = entry.getValue();
+         Iterator<AnnotationValue> it2 = values.iterator();
+         while (it2.hasNext()) {
+            AnnotationValue value = it2.next();
+            Vector v = new Vector();
+            v.add(annotName);
+            if (value instanceof AnnotationValue.URIAnnotationValue) {
+               v.add(value);
+            } else if (value instanceof AnnotationValue.ElementAnnotationValue) {
+               v.add(value);
+            } else {
+               v.add(getAnnotationText(value.toString()));
+            }
+            tablemodel.addRow(v);
          }
-         tablemodel.addRow(v);
       }
-
       table.setModel(tablemodel);
       table.getColumnModel().getColumn(1).setCellRenderer(new WordWrapCellRenderer());
       table.addMouseListener(new MouseAdapter() {
@@ -384,20 +388,25 @@ public class ComponentPanelFactory {
       final JTable table = new JTable();
       tablemodel.addColumn("Annotation");
       tablemodel.addColumn("Value");
-      Iterator<Entry<ElementKey, AnnotationValue>> it = theElement.getAnnotations().entrySet().iterator();
+      Iterator<Entry<ElementKey, List<AnnotationValue>>> it = theElement.getAnnotations().entrySet().iterator();
       while (it.hasNext()) {
-         Entry<ElementKey, AnnotationValue> entry = it.next();
-         Vector v = new Vector();
-         v.add(getName(entry.getKey()));
-         AnnotationValue value = entry.getValue();
-         if (value instanceof AnnotationValue.URIAnnotationValue) {
-            v.add(value);
-         } else if (value instanceof AnnotationValue.ElementAnnotationValue) {
-            v.add(value);
-         } else {
-            v.add(getAnnotationText(value.toString()));
+         Entry<ElementKey, List<AnnotationValue>> entry = it.next();
+         String annotName = getName(entry.getKey());
+         List<AnnotationValue> values = entry.getValue();
+         Iterator<AnnotationValue> it2 = values.iterator();
+         while (it2.hasNext()) {
+            AnnotationValue value = it2.next();
+            Vector v = new Vector();
+            v.add(annotName);
+            if (value instanceof AnnotationValue.URIAnnotationValue) {
+               v.add(value);
+            } else if (value instanceof AnnotationValue.ElementAnnotationValue) {
+               v.add(value);
+            } else {
+               v.add(getAnnotationText(value.toString()));
+            }
+            tablemodel.addRow(v);
          }
-         tablemodel.addRow(v);
       }
 
       table.setModel(tablemodel);

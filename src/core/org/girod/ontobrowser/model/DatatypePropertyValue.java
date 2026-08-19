@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -35,16 +35,25 @@ package org.girod.ontobrowser.model;
 /**
  * Represents a datatype property value.
  *
- * @version 0.19
+ * @version 0.20
  */
 public class DatatypePropertyValue extends PropertyValue<OwlDatatypeProperty> {
    private final OwlDatatype datatype;
    private final Object value;
+   private final String lang;
 
    public DatatypePropertyValue(OwlDatatypeProperty property, OwlIndividual source, OwlDatatype datatype, Object value) {
       super(property, source);
       this.datatype = datatype;
       this.value = value;
+      this.lang = null;
+   }
+
+   public DatatypePropertyValue(OwlDatatypeProperty property, OwlIndividual source, OwlDatatype datatype, Object value, String lang) {
+      super(property, source);
+      this.datatype = datatype;
+      this.value = value;
+      this.lang = lang;
    }
 
    /**
@@ -74,8 +83,16 @@ public class DatatypePropertyValue extends PropertyValue<OwlDatatypeProperty> {
       return value;
    }
 
+   public String getLanguage() {
+      return lang;
+   }
+
    @Override
    public String toString() {
-      return value.toString();
+      if (lang != null) {
+         return "\"" + value.toString() + "\"@" + lang;
+      } else {
+         return value.toString();
+      } 
    }
 }

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -46,9 +46,10 @@ import org.apache.jena.ontology.OntProperty;
 import org.apache.jena.ontology.OntResource;
 import org.apache.jena.ontology.Ontology;
 import org.apache.jena.ontology.OntologyException;
-import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Literal;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
 import org.apache.jena.util.iterator.ExtendedIterator;
 import org.girod.ontobrowser.model.AnnotatedElement;
 import org.girod.ontobrowser.model.AnnotationValue;
@@ -64,7 +65,7 @@ import org.girod.ontobrowser.model.OwlSchema;
 /**
  * This class get the annotations on elements in the graph.
  *
- * @version 0.11
+ * @version 0.20
  */
 public class AnnotationsHelper {
    private final OwlSchema graph;
@@ -310,20 +311,25 @@ public class AnnotationsHelper {
          element.setVersionInfo(versionInfo);
       }
    }
-
-   public AnnotationValue addAnnotationValue(OntClass theClass, OwlClass owlClass, OwlAnnotation annotation, Property property) {
+   
+   public AnnotationValue addAnnotationValue(OntClass theClass, OwlClass owlClass, OwlAnnotation annotation, Statement statement) {
       ElementKey annotationKey = annotation.getKey();
       if (skipped.isSkipped(annotationKey)) {
          return null;
       }
-      RDFNode theNode = theClass.getPropertyValue(property);
+      RDFNode theNode = statement.getObject();
       if (theNode == null) {
          return null;
       }
       AnnotationValue value = null;
       if (theNode.isLiteral()) {
-         String literal = theNode.asLiteral().getString();
-         value = new AnnotationValue.LiteralAnnotationValue(annotation, literal);
+         Literal literal = theNode.asLiteral();
+         String literalS = theNode.asLiteral().getString();
+         String lang = literal.getLanguage();
+         if (lang != null && lang.isEmpty()) {
+            lang = null;
+         }
+         value = new AnnotationValue.LiteralAnnotationValue(annotation, literalS, lang);
       } else if (theNode.isURIResource()) {
          String uriAsString = theNode.asResource().getURI();
          try {
@@ -357,7 +363,7 @@ public class AnnotationsHelper {
          owlClass.addAnnotation(annotationKey, value);
       }
       return value;
-   }
+   }   
 
    public AnnotationValue addAnnotationValue(RDFNode theNode, OwlAnnotation annotation, ElementKey annotationKey) {
       if (skipped.isSkipped(annotationKey)) {
