@@ -1,5 +1,45 @@
 # History
 
+## Version 1.6.18
+- Fix SonarQube warnings in the initSearch.js function
+- Add a fullTextSearchResultContext property allowing to not put in the full text search results the context of each result
+- Fix the pre syntax spans for the theme-based HTML content having some incorrect colors 
+- Add the context for each result in async methods to create the full text search result page incrementally and not block the page before all context has been computed
+- Lots of improvements for the full text search result context creation. In both the html and Help format, the results in both the formats should also be identical
+- Allow to set the article version for an article in the editor
+- Fix the back button leading to a NPE in the JavaFX help viewer
+- Fix the Swing help manager not showing the search context in the Swing Help viewer
+- Use jEditor 1.2.38
+- Use jSoup 1.23.1
+- Use jDependency 1.4.14
+- Use scriptHelper 1.6.12.1
+- Use MDIUtilities 1.3.28
+- Replace the HTTPServer source code by the https://github.com/hervegirod/HTTPServer library
+- Fix the pre SPARQL syntax
+- Allow to edit version files in the editor
+- Specify the default text for a resource element if the resource is accessed through an id and no text is defined 
+- Fix the html and text resource files having syntax coloring applied in the help format
+- Fix the XML help database leading to an invalid XML file and an exception in the help system if some special characters are in the articles description or titles 
+
+## Version 1.6.17
+- Use MDIUtilities 1.3.26
+- Use jSoup 1.22.1
+- Use jEditor 1.2.36.1
+- Add the version property
+- Add the articleVersion property
+- Allow to add a left and right footer
+- Fix a SonarQube warning in the initSearch.js function
+- Fix the full text search including an undefined article if some results lead to the index
+- Improve the full text search feature, allowing the show the context of the each result
+- Add an http server to serve the content of the wiki (the regular way to open the wiki still work and I don't intend to remove it)
+- Don't delete the http server from the output directory when cleaning the output of the wiki
+- Ensure that the results of the full text search are property highlighted in the Help component
+- Ensure that the generated StyleSheet theme file generated in the GUI has a css extension
+- Fix the inputs selection popup in the GUI not shown at the position of the GUI
+- Fix cases where there would be an exception if the content of an empty argument method in the javadoc element would have spaces
+- Add a type of file which allows to specify the version of the wiki
+- Ensure that text decorations can be applied on other elements than just plain text
+
 ## Version 1.6.16
 - Use MDIUtilities 1.3.21
 - Use jDependency 1.4.11
