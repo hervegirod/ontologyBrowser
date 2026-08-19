@@ -1,5 +1,10 @@
 # History
 
+# 0.20
+ - Use docJGenerator 1.6.18
+ - Fix the parser only getting the first of multiple annotations with the same name on an element 
+ - Fix the parser not taking into account languages tags for annotations and datatype properties
+
 # 0.19
  - Use docJGenerator 1.6.17
  - Use MDIFramework 1.4.16.1
