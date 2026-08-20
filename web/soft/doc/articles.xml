@@ -1,0 +1,2575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<database helpFormat="javaFX" fullTextSearch="resources/fulltextSearch.json" fullTextSearchResultContext="true" searchCompressed="true">
+  <article name="a element" url="articles/article_syntaxlink.html" header="The a element allows to add included embedded html content" >
+    <title name="Configuration properties" id="configuration_properties"/>
+    <title name="Example" id="example"/>
+    <title name="Relative links" id="relative_links"/>
+    <title name="setBaseURL" id="setbaseurl"/>
+    <title name="Writing relative links" id="writing_relative_links"/>
+  </article>
+  <article name="access to external links" url="articles/article_externallinks.html" header="Configure how to access external links" >
+    <title name="checkLinks" id="checklinks"/>
+    <title name="Proxy" id="proxy"/>
+    <title name="timeouts" id="timeouts"/>
+    <title name="Timeouts grammar" id="timeouts_grammar"/>
+    <title name="Timeouts XML file example" id="timeouts_xml_file_example"/>
+    <title name="urlExceptions" id="urlexceptions"/>
+    <title name="UrlExceptions grammar" id="urlexceptions_grammar"/>
+    <title name="UrlExceptions XML file example" id="urlexceptions_xml_file_example"/>
+    <title name="userAgent" id="useragent"/>
+  </article>
+  <article name="adding an element in the editor tree" url="articles/article_editortreeeditadd.html" header="This article presents how to add elements in the Editor tree" >
+    <title name="Adding a Resource definition file" id="adding_a_resource_definition_file"/>
+    <title name="Adding an article" id="adding_an_article"/>
+    <title name="Adding an Image definition file" id="adding_an_image_definition_file"/>
+    <title name="Adding the index" id="adding_the_index"/>
+    <title name="File selection chooser" id="file_selection_chooser"/>
+  </article>
+  <article name="adding properties" url="articles/article_addingproperties.html" header="This article explains how to add properties supported by the tool" >
+    <title name="Add the property default value" id="add_the_property_default_value"/>
+    <title name="Add the property key" id="add_the_property_key"/>
+    <title name="Example" id="example"/>
+    <title name="Specify that the property is handled" id="specify_that_the_property_is_handled"/>
+  </article>
+  <article name="algorithm" url="articles/article_algorithm.html" header="This article presents the way the tool works" >
+    <title name="Algorithm" id="algorithm"/>
+    <title name="Algorithm steps" id="algorithm_steps"/>
+    <title name="Overview" id="overview"/>
+    <title name="Resulting file structure" id="resulting_file_structure"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="ant integration" url="articles/article_ant.html" header="This article is about how to integrate the wiki generator in ant build files" >
+    <title name="Adding a Search box" id="adding_a_search_box"/>
+    <title name="Basic example" id="basic_example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Usage" id="usage"/>
+    <title name="Usage of a configuration file" id="usage_of_a_configuration_file"/>
+    <title name="Using the configuration file" id="using_the_configuration_file"/>
+    <title name="Using the tool in ant in a complex build process" id="using_the_tool_in_ant_in_a_complex_build_process"/>
+  </article>
+  <article name="api basic tutorial" url="articles/article_tutorialapi.html" header="This article is a basic tutorial explaining how to use the generator in another Java applicationy" >
+    <title name="Add a table in the first article" id="add_a_table_in_the_first_article"/>
+    <title name="Add a text in the index" id="add_a_text_in_the_index"/>
+    <title name="Add a title in the first article" id="add_a_title_in_the_first_article"/>
+    <title name="Add links between the second article and the first" id="add_links_between_the_second_article_and_the_first"/>
+    <title name="Add two articles" id="add_two_articles"/>
+    <title name="Coding the main class" id="coding_the_main_class"/>
+    <title name="Create the two articles" id="create_the_two_articles"/>
+    <title name="Creation of the API" id="creation_of_the_api"/>
+    <title name="Creation of the project" id="creation_of_the_project"/>
+    <title name="Html result" id="html_result"/>
+    <title name="Project dependencies" id="project_dependencies"/>
+  </article>
+  <article name="api documentation elements basic tutorial" url="articles/article_tutorialapidoc.html" header="This article is a basic tutorial explaining how to reference APIs in the wiki" >
+    <title name="Add a link to a .NET API" id="add_a_link_to_a_.net_api"/>
+    <title name="Add a link to a javadoc API" id="add_a_link_to_a_javadoc_api"/>
+    <title name="Add links to existing APIs" id="add_links_to_existing_apis"/>
+    <title name="Embed a javadoc API" id="embed_a_javadoc_api"/>
+    <title name="Embed a python API" id="embed_a_python_api"/>
+    <title name="Embed APIs in the wiki" id="embed_apis_in_the_wiki"/>
+    <title name="Initialize the wiki content" id="initialize_the_wiki_content"/>
+  </article>
+  <article name="apidoc" url="articles/article_apidoc.html" header="This article explains how the apidoc element can be used" >
+    <altTitle name="apidoc_element" />
+    <title name="A C# class" id="a_c#_class"/>
+    <title name="A C# enum" id="a_c#_enum"/>
+    <title name="A C++ class" id="a_c++_class"/>
+    <title name="A C enum" id="a_c_enum"/>
+    <title name="A C header" id="a_c_header"/>
+    <title name="A C struct" id="a_c_struct"/>
+    <title name="apidoc" id="apidoc"/>
+    <title name="CSharp examples" id="csharp_examples"/>
+    <title name="Doxygen examples" id="doxygen_examples"/>
+    <title name="element" id="element"/>
+    <title name="Examples" id="examples"/>
+    <title name="Java examples" id="java_examples"/>
+    <title name="Limitation" id="limitation"/>
+    <title name="Python example" id="python_example"/>
+    <title name="Structure" id="structure"/>
+  </article>
+  <article name="apis elements" url="articles/article_apiselts.html" header="This article presents the elements which link to APIs or embed APIs in the wiki" >
+    <altTitle name="apis_documentation" />
+    <title name="APIs provided by default" id="apis_provided_by_default"/>
+    <title name="Embed an API" id="embed_an_api"/>
+    <title name="Link to an existing API" id="link_to_an_existing_api"/>
+  </article>
+  <article name="apis property" url="articles/article_apis.html" header="Configure how to access external APIs and wikis" >
+    <altTitle name="apis_and_mediawikis_configuration_file" />
+    <title name="APIs property" id="apis_property"/>
+    <title name="APIs syntax elements" id="apis_syntax_elements"/>
+    <title name="Example" id="example"/>
+    <title name="Grammar" id="grammar"/>
+  </article>
+  <article name="archiveurl element" url="articles/article_syntaxarchiveurl.html" header="The archiveurl element allows to add included embedded html content for an archived content in the Internet Wayback machine" >
+    <title name="Configuration properties" id="configuration_properties"/>
+    <title name="Example" id="example"/>
+  </article>
+  <article name="arearef element" url="articles/article_syntaxarearef.html" header="This article explains the how to use the areaRef element" >
+    <title name="coords attribute" id="coords_attribute"/>
+    <title name="Example" id="example"/>
+    <title name="Image map converter" id="image_map_converter"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="articles" url="articles/article_articles.html" header="Article files are XML files which define the articles in the wiki" >
+    <altTitle name="article" />
+    <title name="Disambiguation articles" id="disambiguation_articles"/>
+    <title name="Encoding" id="encoding"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Fallback articles" id="fallback_articles"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Index definition" id="index_definition"/>
+    <title name="Raw html articles" id="raw_html_articles"/>
+    <title name="Redirect articles" id="redirect_articles"/>
+    <title name="Regular articles" id="regular_articles"/>
+    <title name="Relationship with the altTitle element" id="relationship_with_the_alttitle_element"/>
+    <title name="Templates" id="templates"/>
+  </article>
+  <article name="articleversion" url="articles/article_articleVersion.html" header="This article presents the property which defines the version of an article" >
+    <altTitle name="article_version" />
+    <altTitle name="articleversion_property" />
+    <title name="Example" id="example"/>
+  </article>
+  <article name="basic usage" url="articles/article_basicusage.html" header="This article presents the basic usage and configuration of the tool" >
+    <altTitle name="basic_configuration" />
+    <title name="Allowing Mediawiki content" id="allowing_mediawiki_content"/>
+    <title name="Minimal configuration" id="minimal_configuration"/>
+    <title name="Not checking HTTP URLs" id="not_checking_http_urls"/>
+    <title name="Useful specific configurations" id="useful_specific_configurations"/>
+    <title name="Using a configuration file" id="using_a_configuration_file"/>
+  </article>
+  <article name="categories" url="articles/article_categories.html" header="This article explains the concept of categories" >
+    <altTitle name="category" />
+    <title name="Adding descriptions to categories" id="adding_descriptions_to_categories"/>
+    <title name="Getting rid of the categories" id="getting_rid_of_the_categories"/>
+    <title name="Prevent an article alternate title to be in the categories" id="prevent_an_article_alternate_title_to_be_in_the_categories"/>
+    <title name="Setting detailed descriptions" id="setting_detailed_descriptions"/>
+  </article>
+  <article name="categories description" url="articles/article_categoriesdesc.html" header="This article explains the concent of categories description files" >
+    <title name="Defining parent categories" id="defining_parent_categories"/>
+    <title name="Example" id="example"/>
+    <title name="Rules for categories" id="rules_for_categories"/>
+    <title name="Setting a main article for a category" id="setting_a_main_article_for_a_category"/>
+    <title name="Setting detailed descriptions" id="setting_detailed_descriptions"/>
+  </article>
+  <article name="chapters and titles" url="articles/article_chapters.html" header="Chapters and titles allow to define sections in the articles (Hi html tag)" >
+    <title name="Chapter elements" id="chapter_elements"/>
+    <title name="Chapters and titles XML attributes" id="chapters_and_titles_xml_attributes"/>
+    <title name="Example" id="example"/>
+    <title name="Referencing a title or chapter" id="referencing_a_title_or_chapter"/>
+    <title name="seq attribute" id="seq_attribute"/>
+    <title name="Specifying an id for a chapter or title" id="specifying_an_id_for_a_chapter_or_title"/>
+    <title name="Title elements" id="title_elements"/>
+    <title name="Title or chapter sequence ID" id="title_or_chapter_sequence_id"/>
+    <title name="Usage of seq as an ID" id="usage_of_seq_as_an_id"/>
+  </article>
+  <article name="character encoding" url="articles/article_characterencoding.html" header="This article explains what character encoding is used for the input or the output files" >
+    <title name="Before 1.2.7.2 release" id="before_1.2.7.2_release"/>
+    <title name="Decoding of the input files" id="decoding_of_the_input_files"/>
+    <title name="Encoding of the output files" id="encoding_of_the_output_files"/>
+    <title name="Guessing the files encoding" id="guessing_the_files_encoding"/>
+  </article>
+  <article name="checking external links" url="articles/article_checklinks.html" header="This article presents how the checking of external links is performed" >
+    <title name="Algorithm" id="algorithm"/>
+    <title name="Configuration" id="configuration"/>
+    <title name="Javadoc specificities" id="javadoc_specificities"/>
+    <title name="Not checking links for one element" id="not_checking_links_for_one_element"/>
+    <title name="Overview" id="overview"/>
+    <title name="Resolving API links" id="resolving_api_links"/>
+    <title name="Wikipedia and Mediawiki specificities" id="wikipedia_and_mediawiki_specificities"/>
+    <anchor name="defaulthttptimeout" id="defaulthttptimeout"/>
+    <anchor name="timeouts" id="timeouts"/>
+    <anchor name="checkhttplinkspool" id="checkhttplinkspool"/>
+    <anchor name="checkhttplinksthreaded" id="checkhttplinksthreaded"/>
+    <anchor name="checkhttplinkstimeout" id="checkhttplinkstimeout"/>
+  </article>
+  <article name="checking local links" url="articles/article_acceptLocalLinks.html" header="This article presents how to use the acceptLocalLinks property" >
+    <title name="Example" id="example"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="checking the content of the help archive" url="articles/article_helpcheck.html" header="This article explain how to use the tools to check the content of the Help archive" >
+    <altTitle name="help_format_checker" />
+    <title name="Dependencies of the tool" id="dependencies_of_the_tool"/>
+    <title name="List of checks performed by the tool" id="list_of_checks_performed_by_the_tool"/>
+    <title name="Usage of the tool" id="usage_of_the_tool"/>
+  </article>
+  <article name="code, pre and source background" url="articles/article_codeprebackground.html" header="This article explains how to customize the background of code, pre and source elements" >
+    <title name="Code and source elements" id="code_and_source_elements"/>
+    <title name="Example with backgrounds" id="example_with_backgrounds"/>
+    <title name="Example without backgrounds" id="example_without_backgrounds"/>
+    <title name="Examples" id="examples"/>
+    <title name="Pre elements" id="pre_elements"/>
+  </article>
+  <article name="colors" url="articles/article_colors.html" header="This article explains how to specify colors" >
+  </article>
+  <article name="command-line starting" url="articles/article_commandline.html" header="This article is about how to execute the application by the command-line without showing the UI" >
+    <altTitle name="command-line" />
+    <title name="Default configuration" id="default_configuration"/>
+    <title name="Error handling" id="error_handling"/>
+    <title name="Examples" id="examples"/>
+    <title name="General properties" id="general_properties"/>
+    <title name="Input and output properties" id="input_and_output_properties"/>
+    <title name="Inputs and output" id="inputs_and_output"/>
+    <title name="Miscellanous parameters" id="miscellanous_parameters"/>
+    <title name="Output formats" id="output_formats"/>
+    <title name="PageRank algorithm" id="pagerank_algorithm"/>
+    <title name="Performance" id="performance"/>
+    <title name="Roots parameters" id="roots_parameters"/>
+    <title name="Search configuration" id="search_configuration"/>
+    <title name="Updating parameters" id="updating_parameters"/>
+    <title name="Using the tool on Unix-like platforms" id="using_the_tool_on_unix-like_platforms"/>
+    <title name="Version argument" id="version_argument"/>
+    <anchor name="showdetailedgenerationtimes" id="showdetailedgenerationtimes"/>
+    <anchor name="resolveapilinks" id="resolveapilinks"/>
+    <anchor name="css" id="css"/>
+    <anchor name="incrementalgenerationfile" id="incrementalgenerationfile"/>
+    <anchor name="apidocs" id="apidocs"/>
+    <anchor name="searchcustomspec" id="searchcustomspec"/>
+    <anchor name="checkhttplinks" id="checkhttplinks"/>
+    <anchor name="checkhttplinkspool" id="checkhttplinkspool"/>
+    <anchor name="wikititle" id="wikititle"/>
+    <anchor name="backgroundcolor" id="backgroundcolor"/>
+    <anchor name="output" id="output"/>
+    <anchor name="cover" id="cover"/>
+    <anchor name="hasnotestooltips" id="hasnotestooltips"/>
+    <anchor name="limit" id="limit"/>
+    <anchor name="prunealttitles" id="prunealttitles"/>
+    <anchor name="outputtype" id="outputtype"/>
+    <anchor name="includetodo" id="includetodo"/>
+    <anchor name="pagerankmaxiterations" id="pagerankmaxiterations"/>
+    <anchor name="tocmaxlevel" id="tocmaxlevel"/>
+    <anchor name="allowhtmlentities" id="allowhtmlentities"/>
+    <anchor name="stylesheettheme" id="stylesheettheme"/>
+    <anchor name="checkhttplinksthreaded" id="checkhttplinksthreaded"/>
+    <anchor name="searchlimit" id="searchlimit"/>
+    <anchor name="fulltextsearchcompressionlevel" id="fulltextsearchcompressionlevel"/>
+    <anchor name="helppagewidth" id="helppagewidth"/>
+    <anchor name="showglossaryerrors" id="showglossaryerrors"/>
+    <anchor name="backgroundopacity" id="backgroundopacity"/>
+    <anchor name="showdetailedexecutionversion" id="showdetailedexecutionversion"/>
+    <anchor name="fulltextsearchremoveaccents" id="fulltextsearchremoveaccents"/>
+    <anchor name="index" id="index"/>
+    <anchor name="includecomments" id="includecomments"/>
+    <anchor name="fulltextsearch" id="fulltextsearch"/>
+    <anchor name="fulltextsearchresultcontext" id="fulltextsearchresultcontext"/>
+    <anchor name="version" id="version"/>
+    <anchor name="dependencies" id="dependencies"/>
+    <anchor name="input" id="input"/>
+    <anchor name="fixedleftmenuoptions" id="fixedleftmenuoptions"/>
+    <anchor name="defaulthttptimeout" id="defaulthttptimeout"/>
+    <anchor name="background" id="background"/>
+    <anchor name="cleaned" id="cleaned"/>
+    <anchor name="escapenonutf8" id="escapenonutf8"/>
+    <anchor name="hascategories" id="hascategories"/>
+    <anchor name="errorsviewertype" id="errorsviewertype"/>
+    <anchor name="iecompatibilityedge" id="iecompatibilityedge"/>
+    <anchor name="alignment" id="alignment"/>
+    <anchor name="pagerankconvergedelta" id="pagerankconvergedelta"/>
+    <anchor name="forkparsersplit" id="forkparsersplit"/>
+    <anchor name="emptylines" id="emptylines"/>
+    <anchor name="prescrollingtype" id="prescrollingtype"/>
+    <anchor name="isheadless" id="isheadless"/>
+    <anchor name="docfile" id="docfile"/>
+    <anchor name="helpfile" id="helpfile"/>
+    <anchor name="includesubdirectories" id="includesubdirectories"/>
+    <anchor name="staticmapstimeout" id="staticmapstimeout"/>
+    <anchor name="allowmarkdown" id="allowmarkdown"/>
+    <anchor name="locale" id="locale"/>
+    <anchor name="checkinternaljavaapi" id="checkinternaljavaapi"/>
+    <anchor name="helpfilename" id="helpfilename"/>
+    <anchor name="search" id="search"/>
+    <anchor name="wikicontent" id="wikicontent"/>
+    <anchor name="tocthreshold" id="tocthreshold"/>
+    <anchor name="lightbox" id="lightbox"/>
+    <anchor name="fulltextsearchmetaphone" id="fulltextsearchmetaphone"/>
+    <anchor name="allowmediawiki" id="allowmediawiki"/>
+    <anchor name="showwarnings" id="showwarnings"/>
+    <anchor name="justification" id="justification"/>
+    <anchor name="hasdictionary" id="hasdictionary"/>
+    <anchor name="defaultarchiveurlhttptimeout" id="defaultarchiveurlhttptimeout"/>
+    <anchor name="helpoptimizedforswing" id="helpoptimizedforswing"/>
+    <anchor name="backgroundglobal" id="backgroundglobal"/>
+    <anchor name="preventexit" id="preventexit"/>
+    <anchor name="checkhttplinkstimeout" id="checkhttplinkstimeout"/>
+    <anchor name="acceptlocallinks" id="acceptlocallinks"/>
+    <anchor name="relaxedsyntax" id="relaxedsyntax"/>
+    <anchor name="prehasbackground" id="prehasbackground"/>
+    <anchor name="helpcontent" id="helpcontent"/>
+    <anchor name="wikilinkstooltips" id="wikilinkstooltips"/>
+    <anchor name="hastoc" id="hastoc"/>
+    <anchor name="notestwocolumns" id="notestwocolumns"/>
+    <anchor name="errorsfullpath" id="errorsfullpath"/>
+    <anchor name="pagerankiterations" id="pagerankiterations"/>
+    <anchor name="incrementalgeneration" id="incrementalgeneration"/>
+    <anchor name="dynamicmaps" id="dynamicmaps"/>
+    <anchor name="inputssubdirectories" id="inputssubdirectories"/>
+    <anchor name="forkparser" id="forkparser"/>
+    <anchor name="checklinks" id="checklinks"/>
+    <anchor name="pagerank" id="pagerank"/>
+    <anchor name="config" id="config"/>
+    <anchor name="codehasbackground" id="codehasbackground"/>
+    <anchor name="properties" id="properties"/>
+  </article>
+  <article name="comment" url="articles/article_syntaxcomment.html" header="The comment element allows to add a comment in the wiki" >
+    <title name="comment" id="comment"/>
+    <title name="comment property" id="comment_property"/>
+    <title name="commentlist" id="commentlist"/>
+    <title name="Example" id="example"/>
+  </article>
+  <article name="comparison with javahelp" url="articles/article_javahelp.html" header="This article compares the help feature of docJGenerator with the JavaHelp system" >
+    <title name="Comparison table" id="comparison_table"/>
+    <title name="Converting JavaHelp content" id="converting_javahelp_content"/>
+    <title name="More information about JavaHelp" id="more_information_about_javahelp"/>
+  </article>
+  <article name="comparison with markdown syntax" url="articles/article_markdowncomp.html" header="This article compares the docJGenerator syntax to the Markdown syntax" >
+    <title name="Comparison table" id="comparison_table"/>
+  </article>
+  <article name="comparison with other wikis softwares" url="articles/article_comparisons.html" header="This article compares the docJGenerator features with other wikis softwares" >
+    <title name="Comparison" id="comparison"/>
+    <title name="Features overview" id="features_overview"/>
+  </article>
+  <article name="comparison with wikipedia syntax" url="articles/article_wikipedia.html" header="This article compares the docJGenerator syntax to the wikipedia syntax" >
+    <title name="Comparison table" id="comparison_table"/>
+  </article>
+  <article name="condition elements" url="articles/article_syntaxcondition.html" header="This article explains how to specify conditions" >
+    <altTitle name="condition" />
+    <title name="Attributes of the condition" id="attributes_of_the_condition"/>
+    <title name="Condition inside an article" id="condition_inside_an_article"/>
+    <title name="Condition on an article" id="condition_on_an_article"/>
+    <title name="Conditions inside a list" id="conditions_inside_a_list"/>
+    <title name="Conditions inside a table" id="conditions_inside_a_table"/>
+    <title name="Examples" id="examples"/>
+    <title name="Examples on conditions inside an article" id="examples_on_conditions_inside_an_article"/>
+    <title name="Examples on conditions on an article" id="examples_on_conditions_on_an_article"/>
+    <title name="Package condition" id="package_condition"/>
+    <title name="Property condition" id="property_condition"/>
+    <title name="Structure" id="structure"/>
+  </article>
+  <article name="configuration" url="articles/article_configuration.html" header="This article explains how to configure the tool" >
+    <title name="Priority between the command-line arguments and the configuration file" id="priority_between_the_command-line_arguments_and_the_configuration_file"/>
+    <title name="Using the command-line arguments" id="using_the_command-line_arguments"/>
+    <title name="Using the configuration file" id="using_the_configuration_file"/>
+    <title name="Using the GUI interface" id="using_the_gui_interface"/>
+  </article>
+  <article name="configuration file" url="articles/article_configFile.html" header="It is possible to define an optional property / value configuration file when starting the application (using the graphical UI or the command line)" >
+    <title name="Access to external links" id="access_to_external_links"/>
+    <title name="Custom StyleSheet" id="custom_stylesheet"/>
+    <title name="Error handling" id="error_handling"/>
+    <title name="Example" id="example"/>
+    <title name="General properties" id="general_properties"/>
+    <title name="Miscellanous parameters" id="miscellanous_parameters"/>
+    <title name="Output formats" id="output_formats"/>
+    <title name="PageRank algorithm" id="pagerank_algorithm"/>
+    <title name="Performance" id="performance"/>
+    <title name="Pre syntax packs" id="pre_syntax_packs"/>
+    <title name="Preventing exit" id="preventing_exit"/>
+    <title name="Processing empty lines" id="processing_empty_lines"/>
+    <title name="Roots parameters" id="roots_parameters"/>
+    <title name="Search configuration" id="search_configuration"/>
+    <title name="Updating parameters" id="updating_parameters"/>
+    <anchor name="rightindexmenu" id="rightindexmenu"/>
+    <anchor name="resolveapilinks" id="resolveapilinks"/>
+    <anchor name="css" id="css"/>
+    <anchor name="incrementalgenerationfile" id="incrementalgenerationfile"/>
+    <anchor name="apidocs" id="apidocs"/>
+    <anchor name="timeouts" id="timeouts"/>
+    <anchor name="searchcustomspec" id="searchcustomspec"/>
+    <anchor name="checkhttplinks" id="checkhttplinks"/>
+    <anchor name="checkhttplinkspool" id="checkhttplinkspool"/>
+    <anchor name="wikititle" id="wikititle"/>
+    <anchor name="backgroundcolor" id="backgroundcolor"/>
+    <anchor name="cover" id="cover"/>
+    <anchor name="output" id="output"/>
+    <anchor name="hasnotestooltips" id="hasnotestooltips"/>
+    <anchor name="prunealttitles" id="prunealttitles"/>
+    <anchor name="includetodo" id="includetodo"/>
+    <anchor name="pagerankmaxiterations" id="pagerankmaxiterations"/>
+    <anchor name="tocmaxlevel" id="tocmaxlevel"/>
+    <anchor name="allowhtmlentities" id="allowhtmlentities"/>
+    <anchor name="stylesheettheme" id="stylesheettheme"/>
+    <anchor name="checkhttplinksthreaded" id="checkhttplinksthreaded"/>
+    <anchor name="searchlimit" id="searchlimit"/>
+    <anchor name="fulltextsearchcompressionlevel" id="fulltextsearchcompressionlevel"/>
+    <anchor name="helppagewidth" id="helppagewidth"/>
+    <anchor name="showglossaryerrors" id="showglossaryerrors"/>
+    <anchor name="backgroundopacity" id="backgroundopacity"/>
+    <anchor name="fulltextsearchremoveaccents" id="fulltextsearchremoveaccents"/>
+    <anchor name="leftindexmenu" id="leftindexmenu"/>
+    <anchor name="index" id="index"/>
+    <anchor name="includecomments" id="includecomments"/>
+    <anchor name="fulltextsearch" id="fulltextsearch"/>
+    <anchor name="fulltextsearchresultcontext" id="fulltextsearchresultcontext"/>
+    <anchor name="version" id="version"/>
+    <anchor name="dependencies" id="dependencies"/>
+    <anchor name="fixedleftmenuoptions" id="fixedleftmenuoptions"/>
+    <anchor name="defaulthttptimeout" id="defaulthttptimeout"/>
+    <anchor name="apis" id="apis"/>
+    <anchor name="background" id="background"/>
+    <anchor name="escapenonutf8" id="escapenonutf8"/>
+    <anchor name="hascategories" id="hascategories"/>
+    <anchor name="errorsviewertype" id="errorsviewertype"/>
+    <anchor name="iecompatibilityedge" id="iecompatibilityedge"/>
+    <anchor name="alignment" id="alignment"/>
+    <anchor name="pagerankconvergedelta" id="pagerankconvergedelta"/>
+    <anchor name="forkparsersplit" id="forkparsersplit"/>
+    <anchor name="emptylines" id="emptylines"/>
+    <anchor name="prescrollingtype" id="prescrollingtype"/>
+    <anchor name="docfile" id="docfile"/>
+    <anchor name="helpfile" id="helpfile"/>
+    <anchor name="includesubdirectories" id="includesubdirectories"/>
+    <anchor name="staticmapstimeout" id="staticmapstimeout"/>
+    <anchor name="allowmarkdown" id="allowmarkdown"/>
+    <anchor name="checkinternaljavaapi" id="checkinternaljavaapi"/>
+    <anchor name="locale" id="locale"/>
+    <anchor name="helpfilename" id="helpfilename"/>
+    <anchor name="search" id="search"/>
+    <anchor name="wikicontent" id="wikicontent"/>
+    <anchor name="tocthreshold" id="tocthreshold"/>
+    <anchor name="lightbox" id="lightbox"/>
+    <anchor name="fulltextsearchmetaphone" id="fulltextsearchmetaphone"/>
+    <anchor name="allowmediawiki" id="allowmediawiki"/>
+    <anchor name="showwarnings" id="showwarnings"/>
+    <anchor name="supportescaping" id="supportescaping"/>
+    <anchor name="justification" id="justification"/>
+    <anchor name="hasdictionary" id="hasdictionary"/>
+    <anchor name="defaultarchiveurlhttptimeout" id="defaultarchiveurlhttptimeout"/>
+    <anchor name="helpoptimizedforswing" id="helpoptimizedforswing"/>
+    <anchor name="backgroundglobal" id="backgroundglobal"/>
+    <anchor name="preventexit" id="preventexit"/>
+    <anchor name="checkhttplinkstimeout" id="checkhttplinkstimeout"/>
+    <anchor name="acceptlocallinks" id="acceptlocallinks"/>
+    <anchor name="relaxedsyntax" id="relaxedsyntax"/>
+    <anchor name="prehasbackground" id="prehasbackground"/>
+    <anchor name="presyntax" id="presyntax"/>
+    <anchor name="helpcontent" id="helpcontent"/>
+    <anchor name="wikilinkstooltips" id="wikilinkstooltips"/>
+    <anchor name="hastoc" id="hastoc"/>
+    <anchor name="notestwocolumns" id="notestwocolumns"/>
+    <anchor name="errorsfullpath" id="errorsfullpath"/>
+    <anchor name="pagerankiterations" id="pagerankiterations"/>
+    <anchor name="incrementalgeneration" id="incrementalgeneration"/>
+    <anchor name="dynamicmaps" id="dynamicmaps"/>
+    <anchor name="inputssubdirectories" id="inputssubdirectories"/>
+    <anchor name="forkparser" id="forkparser"/>
+    <anchor name="checklinks" id="checklinks"/>
+    <anchor name="pagerank" id="pagerank"/>
+    <anchor name="codehasbackground" id="codehasbackground"/>
+  </article>
+  <article name="context-sensitive help" url="articles/article_ctxsensitivehelp.html" header="This article explains how to use the context-sensitive Help" >
+    <title name="Context-sensitive Help integration" id="context-sensitive_help_integration"/>
+    <title name="Context-sensitive Help overview" id="context-sensitive_help_overview"/>
+    <title name="Help content configuration" id="help_content_configuration"/>
+    <title name="Registering Menu items" id="registering_menu_items"/>
+  </article>
+  <article name="context-sensitive help javafx tutorial" url="articles/article_tutorialContextHelpJFX.html" header="This article is tutorial which explains how to add a Context-sensitive Help to a JavaFX application" >
+    <title name="Create our JavaFX application" id="create_our_javafx_application"/>
+    <title name="Generate the help content" id="generate_the_help_content"/>
+    <title name="Integrating the context-sensitive help in our JavaFX application" id="integrating_the_context-sensitive_help_in_our_javafx_application"/>
+    <title name="Launch our application" id="launch_our_application"/>
+    <title name="Specify the Help content configuration" id="specify_the_help_content_configuration"/>
+  </article>
+  <article name="context-sensitive help tutorial" url="articles/article_tutorialContextHelp.html" header="This article is tutorial which explains how to add a Context-sensitive Help to a Swing application" >
+    <altTitle name="context-sensitive_help_swing_tutorial" />
+    <title name="Create our Swing application" id="create_our_swing_application"/>
+    <title name="Generate the help content" id="generate_the_help_content"/>
+    <title name="Integrating the context-sensitive help in our Swing application" id="integrating_the_context-sensitive_help_in_our_swing_application"/>
+    <title name="Launch our application" id="launch_our_application"/>
+    <title name="Specify the Help content configuration" id="specify_the_help_content_configuration"/>
+  </article>
+  <article name="contextual editor menus" url="articles/article_contextualeditormenus.html" header="This article explains how the menus are filtered  with the Show menus in Context option" >
+    <title name="Example" id="example"/>
+    <title name="Taking into account the position in the file" id="taking_into_account_the_position_in_the_file"/>
+  </article>
+  <article name="count property" url="articles/article_countproperty.html" header="This article presents the count property which can be used in the wiki" >
+    <title name="Examples" id="examples"/>
+    <title name="Usage in the dictionary or the categories description" id="usage_in_the_dictionary_or_the_categories_description"/>
+  </article>
+  <article name="csharp generic api" url="articles/article_apidoccsharp.html" header="This article presents the CSharp generic API" >
+    <title name="List of managed types" id="list_of_managed_types"/>
+    <title name="Structure of the API" id="structure_of_the_api"/>
+  </article>
+  <article name="custom left menu" url="articles/article_customleftmenu.html" header="It is possible to add custom items in the left menu, or even to completely change it" >
+    <title name="Adding custom HTML content to the left menu" id="adding_custom_html_content_to_the_left_menu"/>
+    <title name="Adding custom items to the left menu" id="adding_custom_items_to_the_left_menu"/>
+    <title name="Completely change the left menu" id="completely_change_the_left_menu"/>
+    <title name="Default menu items" id="default_menu_items"/>
+    <title name="Example" id="example"/>
+    <title name="Items refering to articles in the wiki" id="items_refering_to_articles_in_the_wiki"/>
+    <title name="Items refering to external web pages" id="items_refering_to_external_web_pages"/>
+    <title name="Items refering to the glossary" id="items_refering_to_the_glossary"/>
+    <title name="The What links here item" id="the_what_links_here_item"/>
+  </article>
+  <article name="custom properties" url="articles/article_customproperties.html" header="This article explains how to implements custom properties for Plugins" >
+    <altTitle name="plugins_custom_properties" />
+    <title name="Implementing custom properties" id="implementing_custom_properties"/>
+    <title name="Property types" id="property_types"/>
+  </article>
+  <article name="custom search" url="articles/article_customsearch.html" header="This article explains how to customize the search to define custom search categories" >
+    <altTitle name="custom_search_categories" />
+    <title name="Configuration" id="configuration"/>
+    <title name="Example" id="example"/>
+    <title name="Setting the category for one element in the wiki" id="setting_the_category_for_one_element_in_the_wiki"/>
+  </article>
+  <article name="custom search specification" url="articles/article_customsearchspec.html" header="This article explains how to specify the custom search categories" >
+    <title name="Content" id="content"/>
+    <title name="Example" id="example"/>
+    <title name="Grammar" id="grammar"/>
+  </article>
+  <article name="custom stylesheet" url="articles/article_css.html" header="The css property in the configuration file or the command-line allows to specify a custom StyleSheet for the HTML result" >
+    <altTitle name="css" />
+    <title name="Adding custom styles for elements" id="adding_custom_styles_for_elements"/>
+    <title name="Changing the color of titles" id="changing_the_color_of_titles"/>
+    <title name="Changing the font of table captions" id="changing_the_font_of_table_captions"/>
+    <title name="Correspondance from elements to CSS selectors" id="correspondance_from_elements_to_css_selectors"/>
+    <title name="Custom styles example" id="custom_styles_example"/>
+    <title name="Custom styles inheritance" id="custom_styles_inheritance"/>
+    <title name="Customizing the background position" id="customizing_the_background_position"/>
+    <title name="Examples" id="examples"/>
+    <title name="Increasing the header height" id="increasing_the_header_height"/>
+    <title name="List of useful style classes to customize" id="list_of_useful_style_classes_to_customize"/>
+    <title name="Support in DOCX and PDF generation" id="support_in_docx_and_pdf_generation"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="customizing articles titles" url="articles/article_customizingtitles.html" header="This article explains how to customize the articles titles in the browser" >
+    <altTitle name="articles_titles" />
+    <title name="Customize the title" id="customize_the_title"/>
+    <title name="Default configuration" id="default_configuration"/>
+  </article>
+  <article name="customizing the elements style" url="articles/article_customizingstyle.html" header="This article explains the two ways to customize the elements style" >
+    <altTitle name="custom_element_styles" />
+    <title name="Adding a style attribute" id="adding_a_style_attribute"/>
+    <title name="Adding custom StyleClasses" id="adding_custom_styleclasses"/>
+    <title name="Example" id="example"/>
+  </article>
+  <article name="customizing the wiki" url="articles/article_customize.html" header="This article explains how to customize the wiki presentation" >
+    <title name="Adding a custom StyleSheet" id="adding_a_custom_stylesheet"/>
+    <title name="Adding a footer and header" id="adding_a_footer_and_header"/>
+    <title name="Adding custom content in the menus" id="adding_custom_content_in_the_menus"/>
+    <title name="Customize how the article name will be seen in the browser" id="customize_how_the_article_name_will_be_seen_in_the_browser"/>
+    <title name="Setting a custom background for the articles" id="setting_a_custom_background_for_the_articles"/>
+    <title name="Using properties" id="using_properties"/>
+  </article>
+  <article name="default left menu" url="articles/article_defaultleftmenu.html" header="The default content of the left menu contains:" >
+    <title name="Examples" id="examples"/>
+    <title name="Structure of the menu" id="structure_of_the_menu"/>
+  </article>
+  <article name="dependencies" url="articles/article_dependencies.html" header="This article is about the libraries dependencies of docJGenerator" >
+    <title name="Dependencies list" id="dependencies_list"/>
+    <title name="HTTP Server dependencies" id="http_server_dependencies"/>
+    <title name="Java Direct dependencies" id="java_direct_dependencies"/>
+    <title name="Java Other dependencies" id="java_other_dependencies"/>
+    <title name="Javascript dependencies" id="javascript_dependencies"/>
+    <title name="jQuery UI" id="jquery_ui"/>
+    <title name="PDF, DOCX, and ePub Java dependencies" id="pdf_docx_and_epub_java_dependencies"/>
+    <title name="Scripts Plugin Java dependencies" id="scripts_plugin_java_dependencies"/>
+    <title name="Unit tests dependencies" id="unit_tests_dependencies"/>
+  </article>
+  <article name="developing the editor menus" url="articles/article_editormenus.html" header="This article explains how to add editor menus" >
+    <title name="contentProperty" id="contentproperty"/>
+    <title name="Declaration of menus in any editor XML element" id="declaration_of_menus_in_any_editor_xml_element"/>
+    <title name="Enumeration types" id="enumeration_types"/>
+    <title name="File types" id="file_types"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="group" id="group"/>
+    <title name="menu" id="menu"/>
+    <title name="menuGroup" id="menugroup"/>
+    <title name="menuGroupRef" id="menugroupref"/>
+    <title name="menuRef" id="menuref"/>
+    <title name="Structure of the file" id="structure_of_the_file"/>
+  </article>
+  <article name="developing the library" url="articles/article_developing.html" header="This article explains how to develop the library" >
+    <title name="Ant targets" id="ant_targets"/>
+    <title name="Deploy targets" id="deploy_targets"/>
+    <title name="Generating the wiki" id="generating_the_wiki"/>
+    <title name="IDE to build the project" id="ide_to_build_the_project"/>
+    <title name="JDK version" id="jdk_version"/>
+    <title name="Library" id="library"/>
+    <title name="Main targets" id="main_targets"/>
+    <title name="Miscellanous roots" id="miscellanous_roots"/>
+    <title name="Plugins" id="plugins"/>
+    <title name="Project roots" id="project_roots"/>
+    <title name="Root specific to unit tests" id="root_specific_to_unit_tests"/>
+    <title name="Support libraries" id="support_libraries"/>
+    <title name="Test targets" id="test_targets"/>
+    <title name="Unit tests" id="unit_tests"/>
+  </article>
+  <article name="dictionary" url="articles/article_dictionnary.html" header="The wiki generator automatically generates a dictionary of all the articles" >
+    <altTitle name="dictionary_description" />
+    <altTitle name="dictionnary" />
+    <title name="Adding a description to the dictionary" id="adding_a_description_to_the_dictionary"/>
+    <title name="Getting rid of the dictionary" id="getting_rid_of_the_dictionary"/>
+    <title name="Prevent an article alternate title to be in the dictionary" id="prevent_an_article_alternate_title_to_be_in_the_dictionary"/>
+  </article>
+  <article name="directory writer" url="articles/article_directorywriter.html" header="This article explains how to creata a custom directory writer for a Plugin" >
+    <title name="Directory writer API" id="directory_writer_api"/>
+    <title name="Directory writer features" id="directory_writer_features"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="disambiguation articles" url="articles/article_disambarticles.html" header="Disambiguation articles allow to specify an article which will point to several articles of approaching names" >
+    <title name="Auto-generation of disambiguations" id="auto-generation_of_disambiguations"/>
+    <title name="Disambiguation articles content" id="disambiguation_articles_content"/>
+    <title name="Disambiguation articles packages" id="disambiguation_articles_packages"/>
+    <title name="Example" id="example"/>
+  </article>
+  <article name="distribution" url="articles/article_distrib.html" header="This article is about the distribution of the tool" >
+    <title name="Core tool" id="core_tool"/>
+    <title name="DocJGenerator API" id="docjgenerator_api"/>
+    <title name="Epub generation" id="epub_generation"/>
+    <title name="Help API" id="help_api"/>
+    <title name="HTTP Server" id="http_server"/>
+    <title name="Image map converter" id="image_map_converter"/>
+    <title name="PDF generation" id="pdf_generation"/>
+    <title name="Scripts Plugins" id="scripts_plugins"/>
+    <title name="Word generation" id="word_generation"/>
+  </article>
+  <article name="doc files" url="articles/article_docfiles.html" header="This article is about the doc-files directories which contain resource files" >
+    <altTitle name="doc-files" />
+  </article>
+  <article name="docgenerator api: creating the wiki content" url="articles/article_createcontent.html" header="This article presents how to create the wiki content through docJGenerator API" >
+    <title name="Adding a category" id="adding_a_category"/>
+    <title name="Applying categories to an article" id="applying_categories_to_an_article"/>
+    <title name="Categories" id="categories"/>
+    <title name="Cells" id="cells"/>
+    <title name="Columns" id="columns"/>
+    <title name="Creating an article" id="creating_an_article"/>
+    <title name="Creating an opaque article" id="creating_an_opaque_article"/>
+    <title name="Getting the index" id="getting_the_index"/>
+    <title name="Images" id="images"/>
+    <title name="Importing articles" id="importing_articles"/>
+    <title name="Lists" id="lists"/>
+    <title name="Paragraphs" id="paragraphs"/>
+    <title name="Paragraphs in the internal article structure" id="paragraphs_in_the_internal_article_structure"/>
+    <title name="References" id="references"/>
+    <title name="Rows" id="rows"/>
+    <title name="Sentences" id="sentences"/>
+    <title name="Setting a custom search category to a title" id="setting_a_custom_search_category_to_a_title"/>
+    <title name="Setting a custom search category to an article" id="setting_a_custom_search_category_to_an_article"/>
+    <title name="Tables" id="tables"/>
+    <title name="Titles" id="titles"/>
+    <title name="Use the last article paragraph" id="use_the_last_article_paragraph"/>
+  </article>
+  <article name="docgenerator api: importing articles" url="articles/article_importarticles.html" header="This article explains how to import XML articles in the docJGenerator API" >
+    <title name="Import an article" id="import_an_article"/>
+    <title name="Import an Image definition file" id="import_an_image_definition_file"/>
+    <title name="Include an article" id="include_an_article"/>
+  </article>
+  <article name="docgenerator api: merging several generations" url="articles/article_merginggenerations.html" header="This article presents how to merge several generations in the docGenerator API" >
+    <title name="Configure the index generation" id="configure_the_index_generation"/>
+    <title name="Configure the resources generation" id="configure_the_resources_generation"/>
+    <title name="Creating an opaque article" id="creating_an_opaque_article"/>
+    <title name="Setting a default content" id="setting_a_default_content"/>
+    <title name="Use case" id="use_case"/>
+  </article>
+  <article name="docgenerator api: opaque articles" url="articles/article_opaquearticles.html" header="Opaque articles are articles  which can be used in references, but for which no file will be generated in the wiki" >
+    <altTitle name="opaque_articles" />
+    <title name="Creating an opaque article" id="creating_an_opaque_article"/>
+    <title name="Setting a default content" id="setting_a_default_content"/>
+    <title name="Use case" id="use_case"/>
+  </article>
+  <article name="docgenerator api: sentence style" url="articles/article_sentencestyle.html" header="This article presents how to specify the style of a sentence in the API" >
+    <title name="Examples" id="examples"/>
+    <title name="Setting directly the font type of the sentence" id="setting_directly_the_font_type_of_the_sentence"/>
+    <title name="Specifying a more complex style" id="specifying_a_more_complex_style"/>
+  </article>
+  <article name="docgenerator api: sentences" url="articles/article_sentences.html" header="This article presents how to add a sentence in the API" >
+    <title name="Combining sentences" id="combining_sentences"/>
+    <title name="Converting new lines and tabulations" id="converting_new_lines_and_tabulations"/>
+  </article>
+  <article name="docgenerator api: setting the menus" url="articles/article_settingmenus.html" header="This article presents how to set the content of the wiki menus through docJGenerator API" >
+    <title name="Adding a default item in a menu" id="adding_a_default_item_in_a_menu"/>
+    <title name="Adding an external item in a menu" id="adding_an_external_item_in_a_menu"/>
+    <title name="Adding an internal item in a menu" id="adding_an_internal_item_in_a_menu"/>
+    <title name="Adding an item in a menu" id="adding_an_item_in_a_menu"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="docgenerator api configuration" url="articles/article_configuration_1.html" header="This article presents how to configure the wiki content through docJGenerator API" >
+    <title name="Getting rid of the dictionary or the categories" id="getting_rid_of_the_dictionary_or_the_categories"/>
+    <title name="Other configuration properties" id="other_configuration_properties"/>
+    <title name="Overview" id="overview"/>
+    <title name="Resetting the configuration" id="resetting_the_configuration"/>
+    <title name="Setting a custom search" id="setting_a_custom_search"/>
+    <title name="Setting the header and the footer" id="setting_the_header_and_the_footer"/>
+    <title name="Setting the locale" id="setting_the_locale"/>
+    <title name="Setting the output format" id="setting_the_output_format"/>
+    <title name="Setting the search configuration" id="setting_the_search_configuration"/>
+    <title name="Setting the table of content configuration" id="setting_the_table_of_content_configuration"/>
+    <title name="Setting the wiki version" id="setting_the_wiki_version"/>
+  </article>
+  <article name="docgenerator editor" url="articles/article_editor.html" header="This article explains how to use the DocGenerator editor" >
+    <altTitle name="editor" />
+    <title name="Editor requirements" id="editor_requirements"/>
+    <title name="Editor window" id="editor_window"/>
+    <title name="Opening the editor" id="opening_the_editor"/>
+  </article>
+  <article name="docgenerator help feature" url="articles/article_docgenhelp.html" header="This article explains how to use the JavaHelp-like feature of the tool" >
+    <altTitle name="docgenhelp" />
+    <altTitle name="help_system" />
+    <altTitle name="javahelp" />
+    <title name="API usage" id="api_usage"/>
+    <title name="Checking the content of the Help archive" id="checking_the_content_of_the_help_archive"/>
+    <title name="Configuration example" id="configuration_example"/>
+    <title name="Content of the help zip file" id="content_of_the_help_zip_file"/>
+    <title name="Dependencies" id="dependencies"/>
+    <title name="Example with Swing" id="example_with_swing"/>
+    <title name="Help content generation" id="help_content_generation"/>
+    <title name="Help content optimization" id="help_content_optimization"/>
+    <title name="Help usage" id="help_usage"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="docjgenerator api overview" url="articles/article_docgeneratorapi.html" header="This article presents an overview of the docJGenerator API" >
+    <altTitle name="docjgenerator_api" />
+    <altTitle name="library_api" />
+    <altTitle name="use_docjgenerator_as_an_api" />
+    <title name="Calling the generator" id="calling_the_generator"/>
+    <title name="Checking the generation result" id="checking_the_generation_result"/>
+    <title name="Classpath" id="classpath"/>
+    <title name="Creating the generator context" id="creating_the_generator_context"/>
+    <title name="Creating the wiki content" id="creating_the_wiki_content"/>
+    <title name="Example" id="example"/>
+    <title name="Generation steps" id="generation_steps"/>
+    <title name="Overview" id="overview"/>
+    <title name="Setting the generation output directory" id="setting_the_generation_output_directory"/>
+    <title name="Setting the menus" id="setting_the_menus"/>
+  </article>
+  <article name="document content specification" url="articles/article_chapterscontent.html" header="This article explains how to filter and configure the content of the wiki output" >
+    <altTitle name="docx_content_specification" />
+    <altTitle name="epub_content_specification" />
+    <altTitle name="pdf_and_docx_content_specification" />
+    <altTitle name="pdf_content_specification" />
+    <altTitle name="wiki_content_specification" />
+    <title name="ArticlesList" id="articleslist"/>
+    <title name="Conditions of inclusion of an article" id="conditions_of_inclusion_of_an_article"/>
+    <title name="Definition of an article" id="definition_of_an_article"/>
+    <title name="Example with articles at the beginning of a chapter" id="example_with_articles_at_the_beginning_of_a_chapter"/>
+    <title name="Example with excluded articles and categories" id="example_with_excluded_articles_and_categories"/>
+    <title name="Example with sub-chapters and articles which follow each other" id="example_with_sub-chapters_and_articles_which_follow_each_other"/>
+    <title name="Examples" id="examples"/>
+    <title name="Excluded packages" id="excluded_packages"/>
+    <title name="File structure" id="file_structure"/>
+    <title name="Generation algorithm" id="generation_algorithm"/>
+    <title name="Generation order" id="generation_order"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Included and excluded categories" id="included_and_excluded_categories"/>
+    <title name="Keeping the articles order" id="keeping_the_articles_order"/>
+    <title name="Simple example" id="simple_example"/>
+  </article>
+  <article name="document generation tutorial" url="articles/article_tutorialdoc.html" header="This article is a tutorial which explains how to generate a PDF or DOCX document" >
+    <title name="Generating the document" id="generating_the_document"/>
+    <title name="Specify explictly the document content" id="specify_explictly_the_document_content"/>
+    <title name="Specify the document content by categories" id="specify_the_document_content_by_categories"/>
+  </article>
+  <article name="docx custom css support" url="articles/article_docxcssupport.html" header="This article explains the level of support for the custom CSS styles by the docx generation" >
+    <title name="Example of generation with ant" id="example_of_generation_with_ant"/>
+    <title name="For a elements" id="for_a_elements"/>
+    <title name="For caption elements" id="for_caption_elements"/>
+    <title name="For cell elements" id="for_cell_elements"/>
+    <title name="For column elements" id="for_column_elements"/>
+    <title name="For hx elements" id="for_hx_elements"/>
+    <title name="For li elements" id="for_li_elements"/>
+    <title name="For ul and ol elements" id="for_ul_and_ol_elements"/>
+    <title name="Supported elements" id="supported_elements"/>
+    <title name="Supported properties" id="supported_properties"/>
+  </article>
+  <article name="docx generation" url="articles/article_docx.html" header="This article explains how to generate a Word file rather than an HTML site" >
+    <altTitle name="docx_generation_plugin" />
+    <altTitle name="word_generation" />
+    <title name="Configuration" id="configuration"/>
+    <title name="Custom CSS support" id="custom_css_support"/>
+    <title name="Example" id="example"/>
+    <title name="Example of generation with ant" id="example_of_generation_with_ant"/>
+    <title name="Generation algorithm" id="generation_algorithm"/>
+    <title name="Limitations" id="limitations"/>
+    <title name="Support for hand-written html articles" id="support_for_hand-written_html_articles"/>
+    <title name="Syntax support" id="syntax_support"/>
+    <anchor name="chapterscontent" id="chapterscontent"/>
+  </article>
+  <article name="docx hand-written html articles support" url="articles/article_docxhtmlsupport.html" header="This article explains the level of support for hand-written html articles by the docx generation" >
+    <title name="a elements" id="a_elements"/>
+    <title name="div elements" id="div_elements"/>
+    <title name="Supported elements" id="supported_elements"/>
+  </article>
+  <article name="docx syntax support" url="articles/article_docxsupport.html" header="This article explains the level of support for the syntax by the docx generation" >
+    <title name="Elements with limited support" id="elements_with_limited_support"/>
+    <title name="Supported elements" id="supported_elements"/>
+    <title name="tree element support" id="tree_element_support"/>
+    <title name="Unsupported elements" id="unsupported_elements"/>
+  </article>
+  <article name="doxygen generic api" url="articles/article_apidocdoxygen.html" header="This article presents the Doxygen generic API" >
+    <title name="C++ structure" id="c++_structure"/>
+    <title name="C structure" id="c_structure"/>
+    <title name="List of managed types" id="list_of_managed_types"/>
+  </article>
+  <article name="editing in the editor tree" url="articles/article_editortreeedit.html" header="This article presents how to add or delete elements in the Editor tree" >
+    <title name="Adding elements" id="adding_elements"/>
+    <title name="Deleting elements" id="deleting_elements"/>
+  </article>
+  <article name="editor article popup menu elements list" url="articles/article_editorpopupeltslist.html" header="This article presents the list of elements which can be added in the article Editor popup menu" >
+    <title name="Content elements" id="content_elements"/>
+    <title name="End elements" id="end_elements"/>
+    <title name="Justification" id="justification"/>
+    <title name="Revisions" id="revisions"/>
+    <title name="Start elements" id="start_elements"/>
+    <title name="Structure elements" id="structure_elements"/>
+  </article>
+  <article name="editor autocomplete" url="articles/article_editorautocomplete.html" header="The editor autocomplete field is an auto-complete Search allowing to search in the articles exactly as in the wiki" >
+  </article>
+  <article name="editor content panel" url="articles/article_editorcontent.html" header="This article is about the right panel of the Editor which shows the content of the currently selected element in the tree" >
+    <title name="Content for articles" id="content_for_articles"/>
+    <title name="Content for images" id="content_for_images"/>
+    <title name="Content for images definition, resources definition, and infobox definitions" id="content_for_images_definition_resources_definition_and_infobox_definitions"/>
+    <title name="Edition mode" id="edition_mode"/>
+    <title name="Search in html content" id="search_in_html_content"/>
+  </article>
+  <article name="editor edition mode" url="articles/article_editoreditionmode.html" header="This article is about editing an article or any element in the editor" >
+    <altTitle name="editor_editing_content" />
+    <title name="Adding elements in the content" id="adding_elements_in_the_content"/>
+    <title name="Articles and dictionary description" id="articles_and_dictionary_description"/>
+    <title name="Categories description" id="categories_description"/>
+    <title name="Editing content" id="editing_content"/>
+    <title name="Footer and header files" id="footer_and_header_files"/>
+    <title name="Other XML elements" id="other_xml_elements"/>
+    <title name="Toolbar" id="toolbar"/>
+  </article>
+  <article name="editor options" url="articles/article_editoroptions.html" header="This article explains the Editor options panel" >
+    <title name="Auto Refresh option" id="auto_refresh_option"/>
+    <title name="Auto Save option" id="auto_save_option"/>
+    <title name="Show menus in Context" id="show_menus_in_context"/>
+    <title name="XML formatting" id="xml_formatting"/>
+  </article>
+  <article name="editor requirements" url="articles/article_editorrequirements.html" header="This article explains the requirements of the DocGenerator editor" >
+    <title name="JavaFX requirements" id="javafx_requirements"/>
+    <title name="JavaFX requirements beginning with Java 11" id="javafx_requirements_beginning_with_java_11"/>
+    <title name="JavaFX requirements between Java 9 and Java 10" id="javafx_requirements_between_java_9_and_java_10"/>
+    <title name="JavaFX requirements for Java 8" id="javafx_requirements_for_java_8"/>
+    <title name="Opening the GUI" id="opening_the_gui"/>
+  </article>
+  <article name="editor search" url="articles/article_editorsearch.html" header="The editor search button allows to search for elements in the wiki" >
+    <title name="Content of the Search window" id="content_of_the_search_window"/>
+    <title name="Result window" id="result_window"/>
+    <title name="Search configuration" id="search_configuration"/>
+    <title name="Text for the search" id="text_for_the_search"/>
+    <title name="Type of elements" id="type_of_elements"/>
+  </article>
+  <article name="editor search in page" url="articles/article_editorsearchinpage.html" header="This article is about the capability to search in a Page in the Editor" >
+    <title name="Limitations" id="limitations"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="editor trash" url="articles/article_editortrash.html" header="This editor trash allows to manage the trash in the editor" >
+    <title name="Restoring elements in the trash" id="restoring_elements_in_the_trash"/>
+    <title name="Trash window" id="trash_window"/>
+    <title name="Usage example" id="usage_example"/>
+  </article>
+  <article name="editor tree" url="articles/article_editortree.html" header="This article is about the left panel of the editor window, which shows the tree of the wiki" >
+    <title name="Actions in the tree" id="actions_in_the_tree"/>
+    <title name="Actions on directory elements" id="actions_on_directory_elements"/>
+    <title name="Actions on image and resource elements" id="actions_on_image_and_resource_elements"/>
+    <title name="Adding or deleting an element" id="adding_or_deleting_an_element"/>
+    <title name="Showing the dependencies on an element" id="showing_the_dependencies_on_an_element"/>
+    <title name="Structure of the tree" id="structure_of_the_tree"/>
+  </article>
+  <article name="editor tree dependencies" url="articles/article_dependencies_1.html" header="This article presents the Dependencies window in the Editor tree" >
+    <title name="Content of the dependencies window" id="content_of_the_dependencies_window"/>
+    <title name="Navigating in the window" id="navigating_in_the_window"/>
+  </article>
+  <article name="editor tutorial" url="articles/article_editortutorial.html" header="This article is a tutorial explaining how to use the editor" >
+    <altTitle name="wiki_editor_tutorial" />
+    <title name="Add a link to the first article in the index" id="add_a_link_to_the_first_article_in_the_index"/>
+    <title name="Add an image" id="add_an_image"/>
+    <title name="Add an image in the source directory" id="add_an_image_in_the_source_directory"/>
+    <title name="Create an image definition file" id="create_an_image_definition_file"/>
+    <title name="Create the first article" id="create_the_first_article"/>
+    <title name="Create the index" id="create_the_index"/>
+    <title name="Edit the first article" id="edit_the_first_article"/>
+    <title name="Edit the index article" id="edit_the_index_article"/>
+    <title name="Open the editor" id="open_the_editor"/>
+    <title name="Use the image in the first article" id="use_the_image_in_the_first_article"/>
+  </article>
+  <article name="editor window" url="articles/article_editorwindow.html" header="This article explains the content of the Editor window" >
+    <title name="Editor content panel" id="editor_content_panel"/>
+    <title name="Editor menubar" id="editor_menubar"/>
+    <title name="Editor toolbar" id="editor_toolbar"/>
+    <title name="Editor tree" id="editor_tree"/>
+    <title name="Generation menu" id="generation_menu"/>
+    <title name="Options menu" id="options_menu"/>
+    <title name="Reload the wiki" id="reload_the_wiki"/>
+  </article>
+  <article name="element names unicity" url="articles/article_nameunicity.html" header="This article is about the element names unicity" >
+    <altTitle name="naming_unicity" />
+    <title name="Articles" id="articles"/>
+    <title name="Categories" id="categories"/>
+    <title name="Image definitions" id="image_definitions"/>
+    <title name="Infobox" id="infobox"/>
+    <title name="Resource definitions" id="resource_definitions"/>
+  </article>
+  <article name="elementhook tree visit" url="articles/article_hooktreevisit.html" header="This article explains how the ElementHook is called to modify the wiki source tree content" >
+    <title name="Articles visit" id="articles_visit"/>
+    <title name="Elements visit" id="elements_visit"/>
+    <title name="Example" id="example"/>
+  </article>
+  <article name="elements declarations" url="articles/article_elementdecl.html" header="This article explains how to handle element declarations in the Scripts" >
+    <title name="Naming" id="naming"/>
+  </article>
+  <article name="elements to css selectors" url="articles/article_cssSelectors.html" header="This article explains the correspondance from elements to CSS selectors" >
+    <altTitle name="css_selectors" />
+    <altTitle name="stylable_syntax_elements" />
+    <title name="Attributes of a Stylable element" id="attributes_of_a_stylable_element"/>
+    <title name="Correspondance" id="correspondance"/>
+  </article>
+  <article name="epub generation" url="articles/article_epub.html" header="This article explains how to generate a Epub document rather than an HTML site" >
+    <altTitle name="epub_generation_plugin" />
+    <title name="Configuration" id="configuration"/>
+    <title name="Example" id="example"/>
+    <title name="Example of generation with ant" id="example_of_generation_with_ant"/>
+    <title name="Generation algorithm" id="generation_algorithm"/>
+    <title name="Limitations" id="limitations"/>
+    <anchor name="chapterscontent" id="chapterscontent"/>
+  </article>
+  <article name="epub generation configuration" url="articles/article_epubconfig.html" header="This article explains how to configure the generation of the Epub file" >
+    <title name="Command line properties" id="command_line_properties"/>
+    <title name="Configuration properties" id="configuration_properties"/>
+  </article>
+  <article name="errors" url="articles/article_errors.html" header="This article explains how errors are handled in the parsing" >
+    <title name="Common errors" id="common_errors"/>
+    <title name="Configuration" id="configuration"/>
+    <title name="Errors list" id="errors_list"/>
+    <title name="Errors viewer" id="errors_viewer"/>
+    <title name="Having a badly defined XML file for an article" id="having_a_badly_defined_xml_file_for_an_article"/>
+    <title name="Having a few Unreachable URL Links errors, when the majority are OK" id="having_a_few_unreachable_url_links_errors_when_the_majority_are_ok"/>
+    <title name="Having a lot of Unreachable URL Links errors" id="having_a_lot_of_unreachable_url_links_errors"/>
+    <title name="Point an image definition to an image file which does not exist" id="point_an_image_definition_to_an_image_file_which_does_not_exist"/>
+    <title name="Refer to a resource which does not exist" id="refer_to_a_resource_which_does_not_exist"/>
+    <title name="Refer to an external link which does not exist" id="refer_to_an_external_link_which_does_not_exist"/>
+    <title name="Refer to an image which is not defined" id="refer_to_an_image_which_is_not_defined"/>
+    <title name="Reference an article wich does not exist" id="reference_an_article_wich_does_not_exist"/>
+    <title name="Troubleshooting errors" id="troubleshooting_errors"/>
+    <title name="Two articles with the same identification" id="two_articles_with_the_same_identification"/>
+    <title name="Wiki status" id="wiki_status"/>
+  </article>
+  <article name="errors list" url="articles/article_errorslist.html" header="This article presents the list of errors which can be emitted during the parsing" >
+    <altTitle name="error_messages" />
+    <title name="API documentation errors" id="api_documentation_errors"/>
+    <title name="Configuration errors" id="configuration_errors"/>
+    <title name="Configuration properties errors" id="configuration_properties_errors"/>
+    <title name="Custom Search errors" id="custom_search_errors"/>
+    <title name="Elements syntax errors" id="elements_syntax_errors"/>
+    <title name="Help errors" id="help_errors"/>
+    <title name="javadoc errors" id="javadoc_errors"/>
+    <title name="Links errors" id="links_errors"/>
+    <title name="List of errors" id="list_of_errors"/>
+    <title name="Mediawiki and Markdown errors" id="mediawiki_and_markdown_errors"/>
+    <title name="Menu type error" id="menu_type_error"/>
+    <title name="Miscellanous errors" id="miscellanous_errors"/>
+    <title name="Package dependency error" id="package_dependency_error"/>
+    <title name="References errors" id="references_errors"/>
+    <title name="Resources and images errors" id="resources_and_images_errors"/>
+    <title name="Structure errors" id="structure_errors"/>
+  </article>
+  <article name="errors viewer" url="articles/article_errorsviewer.html" header="This article explains how parsing errors are presented in the tool" >
+    <title name="Configuration options" id="configuration_options"/>
+    <title name="Errors list" id="errors_list"/>
+    <title name="File paths" id="file_paths"/>
+    <title name="GUI options" id="gui_options"/>
+    <title name="Headless environment usage" id="headless_environment_usage"/>
+    <title name="Overview" id="overview"/>
+    <title name="Saving the errors" id="saving_the_errors"/>
+    <title name="Viewing the files" id="viewing_the_files"/>
+  </article>
+  <article name="escaping characters" url="articles/article_escapingCharacters.html" header="This article explains how to escape characters in the articles content" >
+    <title name="Example" id="example"/>
+    <title name="Use CDATA escaping" id="use_cdata_escaping"/>
+    <title name="Use the esc element" id="use_the_esc_element"/>
+  </article>
+  <article name="escaping non utf8 characters" url="articles/article_escapeNonUTF8.html" header="This article explains how to escape non UTF8 characters in the articles content" >
+    <title name="Encoding" id="encoding"/>
+    <title name="Example" id="example"/>
+    <title name="In the configuration file" id="in_the_configuration_file"/>
+    <title name="On the command-line" id="on_the_command-line"/>
+  </article>
+  <article name="fallback articles" url="articles/article_fallbackarticles.html" header="Fallback articles allow to specify articles which will be used where a reference to another article point to an article which does not exist" >
+    <title name="Example" id="example"/>
+    <title name="Fallback article for invalid links" id="fallback_article_for_invalid_links"/>
+    <title name="Fallback article for not included article" id="fallback_article_for_not_included_article"/>
+    <title name="Specifying a fallback article" id="specifying_a_fallback_article"/>
+    <title name="Use cases" id="use_cases"/>
+  </article>
+  <article name="faq" url="articles/article_faq.html" header="Frequently Asked Questions" >
+    <title name="About the Full text search, I don't understand why I don't see the context of each result" id="about_the_full_text_search_i_dont_understand_why_i_dont_see_the_context_of_each_result"/>
+    <title name="Do I have to respect a specific directory structure for my files?" id="do_i_have_to_respect_a_specific_directory_structure_for_my_files"/>
+    <title name="Do you provide some tutorials to show how it works?" id="do_you_provide_some_tutorials_to_show_how_it_works"/>
+    <title name="How can I speed-up the performance of the generator?" id="how_can_i_speed-up_the_performance_of_the_generator"/>
+    <title name="How do I include resources, files, javadocs, etc... to the wiki?" id="how_do_i_include_resources_files_javadocs_etc..._to_the_wiki"/>
+    <title name="How docJGenerator compares to X / Y / Z wiki software ?" id="how_docjgenerator_compares_to_x__y__z_wiki_software_"/>
+    <title name="How the syntax of docJGenerator relates to Markdown or Wikipedia syntax?" id="how_the_syntax_of_docjgenerator_relates_to_markdown_or_wikipedia_syntax"/>
+    <title name="How this wiki was produced?" id="how_this_wiki_was_produced"/>
+    <title name="How to I reference the index article?" id="how_to_i_reference_the_index_article"/>
+    <title name="I am lost, there are too many options for the generation" id="i_am_lost_there_are_too_many_options_for_the_generation"/>
+    <title name="I don't understand all the configuration options" id="i_dont_understand_all_the_configuration_options"/>
+    <title name="I don't understand how to do what I want" id="i_dont_understand_how_to_do_what_i_want"/>
+    <title name="I don't want a dictionary or categories, is it possible?" id="i_dont_want_a_dictionary_or_categories_is_it_possible"/>
+    <title name="I don't want to use XML, do you support a Markdown or Mediawiki syntax?" id="i_dont_want_to_use_xml_do_you_support_a_markdown_or_mediawiki_syntax"/>
+    <title name="I have a version of the library, but I don't remember which version" id="i_have_a_version_of_the_library_but_i_dont_remember_which_version"/>
+    <title name="I have strange errors in the console when generating, or the result is not as expected, can you help me?" id="i_have_strange_errors_in_the_console_when_generating_or_the_result_is_not_as_expected_can_you_help_me"/>
+    <title name="I want a PDF or DOCX output rather than a HTML wiki, is it possible?" id="i_want_a_pdf_or_docx_output_rather_than_a_html_wiki_is_it_possible"/>
+    <title name="I want the wiki output to be as small as possible, what can I do?" id="i_want_the_wiki_output_to_be_as_small_as_possible_what_can_i_do"/>
+    <title name="I want to add a search box in my wiki, is it possible?" id="i_want_to_add_a_search_box_in_my_wiki_is_it_possible"/>
+    <title name="I want to add TODOs in the wiki and know how many are still there, is it possible?" id="i_want_to_add_todos_in_the_wiki_and_know_how_many_are_still_there_is_it_possible"/>
+    <title name="I want to automatically add elements after the parsing such as requirements, is it possible?" id="i_want_to_automatically_add_elements_after_the_parsing_such_as_requirements_is_it_possible"/>
+    <title name="I want to embed an API for Python / Java / etc..., is it possible?" id="i_want_to_embed_an_api_for_python__java__etc..._is_it_possible"/>
+    <title name="I want to include APIs in my wiki, how can I do it?" id="i_want_to_include_apis_in_my_wiki_how_can_i_do_it"/>
+    <title name="I want to include hand-written html, is it possible?" id="i_want_to_include_hand-written_html_is_it_possible"/>
+    <title name="I want to use docJGenerator as a library in my own application, is it possible?" id="i_want_to_use_docjgenerator_as_a_library_in_my_own_application_is_it_possible"/>
+    <title name="I want to use my language for the text in the wiki rather than English, is it possible?" id="i_want_to_use_my_language_for_the_text_in_the_wiki_rather_than_english_is_it_possible"/>
+    <title name="I want to use non ASCII characters in my wiki, and I don't want to escape them myself, how can I do that?" id="i_want_to_use_non_ascii_characters_in_my_wiki_and_i_dont_want_to_escape_them_myself_how_can_i_do_that"/>
+    <title name="I want to use the generation tool in a headless environment, is it possible?" id="i_want_to_use_the_generation_tool_in_a_headless_environment_is_it_possible"/>
+    <title name="In fact I would prefer to link to the API on the Web" id="in_fact_i_would_prefer_to_link_to_the_api_on_the_web"/>
+    <title name="In fact, want an Epub output rather than a HTML wiki, is it possible?" id="in_fact_want_an_epub_output_rather_than_a_html_wiki_is_it_possible"/>
+    <title name="Is don't understand some errors detected during the parsing?" id="is_dont_understand_some_errors_detected_during_the_parsing"/>
+    <title name="Is it possible to add comments or TODOs in the wiki?" id="is_it_possible_to_add_comments_or_todos_in_the_wiki"/>
+    <title name="Is it possible to add versioning tags in the elements of the wiki?" id="is_it_possible_to_add_versioning_tags_in_the_elements_of_the_wiki"/>
+    <title name="Is it possible to customize the way some elements are presented?" id="is_it_possible_to_customize_the_way_some_elements_are_presented"/>
+    <title name="Is it possible to produce several versions of the wiki depending on our configuration?" id="is_it_possible_to_produce_several_versions_of_the_wiki_depending_on_our_configuration"/>
+    <title name="Is it possible to show in the wiki the status of errors detected during the parsing?" id="is_it_possible_to_show_in_the_wiki_the_status_of_errors_detected_during_the_parsing"/>
+    <title name="Is there an editor for the wiki?" id="is_there_an_editor_for_the_wiki"/>
+    <title name="OK, I use the Markdown syntax, but how can I link articles between the XML articles and the Markdown articles?" id="ok_i_use_the_markdown_syntax_but_how_can_i_link_articles_between_the_xml_articles_and_the_markdown_articles"/>
+    <title name="Part of my wiki is not finished, and I don't want to include it in the generation" id="part_of_my_wiki_is_not_finished_and_i_dont_want_to_include_it_in_the_generation"/>
+    <title name="So the library just use a custom html format?" id="so_the_library_just_use_a_custom_html_format"/>
+    <title name="What is docJGenerator?" id="what_is_docjgenerator"/>
+    <title name="What is the character encoding of the various output files generated by the tool?" id="what_is_the_character_encoding_of_the_various_output_files_generated_by_the_tool"/>
+    <title name="What is the performance of the wiki generator?" id="what_is_the_performance_of_the_wiki_generator"/>
+    <title name="Which version of Java should I use?" id="which_version_of_java_should_i_use"/>
+  </article>
+  <article name="first tutorial" url="articles/article_tutorial1.html" header="This article is a tutorial explaining how to create your first wiki" >
+    <title name="Add an article with a Mediawiki markup" id="add_an_article_with_a_mediawiki_markup"/>
+    <title name="Create a categories list" id="create_a_categories_list"/>
+    <title name="Create a header and footer" id="create_a_header_and_footer"/>
+    <title name="Create a second article" id="create_a_second_article"/>
+    <title name="Create an index article" id="create_an_index_article"/>
+    <title name="Create our first article" id="create_our_first_article"/>
+    <title name="Create the FAQ article" id="create_the_faq_article"/>
+    <title name="Customize the left menu" id="customize_the_left_menu"/>
+    <title name="Modify the first and second articles" id="modify_the_first_and_second_articles"/>
+  </article>
+  <article name="footer" url="articles/article_footer.html" header="This article is about the Footer specification" >
+    <title name="Adding the footer only is some properties are defined" id="adding_the_footer_only_is_some_properties_are_defined"/>
+    <title name="Footer content" id="footer_content"/>
+    <title name="Left and right footer" id="left_and_right_footer"/>
+    <title name="Using properties" id="using_properties"/>
+  </article>
+  <article name="footer and header files" url="articles/article_footerAndHeader.html" header="This article is about the Footer and Header specifications" >
+    <altTitle name="header" />
+    <title name="Adding a left image in the header" id="adding_a_left_image_in_the_header"/>
+    <title name="Footer" id="footer"/>
+    <title name="Footer content" id="footer_content"/>
+    <title name="Header" id="header"/>
+    <title name="Header content" id="header_content"/>
+  </article>
+  <article name="full text search" url="articles/article_fulltextsearch.html" header="This article is about the Full text search feature" >
+    <title name="Cross-origin resource sharing" id="cross-origin_resource_sharing"/>
+    <title name="Full text search compression level" id="full_text_search_compression_level"/>
+    <title name="Full text search options" id="full_text_search_options"/>
+    <title name="Full text search results context" id="full_text_search_results_context"/>
+    <title name="Removing accents" id="removing_accents"/>
+    <title name="Use the Metaphone algorithm" id="use_the_metaphone_algorithm"/>
+    <title name="Using the Full text search" id="using_the_full_text_search"/>
+  </article>
+  <article name="full text search architecture" url="articles/article_fulltextsearcharchi.html" header="This article explains the full text search architecture" >
+  </article>
+  <article name="generic apidocs api styles" url="articles/article_apidocstyles.html" header="This article presents the generic styles used by the apidocs configuration" >
+    <altTitle name="generic_api_styles" />
+    <title name="Example" id="example"/>
+    <title name="List of style IDs" id="list_of_style_ids"/>
+  </article>
+  <article name="generic apidocs api types" url="articles/article_genericapitypes.html" header="This article explains which elements are managed by each generic API type" >
+    <altTitle name="generic_api_types" />
+    <title name="Generic language APIs" id="generic_language_apis"/>
+    <title name="List of all types" id="list_of_all_types"/>
+    <title name="List of generic API types" id="list_of_generic_api_types"/>
+    <title name="List of managed elements" id="list_of_managed_elements"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="glossary" url="articles/article_glossary.html" header="This article explains the glossary" >
+    <title name="Automatic policy" id="automatic_policy"/>
+    <title name="Defining a glossary" id="defining_a_glossary"/>
+    <title name="Glossary policy" id="glossary_policy"/>
+    <title name="Manual policy" id="manual_policy"/>
+    <title name="Usage" id="usage"/>
+    <title name="Word alternate terms" id="word_alternate_terms"/>
+    <title name="Word case" id="word_case"/>
+    <title name="Word description" id="word_description"/>
+  </article>
+  <article name="gui generation options" url="articles/article_guigenerationoptions.html" header="This article presents the generation options of the GUI" >
+    <title name="Background" id="background"/>
+    <title name="Checking links" id="checking_links"/>
+    <title name="Errors tab" id="errors_tab"/>
+    <title name="Errors Viewer" id="errors_viewer"/>
+    <title name="General options tab" id="general_options_tab"/>
+    <title name="Global options" id="global_options"/>
+    <title name="Mediawiki and markdown markup" id="mediawiki_and_markdown_markup"/>
+    <title name="Miscellanous options tab" id="miscellanous_options_tab"/>
+    <title name="Output formats options tab" id="output_formats_options_tab"/>
+    <title name="Output type" id="output_type"/>
+    <title name="PageRank options" id="pagerank_options"/>
+    <title name="Performance options tab" id="performance_options_tab"/>
+    <title name="Roots tab" id="roots_tab"/>
+    <title name="Search options tab" id="search_options_tab"/>
+    <title name="Updates tab" id="updates_tab"/>
+  </article>
+  <article name="gui interface" url="articles/article_gui.html" header="This article is about the GUI interface of the application" >
+    <title name="Configuration" id="configuration"/>
+    <title name="Editor" id="editor"/>
+    <title name="Generating the wiki" id="generating_the_wiki"/>
+    <title name="Generation options" id="generation_options"/>
+    <title name="Minimal configuration" id="minimal_configuration"/>
+    <title name="Opening the GUI" id="opening_the_gui"/>
+    <title name="Tools" id="tools"/>
+    <title name="Usage on Mac OS X" id="usage_on_mac_os_x"/>
+  </article>
+  <article name="gui tools" url="articles/article_guitools.html" header="This article presents the GUI tools menu" >
+    <title name="Export the CSS file specifying the default StyleSheet theme" id="export_the_css_file_specifying_the_default_stylesheet_theme"/>
+    <title name="Reset the GUI options" id="reset_the_gui_options"/>
+    <title name="Serializing a configuration file" id="serializing_a_configuration_file"/>
+    <title name="Unserializing a configuration file" id="unserializing_a_configuration_file"/>
+  </article>
+  <article name="hand written articles tutorial" url="articles/article_handwrittentutorial.html" header="This article is a tutorial explaining how to add hand-written html articles in the wiki" >
+    <title name="Create a regular article" id="create_a_regular_article"/>
+    <title name="Create an index article" id="create_an_index_article"/>
+    <title name="Create the article" id="create_the_article"/>
+    <title name="Create the first hand-written article" id="create_the_first_hand-written_article"/>
+    <title name="Create the second hand-written article" id="create_the_second_hand-written_article"/>
+    <title name="Generate the wiki" id="generate_the_wiki"/>
+    <title name="Save the html content locally" id="save_the_html_content_locally"/>
+  </article>
+  <article name="handling html entities" url="articles/article_handlingHTMLEntities.html" header="This article explains how to handle HTML entities in articles content" >
+    <title name="Example" id="example"/>
+    <title name="In the configuration file" id="in_the_configuration_file"/>
+    <title name="On the command-line" id="on_the_command-line"/>
+    <title name="Supported entities" id="supported_entities"/>
+  </article>
+  <article name="header tutorial" url="articles/article_tutorialHeader.html" header="This article is a tutorial which explains how to customize your header" >
+    <title name="Add the image to be put in the header" id="add_the_image_to_be_put_in_the_header"/>
+    <title name="Customize the styleSheet of the header" id="customize_the_stylesheet_of_the_header"/>
+    <title name="Insert the image in the header" id="insert_the_image_in_the_header"/>
+  </article>
+  <article name="help api overview" url="articles/article_helpapi.html" header="This article presents an overview of the Help API" >
+    <altTitle name="help_api" />
+    <title name="API usage" id="api_usage"/>
+    <title name="Example" id="example"/>
+    <title name="Example with Swing" id="example_with_swing"/>
+    <title name="Merging help contents" id="merging_help_contents"/>
+    <title name="Reloading the help content" id="reloading_the_help_content"/>
+    <title name="Result of the model creation" id="result_of_the_model_creation"/>
+    <title name="Setting the context help icons" id="setting_the_context_help_icons"/>
+    <title name="Setting the help GUI icons" id="setting_the_help_gui_icons"/>
+    <title name="Setting the help locale" id="setting_the_help_locale"/>
+    <title name="Setting the index path" id="setting_the_index_path"/>
+    <title name="Setting the toolbar icons" id="setting_the_toolbar_icons"/>
+    <title name="Setting the tree icons" id="setting_the_tree_icons"/>
+    <title name="Using an alternate stylesheet" id="using_an_alternate_stylesheet"/>
+    <title name="Using the API with manually produced content" id="using_the_api_with_manually_produced_content"/>
+  </article>
+  <article name="help archive" url="articles/article_helparchive.html" header="This article presents the content of the help archive" >
+    <altTitle name="content_of_the_help_zip_file" />
+    <title name="Content specificities" id="content_specificities"/>
+    <title name="Database" id="database"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="help content configuration" url="articles/article_helpcontent.html" header="This article explains how to configure the help content" >
+    <title name="Articles" id="articles"/>
+    <title name="Categories" id="categories"/>
+    <title name="Context-sensitive help" id="context-sensitive_help"/>
+    <title name="Example" id="example"/>
+    <title name="Excluding articles" id="excluding_articles"/>
+    <title name="Excluding categories" id="excluding_categories"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Keeping the articles order" id="keeping_the_articles_order"/>
+    <title name="Overview" id="overview"/>
+    <title name="Resolving priorities for articles" id="resolving_priorities_for_articles"/>
+    <title name="StyleSheet configuration" id="stylesheet_configuration"/>
+  </article>
+  <article name="help content optimization" url="articles/article_helpcontentoptim.html" header="This article explains how to configure how the help content will be encoded" >
+    <title name="Help viewer component engine" id="help_viewer_component_engine"/>
+    <title name="Setting the StyleSheet theme" id="setting_the_stylesheet_theme"/>
+    <title name="Usage in JavaFX" id="usage_in_javafx"/>
+    <title name="Usage in Swing" id="usage_in_swing"/>
+  </article>
+  <article name="help content stylesheet configuration" url="articles/article_helpcontentstylesheet.html" header="This article explains how to configure the StyleSheet for the help content" >
+    <title name="Example" id="example"/>
+    <title name="Limitations" id="limitations"/>
+    <title name="Overview" id="overview"/>
+    <title name="Runtime usage" id="runtime_usage"/>
+  </article>
+  <article name="help javafx api" url="articles/article_helpjavafx.html" header="This article explains how to use the Help JavaFX API" >
+    <title name="Additional functionalities" id="additional_functionalities"/>
+    <title name="Context-sensitive Help integration in JavaFX" id="context-sensitive_help_integration_in_javafx"/>
+    <title name="Detailed procedure" id="detailed_procedure"/>
+    <title name="Example" id="example"/>
+    <title name="Java 9 integration" id="java_9_integration"/>
+    <title name="Merging help contents" id="merging_help_contents"/>
+    <title name="Reloading the help content" id="reloading_the_help_content"/>
+    <title name="Resources files and javadoc content" id="resources_files_and_javadoc_content"/>
+    <title name="Search in page limitation" id="search_in_page_limitation"/>
+    <title name="Setting the context help icons" id="setting_the_context_help_icons"/>
+    <title name="Setting the help GUI icons" id="setting_the_help_gui_icons"/>
+    <title name="Setting the index path" id="setting_the_index_path"/>
+    <title name="Setting the StyleSheet theme" id="setting_the_stylesheet_theme"/>
+    <title name="Setting the toolbar icons" id="setting_the_toolbar_icons"/>
+    <title name="Setting the tree icons" id="setting_the_tree_icons"/>
+    <title name="Using an alternate stylesheet" id="using_an_alternate_stylesheet"/>
+    <title name="Using the articles model" id="using_the_articles_model"/>
+  </article>
+  <article name="help search" url="articles/article_helpsearch.html" header="This article is about the autocompletion field in the help GUI to search in articles" >
+    <title name="Full text search" id="full_text_search"/>
+    <title name="Search options" id="search_options"/>
+  </article>
+  <article name="help search in page" url="articles/article_helpsearchinpage.html" header="This article is about the capability to search in a Page in the help GUI" >
+    <title name="Limitations" id="limitations"/>
+    <title name="Showing Help search exczptions" id="showing_help_search_exczptions"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="help swing api" url="articles/article_helpswing.html" header="This article explains how to use the Help Swing API" >
+    <title name="Additional functionalities" id="additional_functionalities"/>
+    <title name="Context-sensitive Help integration in Swing" id="context-sensitive_help_integration_in_swing"/>
+    <title name="Detailed procedure" id="detailed_procedure"/>
+    <title name="Example" id="example"/>
+    <title name="Forcing the usage of Swing for the rendering" id="forcing_the_usage_of_swing_for_the_rendering"/>
+    <title name="Internal html content" id="internal_html_content"/>
+    <title name="Java 9 integration" id="java_9_integration"/>
+    <title name="Merging help contents" id="merging_help_contents"/>
+    <title name="Reloading the help content" id="reloading_the_help_content"/>
+    <title name="Search in page limitation" id="search_in_page_limitation"/>
+    <title name="Setting the context help icons" id="setting_the_context_help_icons"/>
+    <title name="Setting the help GUI icons" id="setting_the_help_gui_icons"/>
+    <title name="Setting the index path" id="setting_the_index_path"/>
+    <title name="Setting the StyleSheet theme" id="setting_the_stylesheet_theme"/>
+    <title name="Setting the toolbar icons" id="setting_the_toolbar_icons"/>
+    <title name="Setting the tree icons" id="setting_the_tree_icons"/>
+    <title name="Update the UI of the Swing help component" id="update_the_ui_of_the_swing_help_component"/>
+    <title name="Using an alternate stylesheet" id="using_an_alternate_stylesheet"/>
+    <title name="Using the articles model" id="using_the_articles_model"/>
+  </article>
+  <article name="help system dependencies" url="articles/article_helpdependencies.html" header="This article explains the libraries dependencies of the help system" >
+  </article>
+  <article name="help system javafx tutorial" url="articles/article_tutorialJavaHelpJFX.html" header="This article is tutorial which explains how to produce and use a Help content in a JavaFX application" >
+    <title name="Create our JavaFX application" id="create_our_javafx_application"/>
+    <title name="Create the help content" id="create_the_help_content"/>
+    <title name="Generate the help content" id="generate_the_help_content"/>
+    <title name="Integrating the help content in our JavaFX application" id="integrating_the_help_content_in_our_javafx_application"/>
+    <title name="Launch our application" id="launch_our_application"/>
+  </article>
+  <article name="help system swing themes tutorial" url="articles/article_tutorialJavaHelpThemes.html" header="This article is tutorial which explains how to produce and use a Help content with StyleSheet themes in a Swing application" >
+    <title name="Allow to switch the theme in our Swing application" id="allow_to_switch_the_theme_in_our_swing_application"/>
+    <title name="Create a dark theme" id="create_a_dark_theme"/>
+    <title name="Create our Swing application" id="create_our_swing_application"/>
+    <title name="Create the content of the wiki" id="create_the_content_of_the_wiki"/>
+    <title name="Create the toggle button" id="create_the_toggle_button"/>
+    <title name="Generate the help content" id="generate_the_help_content"/>
+    <title name="Generate the help content with our dark theme" id="generate_the_help_content_with_our_dark_theme"/>
+    <title name="Handle the switch" id="handle_the_switch"/>
+    <title name="Switch between the themes" id="switch_between_the_themes"/>
+  </article>
+  <article name="help system tutorial" url="articles/article_tutorialJavaHelp.html" header="This article is tutorial which explains how to produce and use a Help content in a Swing application" >
+    <altTitle name="help_system_swing_tutorial" />
+    <title name="Create our Swing application" id="create_our_swing_application"/>
+    <title name="Create the help content" id="create_the_help_content"/>
+    <title name="Generate the help content" id="generate_the_help_content"/>
+    <title name="Integrating the help content in our Swing application" id="integrating_the_help_content_in_our_swing_application"/>
+    <title name="Launch our application" id="launch_our_application"/>
+  </article>
+  <article name="help usage" url="articles/article_helpusage.html" header="This article explains the usage of the Help component" >
+  </article>
+  <article name="history" url="articles/article_history.html" header="This article explains the major updates of the tool" >
+    <title name="Version 1.4" id="version_1.4"/>
+    <title name="Version 1.4.14" id="version_1.4.14"/>
+    <title name="Version 1.4.18" id="version_1.4.18"/>
+    <title name="Version 1.4.5" id="version_1.4.5"/>
+    <title name="Version 1.4.7" id="version_1.4.7"/>
+    <title name="Version 1.6.3.1" id="version_1.6.3.1"/>
+    <title name="Version 1.6.4.1" id="version_1.6.4.1"/>
+    <title name="Version 1.6.4.11" id="version_1.6.4.11"/>
+    <title name="Version 1.6.4.2" id="version_1.6.4.2"/>
+    <title name="Version 1.6.5" id="version_1.6.5"/>
+    <title name="Version 1.6.5.1" id="version_1.6.5.1"/>
+    <title name="Version 1.6.5.3" id="version_1.6.5.3"/>
+    <title name="Version 1.6.5.4" id="version_1.6.5.4"/>
+  </article>
+  <article name="how to" url="articles/article_howto.html" header="This article explains how to use the syntax of the tool" >
+    <title name="Articles" id="articles"/>
+    <title name="Articles categories" id="articles_categories"/>
+    <title name="Basic usage" id="basic_usage"/>
+    <title name="Chapters and titles" id="chapters_and_titles"/>
+    <title name="Home page" id="home_page"/>
+    <title name="Images" id="images"/>
+    <title name="Lists" id="lists"/>
+    <title name="New lines, breaks, and tabs" id="new_lines_breaks_and_tabs"/>
+    <title name="Pre formatted text" id="pre_formatted_text"/>
+    <title name="References" id="references"/>
+    <title name="Regular text" id="regular_text"/>
+    <title name="Source code" id="source_code"/>
+    <title name="Tables" id="tables"/>
+    <title name="Text formatting" id="text_formatting"/>
+    <title name="Todos" id="todos"/>
+  </article>
+  <article name="html element" url="articles/article_syntaxhtml.html" header="The html element allows to add included embedded html content" >
+    <altTitle name="html" />
+    <title name="Example" id="example"/>
+    <title name="Limitations" id="limitations"/>
+    <title name="Not allowed elements" id="not_allowed_elements"/>
+    <title name="Overview" id="overview"/>
+    <title name="Validity" id="validity"/>
+  </article>
+  <article name="html entities list" url="articles/article_htmlEntitiesList.html" header="This article shows the list of handled HTML entities" >
+    <title name="Accented characters" id="accented_characters"/>
+    <title name="Arrow symbols" id="arrow_symbols"/>
+    <title name="Example" id="example"/>
+    <title name="Greek characters" id="greek_characters"/>
+    <title name="List of supported entities" id="list_of_supported_entities"/>
+    <title name="Mathematical symbols" id="mathematical_symbols"/>
+    <title name="Miscellanous symbols" id="miscellanous_symbols"/>
+  </article>
+  <article name="http server" url="articles/article_httpserver.html" header="This article explains the usage of the HTTP server" >
+    <altTitle name="server" />
+    <title name="Cross-origin resource sharing" id="cross-origin_resource_sharing"/>
+    <title name="Deploying the server" id="deploying_the_server"/>
+    <title name="Java HTTP server" id="java_http_server"/>
+    <title name="Python 2 HTTP server" id="python_2_http_server"/>
+    <title name="Python 3 HTTP server" id="python_3_http_server"/>
+  </article>
+  <article name="image files" url="articles/article_imageFiles.html" header="This article is about specifying and using image files" >
+    <altTitle name="image_definition" />
+    <title name="Adding categories" id="adding_categories"/>
+    <title name="Constraints on image ids" id="constraints_on_image_ids"/>
+    <title name="Example" id="example"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Specifying the default size of the image" id="specifying_the_default_size_of_the_image"/>
+    <title name="Sub-categories" id="sub-categories"/>
+    <title name="Supported file formats" id="supported_file_formats"/>
+  </article>
+  <article name="image map converter" url="articles/article_imagemapconverter.html" header="This article explains the how to use the ImageMapConverter application" >
+    <altTitle name="imagemapconverter" />
+    <title name="Adding an areaRef zone" id="adding_an_arearef_zone"/>
+    <title name="Dependencies" id="dependencies"/>
+    <title name="Editing areaRef zones" id="editing_arearef_zones"/>
+    <title name="Getting the img definition" id="getting_the_img_definition"/>
+    <title name="Opening an article with an existing image map" id="opening_an_article_with_an_existing_image_map"/>
+    <title name="Opening an image definition file" id="opening_an_image_definition_file"/>
+    <title name="Overview of the GUI" id="overview_of_the_gui"/>
+    <title name="Working with an image definition file" id="working_with_an_image_definition_file"/>
+  </article>
+  <article name="image margins" url="articles/article_imagemargins.html" header="This article explains how to use the margin element in images and images definitions" >
+    <title name="Examples" id="examples"/>
+    <title name="Image with a default margin" id="image_with_a_default_margin"/>
+    <title name="Image with a large margin" id="image_with_a_large_margin"/>
+    <title name="Image with no margin" id="image_with_no_margin"/>
+    <title name="Usage of margin in the image definition" id="usage_of_margin_in_the_image_definition"/>
+    <title name="Usage of margin in the image element" id="usage_of_margin_in_the_image_element"/>
+  </article>
+  <article name="img element" url="articles/article_syntaximg.html" header="This article explains the how to use the img element" >
+    <altTitle name="images" />
+    <title name="Adding a border or a caption" id="adding_a_border_or_a_caption"/>
+    <title name="Adding a lightbox" id="adding_a_lightbox"/>
+    <title name="Default usage" id="default_usage"/>
+    <title name="Linking on a category" id="linking_on_a_category"/>
+    <title name="Linking on an external file" id="linking_on_an_external_file"/>
+    <title name="Linking on an internal wiki element" id="linking_on_an_internal_wiki_element"/>
+    <title name="Linking on areaRef elements" id="linking_on_arearef_elements"/>
+    <title name="Linking on images" id="linking_on_images"/>
+    <title name="Overview" id="overview"/>
+    <title name="Specifying the position of the image" id="specifying_the_position_of_the_image"/>
+    <title name="Specifying the size of the image" id="specifying_the_size_of_the_image"/>
+    <title name="Unresolved references" id="unresolved_references"/>
+    <title name="Using the href attribute" id="using_the_href_attribute"/>
+  </article>
+  <article name="import javahelp errors list" url="articles/article_importjavahelperrors.html" header="This article presents the list of errors which can be emitted when importing JavaHelp content" >
+    <title name="List of import JavaHelp errors" id="list_of_import_javahelp_errors"/>
+  </article>
+  <article name="importing javahelp content" url="articles/article_importjavahelp.html" header="This article explains how to convert JavaHelp content to the docJGenerator Help content format" >
+    <title name="Features" id="features"/>
+    <title name="Import errors" id="import_errors"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="including html content" url="articles/article_includehtml.html" header="There are two ways to include hand-written html content in the wiki:" >
+    <title name="html element" id="html_element"/>
+    <title name="Raw html article" id="raw_html_article"/>
+  </article>
+  <article name="incremental generation" url="articles/article_incremental.html" header="This article explains how the incremental generation mode is working and how to configure it" >
+    <title name="Conditions" id="conditions"/>
+    <title name="Example" id="example"/>
+    <title name="Generation options" id="generation_options"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="incremental generation file" url="articles/article_incrementalfile.html" header="This article presents the content of the incremental generation mode file" >
+    <title name="Grammar" id="grammar"/>
+    <title name="Location of the file" id="location_of_the_file"/>
+  </article>
+  <article name="index article" url="articles/article_indexfiles.html" header="This article explains the concept of the articles index" >
+    <altTitle name="index" />
+    <title name="Index with several roots" id="index_with_several_roots"/>
+    <title name="Mediawiki and Markdown indexes" id="mediawiki_and_markdown_indexes"/>
+    <title name="Overview" id="overview"/>
+    <title name="Refering to another article" id="refering_to_another_article"/>
+    <title name="Wiki source without index" id="wiki_source_without_index"/>
+  </article>
+  <article name="infobox element" url="articles/article_syntaxinfobox.html" header="This article explains the how to use the infobox element" >
+    <altTitle name="infobox" />
+    <title name="Another infobox definition with an enumeration property" id="another_infobox_definition_with_an_enumeration_property"/>
+    <title name="Another infobox definition with an enumeration property and a default state" id="another_infobox_definition_with_an_enumeration_property_and_a_default_state"/>
+    <title name="Attributes" id="attributes"/>
+    <title name="Examples" id="examples"/>
+    <title name="Infobox definition and usage" id="infobox_definition_and_usage"/>
+    <title name="Infobox usage with an enumeration property and a default state" id="infobox_usage_with_an_enumeration_property_and_a_default_state"/>
+    <title name="Setting the infobox properties" id="setting_the_infobox_properties"/>
+    <title name="Setting the value of a regular infobox property" id="setting_the_value_of_a_regular_infobox_property"/>
+    <title name="Setting the value of an enumeration property" id="setting_the_value_of_an_enumeration_property"/>
+  </article>
+  <article name="infobox template" url="articles/article_infoboxtemplate.html" header="This article explains how to specify infobox templates" >
+    <altTitle name="infobox_definition" />
+    <title name="Another infobox definition with an enumeration property" id="another_infobox_definition_with_an_enumeration_property"/>
+    <title name="Another infobox definition with an enumeration property and a default state" id="another_infobox_definition_with_an_enumeration_property_and_a_default_state"/>
+    <title name="Enumeration properties" id="enumeration_properties"/>
+    <title name="Enumeration properties values" id="enumeration_properties_values"/>
+    <title name="Examples" id="examples"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Infobox definition and usage" id="infobox_definition_and_usage"/>
+    <title name="Infobox ID" id="infobox_id"/>
+    <title name="Infobox properties" id="infobox_properties"/>
+    <title name="Infobox usage with an enumeration property and a default state" id="infobox_usage_with_an_enumeration_property_and_a_default_state"/>
+    <title name="Properties values" id="properties_values"/>
+    <title name="Regular infobox properties" id="regular_infobox_properties"/>
+    <title name="Usage" id="usage"/>
+  </article>
+  <article name="input and ouput" url="articles/article_inputandoutput.html" header="This article explains the input and output command-line options" >
+    <altTitle name="input_and_ouput_arguments" />
+    <title name="Minimal options" id="minimal_options"/>
+    <anchor name="output" id="output"/>
+    <anchor name="input" id="input"/>
+  </article>
+  <article name="internal api documentation configuration" url="articles/article_apidocconf.html" header="This article explains how to specify internal APIs documentations languages, used in the apidoc element" >
+    <altTitle name="api_documentation_configuration" />
+    <altTitle name="apidoc_configuration" />
+    <altTitle name="apidocs_property" />
+    <title name="api" id="api"/>
+    <title name="API type" id="api_type"/>
+    <title name="child" id="child"/>
+    <title name="Default APIs" id="default_apis"/>
+    <title name="Default APIs and generic APIs" id="default_apis_and_generic_apis"/>
+    <title name="Defining your own APIs" id="defining_your_own_apis"/>
+    <title name="element" id="element"/>
+    <title name="Example" id="example"/>
+    <title name="Overview" id="overview"/>
+    <title name="property" id="property"/>
+    <title name="Structure" id="structure"/>
+    <title name="style" id="style"/>
+    <title name="Top-level element" id="top-level_element"/>
+  </article>
+  <article name="invalid help archives" url="articles/article_invalidhelparchive.html" header="If the Help archive contains invalid content such as:Then the associated model will be declared as invalid (see ArticlesModel.isValid())" >
+  </article>
+  <article name="java generic api" url="articles/article_apidocjava.html" header="This article presents the Java generic API" >
+    <title name="List of managed types" id="list_of_managed_types"/>
+    <title name="Structure of the API" id="structure_of_the_api"/>
+  </article>
+  <article name="javadoc element" url="articles/article_syntaxjavadoc.html" header="The javadoc element allows to define a link to a Java class documentation for an API" >
+    <altTitle name="javadoc" />
+    <title name="Examples" id="examples"/>
+    <title name="Internal classes" id="internal_classes"/>
+    <title name="Java.lang classes" id="java.lang_classes"/>
+    <title name="Java module" id="java_module"/>
+    <title name="Location of the javadoc API" id="location_of_the_javadoc_api"/>
+    <title name="member attribute" id="member_attribute"/>
+    <title name="Usage of altPath" id="usage_of_altpath"/>
+  </article>
+  <article name="javadocs apis" url="articles/article_javadocs.html" header="Configure how to access external Javadocs APIs" >
+    <title name="APIs property" id="apis_property"/>
+    <title name="Association with the checkLinks property" id="association_with_the_checklinks_property"/>
+    <title name="Built-in available Java APIs" id="built-in_available_java_apis"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Javadoc property" id="javadoc_property"/>
+    <title name="JDK version and post-Java 10 API" id="jdk_version_and_post-java_10_api"/>
+    <title name="Unresolved APIs" id="unresolved_apis"/>
+  </article>
+  <article name="justification" url="articles/article_justification.html" header="This article explains how to justify articles content" >
+    <title name="At the article level" id="at_the_article_level"/>
+    <title name="At the chapter level" id="at_the_chapter_level"/>
+    <title name="At the div level" id="at_the_div_level"/>
+    <title name="At the wiki level" id="at_the_wiki_level"/>
+    <title name="Examples" id="examples"/>
+    <title name="Justification types" id="justification_types"/>
+  </article>
+  <article name="license" url="articles/article_license.html" header="License" >
+    <title name="Generation tool" id="generation_tool"/>
+    <title name="HTTP Server" id="http_server"/>
+    <title name="JavaHelp API" id="javahelp_api"/>
+  </article>
+  <article name="linking to local resources" url="articles/article_linktoresources.html" header="This article explains how to link to local resources (which can be images, files, or APIs)" >
+    <title name="File resources" id="file_resources"/>
+    <title name="Image resources" id="image_resources"/>
+    <title name="Local APIs" id="local_apis"/>
+  </article>
+  <article name="list bullet style" url="articles/article_listbullet.html" header="This article explains how to customize the bullet style of lists" >
+    <altTitle name="bullet_style" />
+    <title name="Example" id="example"/>
+    <title name="Examples with start and bullet style" id="examples_with_start_and_bullet_style"/>
+    <title name="ol list" id="ol_list"/>
+    <title name="ul list" id="ul_list"/>
+  </article>
+  <article name="list of xml elements in the editor" url="articles/article_editorxmlelement.html" header="This article presents the list of XML elements in the Editor" >
+    <altTitle name="editor_xml_elements" />
+  </article>
+  <article name="localization" url="articles/article_localization.html" header="This article explains how to customize the localization of the wiki article pages" >
+    <title name="Custom localization" id="custom_localization"/>
+    <title name="Custom localization properties" id="custom_localization_properties"/>
+    <title name="Overview" id="overview"/>
+    <title name="Specific PDF generation localization properties" id="specific_pdf_generation_localization_properties"/>
+    <title name="Supported built-in language names" id="supported_built-in_language_names"/>
+    <title name="Usage for properties" id="usage_for_properties"/>
+    <anchor name="miscellanous" id="miscellanous"/>
+  </article>
+  <article name="manual glossary" url="articles/article_manualglossary.html" header="This article explains the glossary manual policy" >
+    <title name="Types of words pointers" id="types_of_words_pointers"/>
+    <title name="Words defined on a text" id="words_defined_on_a_text"/>
+    <title name="Words defined on a title" id="words_defined_on_a_title"/>
+    <title name="Words defined on an anchor" id="words_defined_on_an_anchor"/>
+    <title name="Words defined on an article" id="words_defined_on_an_article"/>
+  </article>
+  <article name="markdown markup" url="articles/article_markdownmarkup.html" header="This article explains the supported Markdown markup" >
+    <title name="Article references" id="article_references"/>
+    <title name="Article title" id="article_title"/>
+    <title name="blockquote" id="blockquote"/>
+    <title name="br" id="br"/>
+    <title name="code" id="code"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="External links" id="external_links"/>
+    <title name="Formatting text" id="formatting_text"/>
+    <title name="hr" id="hr"/>
+    <title name="Images" id="images"/>
+    <title name="Index article" id="index_article"/>
+    <title name="lists" id="lists"/>
+    <title name="pre" id="pre"/>
+    <title name="Starting elements" id="starting_elements"/>
+    <title name="Syntax elements" id="syntax_elements"/>
+    <title name="Syntax justification elements" id="syntax_justification_elements"/>
+    <title name="Titles" id="titles"/>
+  </article>
+  <article name="markdown syntax" url="articles/article_markdown.html" header="This article explains the syntax which is supported by the tool" >
+    <altTitle name="markdown" />
+    <title name="Configure the tool to parse articles with the Markdown syntax" id="configure_the_tool_to_parse_articles_with_the_markdown_syntax"/>
+    <title name="Generalities" id="generalities"/>
+    <title name="Syntax" id="syntax"/>
+  </article>
+  <article name="mathematical formulas" url="articles/article_math.html" header="This article is about the syntax for mathematical formulas" >
+    <altTitle name="math" />
+    <title name="A complex formula" id="a_complex_formula"/>
+    <title name="A formula with parenthesis" id="a_formula_with_parenthesis"/>
+    <title name="A fraction" id="a_fraction"/>
+    <title name="A matrix" id="a_matrix"/>
+    <title name="A multiplication sign" id="a_multiplication_sign"/>
+    <title name="A square root" id="a_square_root"/>
+    <title name="A sum" id="a_sum"/>
+    <title name="An integral" id="an_integral"/>
+    <title name="Basic example" id="basic_example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Special characters" id="special_characters"/>
+  </article>
+  <article name="mediawiki markup" url="articles/article_mediawikimarkup.html" header="This article explains the supported Mediawiki markup" >
+    <title name="Adding an alternate title" id="adding_an_alternate_title"/>
+    <title name="Article references" id="article_references"/>
+    <title name="Article title" id="article_title"/>
+    <title name="br" id="br"/>
+    <title name="code" id="code"/>
+    <title name="Ending elements" id="ending_elements"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="External links" id="external_links"/>
+    <title name="Images" id="images"/>
+    <title name="Including another article" id="including_another_article"/>
+    <title name="Infobox" id="infobox"/>
+    <title name="Keeping the article name case" id="keeping_the_article_name_case"/>
+    <title name="li" id="li"/>
+    <title name="Lists" id="lists"/>
+    <title name="More information" id="more_information"/>
+    <title name="note" id="note"/>
+    <title name="pre" id="pre"/>
+    <title name="Resources" id="resources"/>
+    <title name="See Also" id="see_also"/>
+    <title name="Setting categories" id="setting_categories"/>
+    <title name="Setting that the article is a redirect" id="setting_that_the_article_is_a_redirect"/>
+    <title name="Setting that the article is a template" id="setting_that_the_article_is_a_template"/>
+    <title name="Setting that the article is the index" id="setting_that_the_article_is_the_index"/>
+    <title name="Setting the article Meta" id="setting_the_article_meta"/>
+    <title name="source" id="source"/>
+    <title name="Starting elements" id="starting_elements"/>
+    <title name="Syntax elements" id="syntax_elements"/>
+    <title name="Table columns" id="table_columns"/>
+    <title name="Table footer" id="table_footer"/>
+    <title name="Table header" id="table_header"/>
+    <title name="Table rows" id="table_rows"/>
+    <title name="Tables" id="tables"/>
+    <title name="term" id="term"/>
+    <title name="Titles" id="titles"/>
+  </article>
+  <article name="mediawiki syntax" url="articles/article_mediawiki.html" header="This article explains the Mediawiki syntax which is supported by the tool" >
+    <altTitle name="mediawiki" />
+    <title name="Configure the tool to parse articles with the Mediawiki syntax" id="configure_the_tool_to_parse_articles_with_the_mediawiki_syntax"/>
+    <title name="Escaping non UTF8 characters" id="escaping_non_utf8_characters"/>
+    <title name="Generalities" id="generalities"/>
+    <title name="Syntax" id="syntax"/>
+  </article>
+  <article name="mediawikis" url="articles/article_wikis.html" header="Configure how to access external Mediawikis" >
+    <title name="APIs property" id="apis_property"/>
+    <title name="Association with the checkLinks property" id="association_with_the_checklinks_property"/>
+    <title name="Example" id="example"/>
+  </article>
+  <article name="menus" url="articles/article_custommenus.html" header="It is possible to add a custom content to the left menu, and also add a custom right menu to the index file" >
+    <altTitle name="custom_menus" />
+    <title name="Adding a custom right menu" id="adding_a_custom_right_menu"/>
+    <title name="Adding custom content to the left menu" id="adding_custom_content_to_the_left_menu"/>
+    <title name="Default menu content" id="default_menu_content"/>
+    <title name="Default menus types" id="default_menus_types"/>
+    <title name="Styling the left menu" id="styling_the_left_menu"/>
+  </article>
+  <article name="messagebox element" url="articles/article_syntaxmessagebox.html" header="The messageBox element allows to enter a warning or informative message associated with an image" >
+    <altTitle name="messagebox" />
+    <title name="Attributes" id="attributes"/>
+    <title name="Custom" id="custom"/>
+    <title name="Error with a caption" id="error_with_a_caption"/>
+    <title name="Error without a caption" id="error_without_a_caption"/>
+    <title name="Examples" id="examples"/>
+    <title name="Info with a caption" id="info_with_a_caption"/>
+    <title name="Info without a caption" id="info_without_a_caption"/>
+    <title name="Progress" id="progress"/>
+    <title name="Progress included in TODOs" id="progress_included_in_todos"/>
+    <title name="Using the imageHref attribute" id="using_the_imagehref_attribute"/>
+    <title name="Warning" id="warning"/>
+  </article>
+  <article name="naming constraints" url="articles/article_namingconstraints.html" header="This article is about the naming constraints of the articles" >
+    <title name="Example" id="example"/>
+    <title name="Naming algorithm" id="naming_algorithm"/>
+  </article>
+  <article name="opening the gui" url="articles/article_opengui.html" header="This article explains how to open the GUI" >
+    <title name="Example" id="example"/>
+    <title name="Use the launcher" id="use_the_launcher"/>
+  </article>
+  <article name="ordering unit tests" url="articles/article_junit.html" header="This article explains how to execute and order unit tests" >
+    <altTitle name="executing_unit_tests" />
+    <title name="Discovering categories" id="discovering_categories"/>
+    <title name="Discovering the categories file" id="discovering_the_categories_file"/>
+    <title name="Example" id="example"/>
+    <title name="File structure" id="file_structure"/>
+    <title name="Group Unit Tests classes in Categories" id="group_unit_tests_classes_in_categories"/>
+    <title name="Ordering Unit Tests" id="ordering_unit_tests"/>
+    <title name="ShowSkippedClasses" id="showskippedclasses"/>
+    <title name="StrictMode" id="strictmode"/>
+    <title name="Unit tests categories" id="unit_tests_categories"/>
+    <title name="Using the DocGenerator class directly" id="using_the_docgenerator_class_directly"/>
+  </article>
+  <article name="output structure" url="articles/article_outputstructure.html" header="This article presents the output structure of the wiki" >
+    <title name="Articles sub-directory" id="articles_sub-directory"/>
+    <title name="Categories sub-directory" id="categories_sub-directory"/>
+    <title name="Directory for hand-written html articles" id="directory_for_hand-written_html_articles"/>
+    <title name="Image sub-directory" id="image_sub-directory"/>
+    <title name="Other directories" id="other_directories"/>
+    <title name="Resources sub-directory" id="resources_sub-directory"/>
+    <title name="Sub-directories" id="sub-directories"/>
+  </article>
+  <article name="outputtype configuration property" url="articles/article_outputtype.html" header="This article is about the outputType configuration property" >
+    <altTitle name="output_formats" />
+    <title name="Example" id="example"/>
+  </article>
+  <article name="overview" url="articles/article_overview.html" header="This article presents an overview of the tool" >
+    <title name="Example" id="example"/>
+    <title name="Incremental generation" id="incremental_generation"/>
+    <title name="Input format" id="input_format"/>
+    <title name="Output format" id="output_format"/>
+    <title name="Structure of the html output" id="structure_of_the_html_output"/>
+    <title name="Usage of the wiki" id="usage_of_the_wiki"/>
+  </article>
+  <article name="package property" url="articles/article_packageproperty.html" header="This article presents the package property which can be used in the wiki" >
+    <title name="Usage outside articles or in articles which are not in packages" id="usage_outside_articles_or_in_articles_which_are_not_in_packages"/>
+  </article>
+  <article name="packages dependencies" url="articles/article_packagedepend.html" header="This article explains how to enforce package dependencies" >
+    <altTitle name="enforcing_packages_dependencies" />
+    <title name="A more complex example" id="a_more_complex_example"/>
+    <title name="A third example" id="a_third_example"/>
+    <title name="Basic example" id="basic_example"/>
+    <title name="Categories creation" id="categories_creation"/>
+    <title name="Checking behavior on unsolved references" id="checking_behavior_on_unsolved_references"/>
+    <title name="Checking package dependencies" id="checking_package_dependencies"/>
+    <title name="Dependency checks" id="dependency_checks"/>
+    <title name="Don't include packages" id="dont_include_packages"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Grammar" id="grammar"/>
+  </article>
+  <article name="packages tutorial" url="articles/article_tutorialpackages.html" header="This article is a tutorial using Packages to separate Open Source and Closed Source content in your wiki" >
+    <title name="Adding an index" id="adding_an_index"/>
+    <title name="Adding an index outside the packages" id="adding_an_index_outside_the_packages"/>
+    <title name="Create the content of the Closed Sourced package" id="create_the_content_of_the_closed_sourced_package"/>
+    <title name="Create the content of the Open Sourced package" id="create_the_content_of_the_open_sourced_package"/>
+    <title name="Create the wiki directory structure" id="create_the_wiki_directory_structure"/>
+    <title name="Enforce the dependencies between the two packages" id="enforce_the_dependencies_between_the_two_packages"/>
+    <title name="Generate the wiki with ony the open package" id="generate_the_wiki_with_ony_the_open_package"/>
+    <title name="Generate the wiki with two packages" id="generate_the_wiki_with_two_packages"/>
+  </article>
+  <article name="pagerank" url="articles/article_pagerank.html" header="This article is about the PageRank algorithm which can be used with the Search box" >
+    <altTitle name="pagerank_algorithm" />
+    <title name="Convergence type" id="convergence_type"/>
+    <title name="Default properties values" id="default_properties_values"/>
+    <title name="Example" id="example"/>
+    <title name="Fixed number of iterations type" id="fixed_number_of_iterations_type"/>
+    <title name="Overview" id="overview"/>
+    <title name="Performance" id="performance"/>
+  </article>
+  <article name="paragraphs" url="articles/article_syntaxpar.html" header="The par element allows to add a paragraph" >
+    <altTitle name="par" />
+    <title name="Example" id="example"/>
+    <title name="Structure" id="structure"/>
+  </article>
+  <article name="pdf and docx generation configuration" url="articles/article_pdfdocxconfig.html" header="This article explains how to configure the generation of the PDF or DOCX file" >
+    <altTitle name="docx_generation_configuration" />
+    <altTitle name="pdf_generation_configuration" />
+    <title name="Command line properties" id="command_line_properties"/>
+    <title name="Configuration properties" id="configuration_properties"/>
+    <title name="Specific DOCX Command line properties" id="specific_docx_command_line_properties"/>
+    <title name="treeAsList property" id="treeaslist_property"/>
+  </article>
+  <article name="pdf custom css support" url="articles/article_pdfcssupport.html" header="This article explains the level of support for the custom CSS styles by the PDF generation" >
+    <title name="Example of generation with ant" id="example_of_generation_with_ant"/>
+    <title name="For a elements" id="for_a_elements"/>
+    <title name="For caption elements" id="for_caption_elements"/>
+    <title name="For cell elements" id="for_cell_elements"/>
+    <title name="For column elements" id="for_column_elements"/>
+    <title name="For hx elements" id="for_hx_elements"/>
+    <title name="For li elements" id="for_li_elements"/>
+    <title name="For ul and ol elements" id="for_ul_and_ol_elements"/>
+    <title name="Supported elements" id="supported_elements"/>
+    <title name="Supported properties" id="supported_properties"/>
+  </article>
+  <article name="pdf generation" url="articles/article_pdf.html" header="This article explains how to generate a PDF file rather than an HTML site" >
+    <altTitle name="pdf_generation_plugin" />
+    <title name="Configuration" id="configuration"/>
+    <title name="Custom CSS support" id="custom_css_support"/>
+    <title name="Example" id="example"/>
+    <title name="Example of generation with ant" id="example_of_generation_with_ant"/>
+    <title name="Generation algorithm" id="generation_algorithm"/>
+    <title name="Limitations" id="limitations"/>
+    <title name="Support for Hand-written html articles" id="support_for_hand-written_html_articles"/>
+    <title name="Syntax support" id="syntax_support"/>
+    <anchor name="chapterscontent" id="chapterscontent"/>
+  </article>
+  <article name="pdf syntax support" url="articles/article_pdfsupport.html" header="This article explains the level of support for the syntax by the PDF generation" >
+    <title name="Elements with limited support" id="elements_with_limited_support"/>
+    <title name="Supported elements" id="supported_elements"/>
+    <title name="tree element support" id="tree_element_support"/>
+    <title name="Unsupported elements" id="unsupported_elements"/>
+  </article>
+  <article name="performance" url="articles/article_performance.html" header="This article explains how to speed-up the performance of the generator" >
+    <title name="CheckHTTPLinksPool parameter" id="checkhttplinkspool_parameter"/>
+    <title name="Example" id="example"/>
+    <title name="ForkParser parameter" id="forkparser_parameter"/>
+    <title name="Incremental generation mode" id="incremental_generation_mode"/>
+    <title name="Overview" id="overview"/>
+    <title name="PageRank" id="pagerank"/>
+    <title name="Running the generation several times" id="running_the_generation_several_times"/>
+    <title name="Show detailed statistics about the performance" id="show_detailed_statistics_about_the_performance"/>
+    <title name="Show the detailed execution version" id="show_the_detailed_execution_version"/>
+    <title name="Speeding-up the parsing" id="speeding-up_the_parsing"/>
+  </article>
+  <article name="plugin elementhook" url="articles/article_elementhook.html" header="This article explains how to implements the ElementHook to modify the wiki source tree content before the generation" >
+    <altTitle name="elementhook" />
+    <title name="ElementHook interface" id="elementhook_interface"/>
+    <title name="HookContext class" id="hookcontext_class"/>
+    <title name="PluginFactory interface" id="pluginfactory_interface"/>
+  </article>
+  <article name="plugins framework" url="articles/article_plugins.html" header="This article explains the Plugins framework" >
+    <altTitle name="plugins" />
+    <title name="Modifying the wiki content before the generation" id="modifying_the_wiki_content_before_the_generation"/>
+    <title name="Plugin factory implementation" id="plugin_factory_implementation"/>
+    <title name="Plugin structure" id="plugin_structure"/>
+    <title name="Providing a new output format" id="providing_a_new_output_format"/>
+    <title name="Supporting custom properties" id="supporting_custom_properties"/>
+    <title name="Use cases" id="use_cases"/>
+  </article>
+  <article name="pre" url="articles/article_pre.html" header="This article is about the syntax for the pre element" >
+    <altTitle name="pre_syntax" />
+    <title name="Adding a shadow" id="adding_a_shadow"/>
+    <title name="Basic example" id="basic_example"/>
+    <title name="Boxed pre" id="boxed_pre"/>
+    <title name="Content" id="content"/>
+    <title name="Examples" id="examples"/>
+    <title name="Handling of invisible characters" id="handling_of_invisible_characters"/>
+    <title name="Handling of the space at the left before the spans" id="handling_of_the_space_at_the_left_before_the_spans"/>
+    <title name="Pre element background" id="pre_element_background"/>
+    <title name="Pre scrolling type" id="pre_scrolling_type"/>
+    <title name="Relaxed syntax" id="relaxed_syntax"/>
+    <title name="Specifying the content in an external file" id="specifying_the_content_in_an_external_file"/>
+    <title name="Syntax hightlighting" id="syntax_hightlighting"/>
+    <title name="Using color" id="using_color"/>
+    <title name="Using syntax highlighting" id="using_syntax_highlighting"/>
+  </article>
+  <article name="prerequisites" url="articles/article_prerequisites.html" header="This article is about the prerequisites of docJGenerator" >
+    <title name="JavaFX platform" id="javafx_platform"/>
+    <title name="JRE distribution" id="jre_distribution"/>
+    <title name="Using the tool on Unix-like platforms" id="using_the_tool_on_unix-like_platforms"/>
+  </article>
+  <article name="programmming language api" url="articles/article_syntaxlangapi.html" header="Several elements allows to show a link to different a programming language API:" >
+    <altTitle name="language_api" />
+    <title name="Examples" id="examples"/>
+  </article>
+  <article name="projects using docjgenerator" url="articles/article_projetsusage.html" header="This article presents a list of projects which use the docJGenerator tool to generate their documentation" >
+    <title name="With customizing the output" id="with_customizing_the_output"/>
+    <title name="Without customizing the output" id="without_customizing_the_output"/>
+  </article>
+  <article name="properties" url="articles/article_properties.html" header="This article presents the general properties which can be used in the wiki" >
+    <altTitle name="property" />
+    <title name="articleVersion property" id="articleversion_property"/>
+    <title name="comment property" id="comment_property"/>
+    <title name="count property" id="count_property"/>
+    <title name="date property" id="date_property"/>
+    <title name="Default properties" id="default_properties"/>
+    <title name="Defining properties though the ant file" id="defining_properties_though_the_ant_file"/>
+    <title name="docjVersion property" id="docjversion_property"/>
+    <title name="errors property" id="errors_property"/>
+    <title name="Example" id="example"/>
+    <title name="language property" id="language_property"/>
+    <title name="locale property" id="locale_property"/>
+    <title name="package property" id="package_property"/>
+    <title name="todo property" id="todo_property"/>
+    <title name="User-defined properties" id="user-defined_properties"/>
+    <title name="version property" id="version_property"/>
+    <anchor name="todo" id="todo"/>
+  </article>
+  <article name="python generic api" url="articles/article_apidocpython.html" header="This article presents the Python generic API" >
+    <title name="List of managed types" id="list_of_managed_types"/>
+    <title name="Structure of the API" id="structure_of_the_api"/>
+  </article>
+  <article name="qt apis" url="articles/article_qtdocs.html" header="Configure how to access external Qt APIs" >
+    <title name="Association with the checkLinks property" id="association_with_the_checklinks_property"/>
+    <title name="Built-in available Qt APIs" id="built-in_available_qt_apis"/>
+    <title name="Example" id="example"/>
+    <title name="QtAPIs property" id="qtapis_property"/>
+  </article>
+  <article name="raw html article" url="articles/article_rawhtmlarticle.html" header="A raw html article is not using the docGenerator syntax, but is a hand-written html file" >
+    <altTitle name="hand-written_articles" />
+    <altTitle name="hand-written_html_articles" />
+    <altTitle name="hand_written_article" />
+    <altTitle name="hand_written_articles" />
+    <title name="Article XML attributes" id="article_xml_attributes"/>
+    <title name="Examples" id="examples"/>
+    <title name="Frame" id="frame"/>
+    <title name="Html file url" id="html_file_url"/>
+    <title name="Http or https urls" id="http_or_https_urls"/>
+    <title name="Titles" id="titles"/>
+    <title name="Url relative paths" id="url_relative_paths"/>
+  </article>
+  <article name="redirect articles" url="articles/article_redirectarticles.html" header="Redirect articles allow to create an article with a redirection to another article or even a title or anchor in another article" >
+    <title name="Examples" id="examples"/>
+    <title name="Redirect articles content" id="redirect_articles_content"/>
+    <title name="Redirection to an anchor in another article" id="redirection_to_an_anchor_in_another_article"/>
+    <title name="Redirection to another article" id="redirection_to_another_article"/>
+  </article>
+  <article name="references" url="articles/article_references.html" header="This article explains the concept of inter-wiki links" >
+    <title name="Example" id="example"/>
+    <title name="Referencing a chapter or title" id="referencing_a_chapter_or_title"/>
+    <title name="Referencing an anchor" id="referencing_an_anchor"/>
+    <title name="Referencing an article" id="referencing_an_article"/>
+    <title name="Referencing the index article" id="referencing_the_index_article"/>
+    <title name="Unresolved references" id="unresolved_references"/>
+  </article>
+  <article name="refresh editor tree" url="articles/article_editorrefresh.html" header="This article explains the action which allows to redfresh the editor tree under a directory" >
+    <title name="Overview" id="overview"/>
+    <title name="Result on directories" id="result_on_directories"/>
+  </article>
+  <article name="regular article" url="articles/article_regulararticle.html" header="Regular articles are the pages composing the wiki, similar to Wikipedia articles" >
+    <title name="AltTitle element" id="alttitle_element"/>
+    <title name="Article XML attributes" id="article_xml_attributes"/>
+    <title name="Automatically removing alternate titles from the dictionary" id="automatically_removing_alternate_titles_from_the_dictionary"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Meta and altTitle elements" id="meta_and_alttitle_elements"/>
+    <title name="meta and altTitle ordering" id="meta_and_alttitle_ordering"/>
+    <title name="Meta element" id="meta_element"/>
+    <title name="Notes chapter" id="notes_chapter"/>
+    <title name="See also chapter" id="see_also_chapter"/>
+  </article>
+  <article name="relaxed syntax" url="articles/article_relaxedsyntax.html" header="This article is about the relaxed syntax which can be used on the articles" >
+    <title name="Bold and italic text" id="bold_and_italic_text"/>
+    <title name="Example" id="example"/>
+    <title name="First Example" id="first_example"/>
+    <title name="Lists" id="lists"/>
+    <title name="Pre content" id="pre_content"/>
+    <title name="Second Example" id="second_example"/>
+    <title name="Setting of the property" id="setting_of_the_property"/>
+    <title name="Syntax" id="syntax"/>
+    <title name="Titles definition" id="titles_definition"/>
+  </article>
+  <article name="resolving inter-wiki links" url="articles/article_resolving wiki links.html" header="This article explains how the inter-wiki links are resolved" >
+    <altTitle name="resolution_step" />
+  </article>
+  <article name="resource files" url="articles/article_resourceFiles.html" header="This article is about specifying and using resource files" >
+    <title name="Adding categories" id="adding_categories"/>
+    <title name="Defining Resources" id="defining_resources"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Sub-categories" id="sub-categories"/>
+    <title name="Using Resources" id="using_resources"/>
+  </article>
+  <article name="review system" url="articles/article_review.html" header="This article is about the review system" >
+    <altTitle name="comments_system" />
+    <altTitle name="review" />
+    <title name="Example of generation with ant" id="example_of_generation_with_ant"/>
+    <title name="Overview" id="overview"/>
+    <title name="Review mode" id="review_mode"/>
+  </article>
+  <article name="review system tutorial" url="articles/article_tutorialreview.html" header="This article is a tutorial explaining how to add a review system to your wiki" >
+    <title name="Create a first article with comments" id="create_a_first_article_with_comments"/>
+    <title name="Create a first article with comments and todos" id="create_a_first_article_with_comments_and_todos"/>
+    <title name="Create an index article" id="create_an_index_article"/>
+    <title name="Exist the review mode" id="exist_the_review_mode"/>
+    <title name="Generate the wiki" id="generate_the_wiki"/>
+    <title name="Navigate through the comments" id="navigate_through_the_comments"/>
+    <title name="Open the wiki" id="open_the_wiki"/>
+    <title name="Start the navigation" id="start_the_navigation"/>
+  </article>
+  <article name="root directories and packages" url="articles/article_roots.html" header="This article explains how to use the generator with more than one root directory" >
+    <altTitle name="packages" />
+    <altTitle name="root_directory" />
+    <title name="Default imports" id="default_imports"/>
+    <title name="Default imports on all packages" id="default_imports_on_all_packages"/>
+    <title name="Defining a package for a root" id="defining_a_package_for_a_root"/>
+    <title name="Enforcing the dependencies between packages" id="enforcing_the_dependencies_between_packages"/>
+    <title name="Example" id="example"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Limitations on package definition" id="limitations_on_package_definition"/>
+    <title name="Usage with many roots" id="usage_with_many_roots"/>
+    <title name="Usage with more than one root directory" id="usage_with_more_than_one_root_directory"/>
+    <title name="Usage with one root directory" id="usage_with_one_root_directory"/>
+    <title name="Use cases" id="use_cases"/>
+    <title name="Using package IDs" id="using_package_ids"/>
+    <title name="Using the inputs sub-directories" id="using_the_inputs_sub-directories"/>
+  </article>
+  <article name="saving a configuration file" url="articles/article_saveconffile.html" header="This article explains how to save a configuration file with the current state of the GUI" >
+    <title name="Examples" id="examples"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="scripting framework" url="articles/article_scriptingframework.html" header="This article explains how to use the Scripting framework usage in the Scripting Plugin" >
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="scripts" url="articles/article_scripts.html" header="This article explains how to use the Scripting Plugin" >
+    <altTitle name="scripting" />
+    <altTitle name="scripts_plugin" />
+    <title name="Creating an article through a script" id="creating_an_article_through_a_script"/>
+    <title name="Example" id="example"/>
+    <title name="Modifying the tree content" id="modifying_the_tree_content"/>
+    <title name="Script implementation" id="script_implementation"/>
+    <title name="Scripting framework" id="scripting_framework"/>
+    <title name="Scripting property" id="scripting_property"/>
+    <title name="Use cases" id="use_cases"/>
+  </article>
+  <article name="search box" url="articles/article_search.html" header="This article is about the Search box which is shown on articles" >
+    <altTitle name="search" />
+    <title name="Default search" id="default_search"/>
+    <title name="Example" id="example"/>
+    <title name="Full text search" id="full_text_search"/>
+    <title name="Full text search compression level" id="full_text_search_compression_level"/>
+    <title name="Including anchors in the search" id="including_anchors_in_the_search"/>
+    <title name="Make a title not searchable" id="make_a_title_not_searchable"/>
+    <title name="PageRank algorithm options" id="pagerank_algorithm_options"/>
+    <title name="Removing accents" id="removing_accents"/>
+    <title name="Search configuration examples" id="search_configuration_examples"/>
+    <title name="Search options" id="search_options"/>
+    <title name="Search options examples" id="search_options_examples"/>
+    <title name="Search options for the full text search" id="search_options_for_the_full_text_search"/>
+    <title name="Use the Metaphone algorithm" id="use_the_metaphone_algorithm"/>
+  </article>
+  <article name="second packages tutorial" url="articles/article_tutorialpackages2.html" header="This article is a tutorial using Packages to separate finished from unfinished content in your wiki" >
+    <title name="Adding an index" id="adding_an_index"/>
+    <title name="Create dependencies between the two packages" id="create_dependencies_between_the_two_packages"/>
+    <title name="Create the content of the main package" id="create_the_content_of_the_main_package"/>
+    <title name="Create the content of theunfinished package" id="create_the_content_of_theunfinished_package"/>
+    <title name="Create the wiki directory structure" id="create_the_wiki_directory_structure"/>
+    <title name="Generate the wiki with only the finished packages" id="generate_the_wiki_with_only_the_finished_packages"/>
+  </article>
+  <article name="second tutorial" url="articles/article_tutorial2.html" header="This article is a tutorial which explains the concepts of images and resources" >
+    <title name="Add an image specified by its id to the two articles" id="add_an_image_specified_by_its_id_to_the_two_articles"/>
+    <title name="Add an image specified by its path to the first article" id="add_an_image_specified_by_its_path_to_the_first_article"/>
+    <title name="Create an index article" id="create_an_index_article"/>
+    <title name="Create our two articles" id="create_our_two_articles"/>
+    <title name="Define the image" id="define_the_image"/>
+    <title name="Link to in internal resource file" id="link_to_in_internal_resource_file"/>
+    <title name="Use the image in our articles" id="use_the_image_in_our_articles"/>
+    <title name="Use the image in the article" id="use_the_image_in_the_article"/>
+  </article>
+  <article name="setting a background" url="articles/article_background.html" header="The optional background image or color to use for the articles page" >
+    <altTitle name="background" />
+    <title name="Background color" id="background_color"/>
+    <title name="Background image" id="background_image"/>
+    <title name="Customizing the background" id="customizing_the_background"/>
+    <title name="Example with a color" id="example_with_a_color"/>
+    <title name="Example with a color gradient" id="example_with_a_color_gradient"/>
+    <title name="Example with an image" id="example_with_an_image"/>
+    <title name="Examples" id="examples"/>
+  </article>
+  <article name="setting the help locale" url="articles/article_helpsetlocale.html" header="By default the localization of the help GUI is the Platform default localization but it is possible to change it" >
+    <title name="Localized keys" id="localized_keys"/>
+    <title name="Setting the locale in the HelpContentViewer" id="setting_the_locale_in_the_helpcontentviewer"/>
+    <title name="Setting the locale in the JavaHelpFactory" id="setting_the_locale_in_the_javahelpfactory"/>
+    <title name="Supported locales" id="supported_locales"/>
+  </article>
+  <article name="showing help search exceptions" url="articles/article_searchexceptions.html" header="This article explains how to show the first exception when trying a search in the help component" >
+  </article>
+  <article name="specifying the index" url="articles/article_specifyindex.html" header="This article explains the use case of specifying the index in the configuration" >
+    <title name="Another usage example" id="another_usage_example"/>
+    <title name="Usage example" id="usage_example"/>
+  </article>
+  <article name="structure of a unit test" url="articles/article_unitteststructure.html" header="This article explains the structure of a unit test" >
+    <title name="Ordering unit tests methods" id="ordering_unit_tests_methods"/>
+    <title name="Parsing a wiki source directory" id="parsing_a_wiki_source_directory"/>
+  </article>
+  <article name="stylesheet theme" url="articles/article_theme.html" header="The styleSheetTheme property in the configuration file or the command-line allows to specify the StyleSheet theme for the HTML result" >
+    <altTitle name="theme" />
+    <title name="APIs links properties" id="apis_links_properties"/>
+    <title name="External links and notes properties" id="external_links_and_notes_properties"/>
+    <title name="General properties" id="general_properties"/>
+    <title name="Message box" id="message_box"/>
+    <title name="Other elements" id="other_elements"/>
+    <title name="Overview" id="overview"/>
+    <title name="Setting global properties" id="setting_global_properties"/>
+    <title name="Specify a custom CSS theme file" id="specify_a_custom_css_theme_file"/>
+    <title name="Support" id="support"/>
+    <title name="Syntax in pre" id="syntax_in_pre"/>
+    <title name="Table" id="table"/>
+    <title name="Theme properties list" id="theme_properties_list"/>
+  </article>
+  <article name="stylesheet theme tutorial" url="articles/article_tutorialTheme.html" header="This article is a tutorial which explains how to a custom StyleSheet theme for the wiki" >
+    <title name="Create a dark theme" id="create_a_dark_theme"/>
+    <title name="Create a second article" id="create_a_second_article"/>
+    <title name="Create an article" id="create_an_article"/>
+    <title name="Create an index article" id="create_an_index_article"/>
+    <title name="Create the content of the wiki" id="create_the_content_of_the_wiki"/>
+    <title name="Generate the wiki" id="generate_the_wiki"/>
+    <title name="Update the properties for the links and the table of content" id="update_the_properties_for_the_links_and_the_table_of_content"/>
+    <title name="Update the properties for the syntax highlighting" id="update_the_properties_for_the_syntax_highlighting"/>
+  </article>
+  <article name="syntax" url="articles/article_syntax.html" header="This article explains the XML tags which can be used to specify the articles syntax" >
+    <altTitle name="xml_markup" />
+    <title name="a" id="a"/>
+    <title name="anchor" id="anchor"/>
+    <title name="apidoc" id="apidoc"/>
+    <title name="archiveurl" id="archiveurl"/>
+    <title name="audio" id="audio"/>
+    <title name="block" id="block"/>
+    <title name="blockquote" id="blockquote"/>
+    <title name="box" id="box"/>
+    <title name="catRef" id="catref"/>
+    <title name="chapter" id="chapter"/>
+    <title name="cite" id="cite"/>
+    <title name="code" id="code"/>
+    <title name="comment" id="comment"/>
+    <title name="commentlist" id="commentlist"/>
+    <title name="condition" id="condition"/>
+    <title name="Custom Styling" id="custom_styling"/>
+    <title name="Customizing the elements style" id="customizing_the_elements_style"/>
+    <title name="date" id="date"/>
+    <title name="Derived names" id="derived_names"/>
+    <title name="div" id="div"/>
+    <title name="dotnetdoc" id="dotnetdoc"/>
+    <title name="doxygen" id="doxygen"/>
+    <title name="email" id="email"/>
+    <title name="End elements" id="end_elements"/>
+    <title name="esc" id="esc"/>
+    <title name="Escaped characters" id="escaped_characters"/>
+    <title name="Example" id="example"/>
+    <title name="Example with a youtube video" id="example_with_a_youtube_video"/>
+    <title name="Example with an mpeg4 video" id="example_with_an_mpeg4_video"/>
+    <title name="Example with start and bullet style" id="example_with_start_and_bullet_style"/>
+    <title name="Examples" id="examples"/>
+    <title name="Formatting text" id="formatting_text"/>
+    <title name="glossaryRef" id="glossaryref"/>
+    <title name="html" id="html"/>
+    <title name="img" id="img"/>
+    <title name="include" id="include"/>
+    <title name="Java.lang classes" id="java.lang_classes"/>
+    <title name="Java module" id="java_module"/>
+    <title name="javaAPI" id="javaapi"/>
+    <title name="javadoc" id="javadoc"/>
+    <title name="Justification" id="justification"/>
+    <title name="li" id="li"/>
+    <title name="Linking on images" id="linking_on_images"/>
+    <title name="Location of the .NET API" id="location_of_the_.net_api"/>
+    <title name="Location of the Python API" id="location_of_the_python_api"/>
+    <title name="Location of the Qt API" id="location_of_the_qt_api"/>
+    <title name="map" id="map"/>
+    <title name="math" id="math"/>
+    <title name="mediawiki" id="mediawiki"/>
+    <title name="messageBox" id="messagebox"/>
+    <title name="moreInfo" id="moreinfo"/>
+    <title name="moreInfo list of See also articles" id="moreinfo_list_of_see_also_articles"/>
+    <title name="moreInfo main article" id="moreinfo_main_article"/>
+    <title name="note" id="note"/>
+    <title name="Notes tooltip" id="notes_tooltip"/>
+    <title name="ol" id="ol"/>
+    <title name="Paragraphs" id="paragraphs"/>
+    <title name="pre" id="pre"/>
+    <title name="pre content" id="pre_content"/>
+    <title name="pydoc" id="pydoc"/>
+    <title name="pythonAPI" id="pythonapi"/>
+    <title name="qtdoc" id="qtdoc"/>
+    <title name="ref" id="ref"/>
+    <title name="References to the index article" id="references_to_the_index_article"/>
+    <title name="Resetting the baseURL" id="resetting_the_baseurl"/>
+    <title name="resource" id="resource"/>
+    <title name="seeArticle" id="seearticle"/>
+    <title name="setAPIURL" id="setapiurl"/>
+    <title name="setBaseURL" id="setbaseurl"/>
+    <title name="source" id="source"/>
+    <title name="Starting elements" id="starting_elements"/>
+    <title name="Structure elements" id="structure_elements"/>
+    <title name="Syntax hightlighting" id="syntax_hightlighting"/>
+    <title name="Syntax justification elements" id="syntax_justification_elements"/>
+    <title name="table" id="table"/>
+    <title name="term" id="term"/>
+    <title name="title" id="title"/>
+    <title name="todo" id="todo"/>
+    <title name="todolist" id="todolist"/>
+    <title name="tree" id="tree"/>
+    <title name="ul" id="ul"/>
+    <title name="video" id="video"/>
+    <title name="wikipedia" id="wikipedia"/>
+    <title name="word" id="word"/>
+  </article>
+  <article name="syntax end elements" url="articles/article_syntaxEndElements.html" header="This article explains the XML tags which can be used at the beginning of articles" >
+    <altTitle name="end_elements" />
+    <title name="cat" id="cat"/>
+    <title name="Example" id="example"/>
+    <title name="see" id="see"/>
+  </article>
+  <article name="syntax highlighting" url="articles/article_syntaxhighlighting.html" header="This article explains how the syntax highlighting in the pre or source elements work" >
+    <title name="Additional syntaxes packs" id="additional_syntaxes_packs"/>
+    <title name="Examples" id="examples"/>
+    <title name="On a CSS syntax" id="on_a_css_syntax"/>
+    <title name="On a Java syntax" id="on_a_java_syntax"/>
+    <title name="On a Java syntax, with usage of invisible characters" id="on_a_java_syntax_with_usage_of_invisible_characters"/>
+    <title name="On a properties file" id="on_a_properties_file"/>
+    <title name="On an XML syntax" id="on_an_xml_syntax"/>
+    <title name="Supported syntaxes" id="supported_syntaxes"/>
+    <title name="Syntaxes alternate names" id="syntaxes_alternate_names"/>
+    <title name="Using invisible characters" id="using_invisible_characters"/>
+  </article>
+  <article name="syntax justification elements" url="articles/article_syntaxJustifElements.html" header="This article explains the XML tags which can be used to specify the articles justification" >
+    <title name="br" id="br"/>
+    <title name="empty" id="empty"/>
+    <title name="Escaped characters" id="escaped_characters"/>
+    <title name="Example" id="example"/>
+    <title name="Examples" id="examples"/>
+    <title name="Font family" id="font_family"/>
+    <title name="Font format" id="font_format"/>
+    <title name="Font size" id="font_size"/>
+    <title name="Formatting text" id="formatting_text"/>
+    <title name="hr" id="hr"/>
+    <title name="Justification" id="justification"/>
+    <title name="New lines" id="new_lines"/>
+    <title name="New lines result" id="new_lines_result"/>
+    <title name="spacer" id="spacer"/>
+    <title name="tab" id="tab"/>
+    <anchor name="b" id="b"/>
+    <anchor name="s" id="s"/>
+    <anchor name="u" id="u"/>
+    <anchor name="i" id="i"/>
+    <anchor name="font" id="font"/>
+  </article>
+  <article name="syntax overview" url="articles/article_syntaxoverview.html" header="This article presents an overview of the tags supported in the XML syntax" >
+    <title name="Content elements" id="content_elements"/>
+    <title name="End elements" id="end_elements"/>
+    <title name="Starting elements" id="starting_elements"/>
+  </article>
+  <article name="syntax starting elements" url="articles/article_syntaxStartingElements.html" header="This article explains the XML tags which can be used at the beginning of articles" >
+    <altTitle name="starting_elements" />
+    <title name="altTitle" id="alttitle"/>
+    <title name="articleCondition" id="articlecondition"/>
+    <title name="Example" id="example"/>
+    <title name="infobox" id="infobox"/>
+    <title name="meta" id="meta"/>
+    <title name="Ordering of the elements" id="ordering_of_the_elements"/>
+    <title name="Relationship with the redirect article types" id="relationship_with_the_redirect_article_types"/>
+    <title name="seeAlso" id="seealso"/>
+  </article>
+  <article name="table element" url="articles/article_syntaxtable.html" header="This article explains the XML tags which can be used to specify tables" >
+    <altTitle name="table" />
+    <title name="Bottom and top border of a row" id="bottom_and_top_border_of_a_row"/>
+    <title name="cell element" id="cell_element"/>
+    <title name="Children elements" id="children_elements"/>
+    <title name="column element" id="column_element"/>
+    <title name="Custom widths for the row cells" id="custom_widths_for_the_row_cells"/>
+    <title name="Examples" id="examples"/>
+    <title name="fixedLayout attribute" id="fixedlayout_attribute"/>
+    <title name="row element" id="row_element"/>
+    <title name="Sortable tables" id="sortable_tables"/>
+    <title name="Table" id="table"/>
+    <title name="Table alignment" id="table_alignment"/>
+    <title name="Table width" id="table_width"/>
+    <title name="tableHeader element" id="tableheader_element"/>
+    <title name="Tables rows padding" id="tables_rows_padding"/>
+    <title name="Tables without borders" id="tables_without_borders"/>
+    <title name="Vertical headers" id="vertical_headers"/>
+    <title name="Vertical headers style" id="vertical_headers_style"/>
+  </article>
+  <article name="table of content configuration" url="articles/article_tableofcontent.html" header="It is possible to configure if and how the table of content is shown in the html output for each article" >
+    <title name="Configuring the table of content for one article" id="configuring_the_table_of_content_for_one_article"/>
+    <title name="General configuration of the table of content" id="general_configuration_of_the_table_of_content"/>
+  </article>
+  <article name="templates" url="articles/article_templates.html" header="A template is similar to a regular article but has the top-level element template" >
+    <title name="Example" id="example"/>
+    <title name="keepLevels attribute" id="keeplevels_attribute"/>
+    <title name="Multiple include usage" id="multiple_include_usage"/>
+    <title name="Using a template" id="using_a_template"/>
+    <title name="Using the keepLevel attribute with more than one level of include" id="using_the_keeplevel_attribute_with_more_than_one_level_of_include"/>
+  </article>
+  <article name="todo" url="articles/article_syntaxtodo.html" header="The todo element allows to add a TODO in the wiki" >
+    <altTitle name="todolist" />
+    <title name="Example" id="example"/>
+    <title name="progress messageBox" id="progress_messagebox"/>
+    <title name="todo" id="todo"/>
+    <title name="todo property" id="todo_property"/>
+    <title name="todolist" id="todolist"/>
+  </article>
+  <article name="todo system" url="articles/article_todosystem.html" header="This article is about the TODO system" >
+    <title name="Example" id="example"/>
+    <title name="Not showing TODOs" id="not_showing_todos"/>
+  </article>
+  <article name="tree element" url="articles/article_syntaxtree.html" header="The tree element defines a tree" >
+    <altTitle name="tree" />
+    <title name="A more complex example" id="a_more_complex_example"/>
+    <title name="Basic example" id="basic_example"/>
+    <title name="Examples" id="examples"/>
+    <title name="li elements" id="li_elements"/>
+    <title name="tree root element" id="tree_root_element"/>
+  </article>
+  <article name="troubleshooting" url="articles/article_troubleshooting.html" header="Troubleshooting" >
+    <title name="I don't understand an error message" id="i_dont_understand_an_error_message"/>
+    <title name="I generated the help content file for the help system, an my custom themes are not showing" id="i_generated_the_help_content_file_for_the_help_system_an_my_custom_themes_are_not_showing"/>
+    <title name="I generated the help content file for the help system, but I don't see any images" id="i_generated_the_help_content_file_for_the_help_system_but_i_dont_see_any_images"/>
+    <title name="I have a few Unreachable URL Links errors, but the majority are OK, what's going on?" id="i_have_a_few_unreachable_url_links_errors_but_the_majority_are_ok_whats_going_on"/>
+    <title name="I have a Forked Java VM exited abnormally when executing my unit tests" id="i_have_a_forked_java_vm_exited_abnormally_when_executing_my_unit_tests"/>
+    <title name="I have a lot of Unreachable URL Links errors, what's going on?" id="i_have_a_lot_of_unreachable_url_links_errors_whats_going_on"/>
+    <title name="I have a message concerning a property name not allowed in infobox definition, why?" id="i_have_a_message_concerning_a_property_name_not_allowed_in_infobox_definition_why"/>
+    <title name="I have an alternate title for an article which is in the dictionary, but I would prefer not too, is it possible?" id="i_have_an_alternate_title_for_an_article_which_is_in_the_dictionary_but_i_would_prefer_not_too_is_it_possible"/>
+    <title name="I have No index file found error, why?" id="i_have_no_index_file_found_error_why"/>
+    <title name="I linked to a file outside the wiki, and I have an error even if the file exists" id="i_linked_to_a_file_outside_the_wiki_and_i_have_an_error_even_if_the_file_exists"/>
+    <title name="I linked to local javadoc in the wiki, but the links are invalid" id="i_linked_to_local_javadoc_in_the_wiki_but_the_links_are_invalid"/>
+    <title name="I usa the help system, and the Search in page function does not work" id="i_usa_the_help_system_and_the_search_in_page_function_does_not_work"/>
+    <title name="I used a custom StyleSheet theme, and I have a strange result" id="i_used_a_custom_stylesheet_theme_and_i_have_a_strange_result"/>
+    <title name="I used the apidoc element to embed an API, but it does not show anything on my PDF or docx result" id="i_used_the_apidoc_element_to_embed_an_api_but_it_does_not_show_anything_on_my_pdf_or_docx_result"/>
+    <title name="Some characters are not shown correctly" id="some_characters_are_not_shown_correctly"/>
+    <title name="The Search field does not work on Internet Explorer" id="the_search_field_does_not_work_on_internet_explorer"/>
+  </article>
+  <article name="tutorials" url="articles/article_tutorials.html" header="This article presents a list of tutorials" >
+    <title name="API documentation elements tutorials" id="api_documentation_elements_tutorials"/>
+    <title name="API tutorials" id="api_tutorials"/>
+    <title name="Document generation tutorials" id="document_generation_tutorials"/>
+    <title name="Help system tutorials" id="help_system_tutorials"/>
+    <title name="Packages tutorials" id="packages_tutorials"/>
+    <title name="Review system tutorial" id="review_system_tutorial"/>
+    <title name="Wiki editor tutorials" id="wiki_editor_tutorials"/>
+    <title name="Wiki generation tutorials" id="wiki_generation_tutorials"/>
+  </article>
+  <article name="types of files" url="articles/article_typesoffiles.html" header="This article explains the types of files which can be found in the wiki input" >
+  </article>
+  <article name="unit tests categories" url="articles/article_unittestcategories.html" header="This article presents the unit tests categories list" >
+  </article>
+  <article name="usage in a headless environment" url="articles/article_headless.html" header="This article is about how to execute the application in a headless environment" >
+    <title name="Logged errors in a headless environment" id="logged_errors_in_a_headless_environment"/>
+  </article>
+  <article name="usage of packages" url="articles/article_usingpackages.html" header="This article explains how the use cases of packages" >
+    <title name="Don't include unfinished content" id="dont_include_unfinished_content"/>
+    <title name="Examples" id="examples"/>
+    <title name="Separating Open Source from Closed Source documentation" id="separating_open_source_from_closed_source_documentation"/>
+    <title name="Use cases" id="use_cases"/>
+  </article>
+  <article name="using the help api with manually produced content" url="articles/article_helpmanualcontent.html" header="This article explains how to produce the Help content manually" >
+    <title name="Article element" id="article_element"/>
+    <title name="ArticleID element" id="articleid_element"/>
+    <title name="Basic example" id="basic_example"/>
+    <title name="Chapter element" id="chapter_element"/>
+    <title name="Checking the content of the Help content archive" id="checking_the_content_of_the_help_content_archive"/>
+    <title name="Database file structure" id="database_file_structure"/>
+    <title name="Database root" id="database_root"/>
+    <title name="Example with children index" id="example_with_children_index"/>
+    <title name="Example with context-sensitive help" id="example_with_context-sensitive_help"/>
+    <title name="Example with full text search" id="example_with_full_text_search"/>
+    <title name="Grammar" id="grammar"/>
+    <title name="Help content structure" id="help_content_structure"/>
+    <title name="Ref element" id="ref_element"/>
+    <title name="XML database examples" id="xml_database_examples"/>
+  </article>
+  <article name="version" url="articles/article_version.html" header="This article presents the property which defines the version of the wiki" >
+    <altTitle name="version_property" />
+    <title name="Version file" id="version_file"/>
+  </article>
+  <article name="wiki source tree" url="articles/article_sourcetree.html" header="This article presents the concept of the wiki source tree" >
+    <title name="Example" id="example"/>
+    <title name="Overview" id="overview"/>
+  </article>
+  <article name="wiki status" url="articles/article_showstatus.html" header="This article explains how to show the wiki status in the wiki" >
+    <altTitle name="showing_the_wiki_status" />
+    <title name="Example" id="example"/>
+  </article>
+  <article name="wiki usage" url="articles/article_wikiusage.html" header="This article presents an overview of the wiki web site output" >
+    <altTitle name="wiki_output_overview" />
+    <title name="Structure of the articles content" id="structure_of_the_articles_content"/>
+  </article>
+  <article name="wiki versioning" url="articles/article_versioning.html" header="This article presents how to manage the version of the wiki" >
+    <altTitle name="wiki_version" />
+    <title name="Associated properties" id="associated_properties"/>
+  </article>
+  <chapters>
+    <chapter name="Generalities" >
+      <articleID id="access to external links" />
+      <articleID id="algorithm" />
+      <articleID id="ant integration" />
+      <articleID id="apidoc" />
+      <articleID id="apis elements" />
+      <articleID id="apis property" />
+      <articleID id="basic usage" />
+      <articleID id="character encoding" />
+      <articleID id="checking external links" />
+      <articleID id="checking local links" />
+      <articleID id="command-line starting" />
+      <articleID id="comparison with markdown syntax" />
+      <articleID id="comparison with other wikis softwares" />
+      <articleID id="comparison with wikipedia syntax" />
+      <articleID id="configuration" />
+      <articleID id="configuration file" />
+      <articleID id="count property" />
+      <articleID id="csharp generic api" />
+      <articleID id="custom left menu" />
+      <articleID id="custom stylesheet" />
+      <articleID id="customizing articles titles" />
+      <articleID id="customizing the elements style" />
+      <articleID id="customizing the wiki" />
+      <articleID id="default left menu" />
+      <articleID id="dependencies" />
+      <articleID id="distribution" />
+      <articleID id="document content specification" />
+      <articleID id="docx generation" />
+      <articleID id="doxygen generic api" />
+      <articleID id="elements to css selectors" />
+      <articleID id="epub generation" />
+      <articleID id="epub generation configuration" />
+      <articleID id="errors" />
+      <articleID id="errors list" />
+      <articleID id="errors viewer" />
+      <articleID id="faq" />
+      <articleID id="generic apidocs api styles" />
+      <articleID id="generic apidocs api types" />
+      <articleID id="gui generation options" />
+      <articleID id="gui interface" />
+      <articleID id="gui tools" />
+      <articleID id="history" />
+      <articleID id="how to" />
+      <articleID id="http server" />
+      <articleID id="import javahelp errors list" />
+      <articleID id="including html content" />
+      <articleID id="incremental generation" />
+      <articleID id="incremental generation file" />
+      <articleID id="input and ouput" />
+      <articleID id="internal api documentation configuration" />
+      <articleID id="java generic api" />
+      <articleID id="javadocs apis" />
+      <articleID id="license" />
+      <articleID id="localization" />
+      <articleID id="mediawikis" />
+      <articleID id="menus" />
+      <articleID id="opening the gui" />
+      <articleID id="outputtype configuration property" />
+      <articleID id="overview" />
+      <articleID id="package property" />
+      <articleID id="packages dependencies" />
+      <articleID id="pdf and docx generation configuration" />
+      <articleID id="pdf generation" />
+      <articleID id="performance" />
+      <articleID id="prerequisites" />
+      <articleID id="projects using docjgenerator" />
+      <articleID id="properties" />
+      <articleID id="python generic api" />
+      <articleID id="qt apis" />
+      <articleID id="saving a configuration file" />
+      <articleID id="setting a background" />
+      <articleID id="stylesheet theme" />
+      <articleID id="table of content configuration" />
+      <articleID id="troubleshooting" />
+      <articleID id="usage in a headless environment" />
+      <articleID id="version" />
+      <articleID id="wiki source tree" />
+      <articleID id="wiki status" />
+      <articleID id="wiki usage" />
+      <articleID id="wiki versioning" />
+    </chapter>
+    <chapter name="Syntax" >
+      <articleID id="a element" />
+      <articleID id="archiveurl element" />
+      <articleID id="arearef element" />
+      <articleID id="articles" />
+      <articleID id="articleversion" />
+      <articleID id="categories" />
+      <articleID id="categories description" />
+      <articleID id="chapters and titles" />
+      <articleID id="code, pre and source background" />
+      <articleID id="colors" />
+      <articleID id="comment" />
+      <articleID id="condition elements" />
+      <articleID id="dictionary" />
+      <articleID id="disambiguation articles" />
+      <articleID id="doc files" />
+      <articleID id="element names unicity" />
+      <articleID id="escaping characters" />
+      <articleID id="escaping non utf8 characters" />
+      <articleID id="fallback articles" />
+      <articleID id="footer" />
+      <articleID id="footer and header files" />
+      <articleID id="glossary" />
+      <articleID id="handling html entities" />
+      <articleID id="html element" />
+      <articleID id="html entities list" />
+      <articleID id="image files" />
+      <articleID id="image map converter" />
+      <articleID id="image margins" />
+      <articleID id="img element" />
+      <articleID id="index article" />
+      <articleID id="infobox element" />
+      <articleID id="infobox template" />
+      <articleID id="javadoc element" />
+      <articleID id="justification" />
+      <articleID id="linking to local resources" />
+      <articleID id="list bullet style" />
+      <articleID id="manual glossary" />
+      <articleID id="markdown markup" />
+      <articleID id="markdown syntax" />
+      <articleID id="mathematical formulas" />
+      <articleID id="mediawiki markup" />
+      <articleID id="mediawiki syntax" />
+      <articleID id="messagebox element" />
+      <articleID id="naming constraints" />
+      <articleID id="output structure" />
+      <articleID id="paragraphs" />
+      <articleID id="pre" />
+      <articleID id="programmming language api" />
+      <articleID id="raw html article" />
+      <articleID id="redirect articles" />
+      <articleID id="references" />
+      <articleID id="regular article" />
+      <articleID id="relaxed syntax" />
+      <articleID id="resource files" />
+      <articleID id="root directories and packages" />
+      <articleID id="specifying the index" />
+      <articleID id="syntax" />
+      <articleID id="syntax end elements" />
+      <articleID id="syntax highlighting" />
+      <articleID id="syntax justification elements" />
+      <articleID id="syntax overview" />
+      <articleID id="syntax starting elements" />
+      <articleID id="table element" />
+      <articleID id="templates" />
+      <articleID id="todo" />
+      <articleID id="todo system" />
+      <articleID id="tree element" />
+      <articleID id="types of files" />
+      <articleID id="usage of packages" />
+    </chapter>
+    <chapter name="Help System" >
+      <articleID id="checking the content of the help archive" />
+      <articleID id="comparison with javahelp" />
+      <articleID id="context-sensitive help" />
+      <articleID id="context-sensitive help javafx tutorial" />
+      <articleID id="context-sensitive help tutorial" />
+      <articleID id="docgenerator help feature" />
+      <articleID id="help api overview" />
+      <articleID id="help archive" />
+      <articleID id="help content configuration" />
+      <articleID id="help content optimization" />
+      <articleID id="help content stylesheet configuration" />
+      <articleID id="help javafx api" />
+      <articleID id="help search" />
+      <articleID id="help search in page" />
+      <articleID id="help swing api" />
+      <articleID id="help system dependencies" />
+      <articleID id="help system javafx tutorial" />
+      <articleID id="help system swing themes tutorial" />
+      <articleID id="help system tutorial" />
+      <articleID id="help usage" />
+      <articleID id="importing javahelp content" />
+      <articleID id="invalid help archives" />
+      <articleID id="setting the help locale" />
+      <articleID id="showing help search exceptions" />
+      <articleID id="using the help api with manually produced content" />
+    </chapter>
+    <chapter name="Tutorials" >
+      <articleID id="api basic tutorial" />
+      <articleID id="api documentation elements basic tutorial" />
+      <articleID id="document generation tutorial" />
+      <articleID id="editor tutorial" />
+      <articleID id="first tutorial" />
+      <articleID id="hand written articles tutorial" />
+      <articleID id="header tutorial" />
+      <articleID id="packages tutorial" />
+      <articleID id="review system tutorial" />
+      <articleID id="second packages tutorial" />
+      <articleID id="second tutorial" />
+      <articleID id="stylesheet theme tutorial" />
+      <articleID id="tutorials" />
+    </chapter>
+  </chapters>
+  <articleID id="adding an element in the editor tree" />
+  <articleID id="adding properties" />
+  <articleID id="contextual editor menus" />
+  <articleID id="custom properties" />
+  <articleID id="custom search" />
+  <articleID id="custom search specification" />
+  <articleID id="developing the editor menus" />
+  <articleID id="developing the library" />
+  <articleID id="directory writer" />
+  <articleID id="docgenerator api configuration" />
+  <articleID id="docgenerator api: creating the wiki content" />
+  <articleID id="docgenerator api: importing articles" />
+  <articleID id="docgenerator api: merging several generations" />
+  <articleID id="docgenerator api: opaque articles" />
+  <articleID id="docgenerator api: sentence style" />
+  <articleID id="docgenerator api: sentences" />
+  <articleID id="docgenerator api: setting the menus" />
+  <articleID id="docgenerator editor" />
+  <articleID id="docjgenerator api overview" />
+  <articleID id="docx custom css support" />
+  <articleID id="docx hand-written html articles support" />
+  <articleID id="docx syntax support" />
+  <articleID id="editing in the editor tree" />
+  <articleID id="editor article popup menu elements list" />
+  <articleID id="editor autocomplete" />
+  <articleID id="editor content panel" />
+  <articleID id="editor edition mode" />
+  <articleID id="editor options" />
+  <articleID id="editor requirements" />
+  <articleID id="editor search" />
+  <articleID id="editor search in page" />
+  <articleID id="editor trash" />
+  <articleID id="editor tree" />
+  <articleID id="editor tree dependencies" />
+  <articleID id="editor window" />
+  <articleID id="elementhook tree visit" />
+  <articleID id="elements declarations" />
+  <articleID id="full text search" />
+  <articleID id="full text search architecture" />
+  <articleID id="list of xml elements in the editor" />
+  <articleID id="ordering unit tests" />
+  <articleID id="pagerank" />
+  <articleID id="pdf custom css support" />
+  <articleID id="pdf syntax support" />
+  <articleID id="plugin elementhook" />
+  <articleID id="plugins framework" />
+  <articleID id="refresh editor tree" />
+  <articleID id="resolving inter-wiki links" />
+  <articleID id="review system" />
+  <articleID id="scripting framework" />
+  <articleID id="scripts" />
+  <articleID id="search box" />
+  <articleID id="structure of a unit test" />
+  <articleID id="unit tests categories" />
+</database>

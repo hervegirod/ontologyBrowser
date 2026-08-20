@@ -1,0 +1,179 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="stylesheet" type="text/css" href="../resources/stylesheet.css" />
+<link rel="stylesheet" type="text/css" href="../resources/jquery/jquery-ui.css" />
+<script type="text/javascript" src="../resources/jquery/external/jquery/jquery.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery-ui.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery.tablesorter.js"></script>
+<script type="text/javascript" src="../resources/searchOnTitles.js"></script>
+<script type="text/javascript" src="../resources/articles.js"></script>
+<script type="text/javascript" src="../resources/highlight.js"></script>
+<script>
+function initHighlight() {
+var match = RegExp('[?&]search=([^&]*)').exec(window.location.search);
+value = match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+if (value != null) {
+highlight(document.body, value);
+}
+}
+function initSearch() {
+setSearchLimit(-1);
+}
+</script>
+<script type="text/javascript" src="../resources/lightbox.js"></script>
+<title>HTTP Server - DocGenerator</title>
+</head>
+<body onload="initSearch(); initHighlight();">
+
+<header>
+<iframe class="header" src="../header.html" frameBorder="0" scrolling="no"></iframe> 
+</header>
+<div>
+<div class="top">
+<div class="ui-widget">
+
+<input id="tags" placeholder="Search..." class="searchField" />
+</div>
+</div>
+<div class="left" >
+<br/>
+ <a href="../index.html">Home</a> 
+
+<br/>
+ <a href="../categories.html">Categories</a> 
+
+<br/>
+ <a href="../dictionary.html">Dictionary</a> 
+
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/files/">Download</a>
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/">Project Details</a>
+<br/>
+<a href="http://sourceforge.net/p/docjgenerator/blog/">Changes Log</a>
+<br/>
+<a href="article_linksFrom_httpserver.html">What Links Here</a>
+<br/>
+<a href="article_howto.html">How To</a>
+<br/>
+<a href="article_syntaxoverview.html">Syntax</a>
+<br/>
+<a href="article_wikiusage.html">Wiki usage</a>
+<br/>
+<a href="article_tutorials.html">Tutorials</a>
+<br/>
+<a href="article_faq.html">FAQ</a>
+<br/>
+<a href="article_license.html">License</a>
+<br/>
+<br/>
+</div>
+<div class="middleForIDX middleWithoutRightMenu">
+<h1>HTTP Server</h1>
+
+<hr/>
+<div class="toc">
+&nbsp;&nbsp;&nbsp; <a href="#deploying_the_server">1&nbsp; Deploying the server</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#java_http_server">1.1&nbsp; Java HTTP server</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#python_2_http_server">1.2&nbsp; Python 2 HTTP server</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#python_3_http_server">1.3&nbsp; Python 3 HTTP server</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#cross-origin_resource_sharing">2&nbsp; Cross-origin resource sharing</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">3&nbsp; See also</a>
+<br/>
+</div>
+<br/>
+<div  class="articleContent justifiedAuto alignedNone" >
+The wiki is accessible through an  <code>index.html</code> page which is directly in the output directory.<br/>
+<br/>
+ There are two ways to open the wiki:<ul>
+<li>By double clicking on the  <code>index.html</code> page</li>
+<li>By starting an HTTP server and browse the content of the wiki at  <code>localhost</code>. A Java HTTP Server, a Python 2, and a Python 3 HTTP Server are  provided</li>
+<li>By double clicking on the  <code>server.bat</code> console file (or  <code>server.sh</code> on Linux or MacOS X) and browse the content of the wiki at  the  <code>http://localhost:8080/</code> address</li>
+</ul>
+Using an HTTP Server will improve the  <a href="article_fulltextsearch.html">Full text search</a> feature. <br/>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ The  <code>server.bat</code> and the  <code>HTTPServer.jar</code> files are in the  <code>httpserver</code> distribution directory. You need to have a JRE (at least Java 8) to be able to start this server). The  <code>py2server.bat</code> and  <code>py3server.bat</code> aez also in the  <code>httpserver</code> distribution directory.</div>
+
+<h2 id="deploying_the_server">Deploying the server</h2>
+
+<h3 id="java_http_server">Java HTTP server</h3>
+By default the following files should be present in the same directory as the  <code>index.html</code> page:<ul>
+<li>The  <code>HttpServer.jar</code> file</li>
+<li>The  <code>server.bat</code> console file (or the  <code>server.sh</code> file on Linux or MacOS X)</li>
+</ul>
+The  <code>server.bat</code> console file has the following content:<br/>
+
+<pre class="margin unlimited" >
+<span>      java -jar HttpServer.jar</span>
+<span>      pause</span>
+</pre>
+ It is possible to put these files in another directory, and set the  <code>-d</code> or  <code>--dir</code> argument to specify the directory of the wiki. For example:<br/>
+
+<pre class="margin unlimited" >
+<span>      java -jar HttpServer.jar -d L:\my\wiki</span>
+<span>      pause</span>
+</pre>
+ It is possible to set the  <code>-p</code> or  <code>--port</code> argument to specify the port to access for the wiki. For example:<br/>
+
+<pre class="margin unlimited" >
+<span>      java -jar HttpServer.jar -p 8082</span>
+<span>      pause</span>
+</pre>
+
+<h3 id="python_2_http_server">Python 2 HTTP server</h3>
+The  <code>py2server.bat</code> bat file allows to start a Python 2 HTTP server. The console file has the following content:<br/>
+
+<pre class="margin unlimited" >
+<span>      python -m SimpleHTTPServer 8080</span>
+<span>      pause</span>
+</pre>
+ It is possibleto specify the port to access for the wiki. For example:<br/>
+
+<pre class="margin unlimited" >
+<span>      python -m SimpleHTTPServer 8082</span>
+<span>      pause</span>
+</pre>
+
+<h3 id="python_3_http_server">Python 3 HTTP server</h3>
+The  <code>py3server.bat</code> bat file allows to start a Python 3 HTTP server. The console file has the following content:<br/>
+
+<pre class="margin unlimited" >
+<span>      py -m http.server 8080</span>
+<span>      pause</span>
+</pre>
+ It is possibleto specify the port to access for the wiki. For example:<br/>
+
+<pre class="margin unlimited" >
+<span>      py -m http.server 8082</span>
+<span>      pause</span>
+</pre>
+
+<h2 id="cross-origin_resource_sharing">Cross-origin resource sharing</h2>
+<div class="moreInfo" >
+Main Article: <a href="article_fulltextsearch.html#cross-origin_resource_sharing">Cross-origin resource sharing</a></div>
+<br/>
+ The reason why you will not see the context of the search if you open the wiki in the browser by double clicking on the  <code>index.html</code> page is because of the <a href="https://en.wikipedia.org/wiki/Cross-origin_resource_sharing" title="https://en.wikipedia.org/wiki/Cross-origin_resource_sharing">Cross-origin resource sharing</a> policy (CORS).</div>
+
+<h2 id="see_also">See also</h2>
+<ul>
+<li> <a href="article_wikiusage.html">Wiki usage</a>: This article presents an overview of the wiki web site output</li>
+<li> <a href="article_fulltextsearch.html">Full text search</a>: This article is about the Full text search feature</li>
+</ul>
+
+<hr/>
+ <a href="../categories.html">Categories</a>:  <a href="../categories/cat_general.html">General</a>
+</div>
+</div>
+<div class="bottom">
+<p><i>docJGenerator Copyright (c) 2016-2023 Herve Girod. All rights reserved.</i></p></div>
+</body>
+</html>

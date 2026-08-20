@@ -1,0 +1,143 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="stylesheet" type="text/css" href="../resources/stylesheet.css" />
+<link rel="stylesheet" type="text/css" href="../resources/jquery/jquery-ui.css" />
+<script type="text/javascript" src="../resources/jquery/external/jquery/jquery.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery-ui.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery.tablesorter.js"></script>
+<script type="text/javascript" src="../resources/searchOnTitles.js"></script>
+<script type="text/javascript" src="../resources/articles.js"></script>
+<script type="text/javascript" src="../resources/highlight.js"></script>
+<script>
+function initHighlight() {
+var match = RegExp('[?&]search=([^&]*)').exec(window.location.search);
+value = match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+if (value != null) {
+highlight(document.body, value);
+}
+}
+function initSearch() {
+setSearchLimit(-1);
+}
+</script>
+<script type="text/javascript" src="../resources/lightbox.js"></script>
+<title>Full text search architecture - DocGenerator</title>
+</head>
+<body onload="initSearch(); initHighlight();">
+
+<header>
+<iframe class="header" src="../header.html" frameBorder="0" scrolling="no"></iframe> 
+</header>
+<div>
+<div class="top">
+<div class="ui-widget">
+
+<input id="tags" placeholder="Search..." class="searchField" />
+</div>
+</div>
+<div class="left" >
+<br/>
+ <a href="../index.html">Home</a> 
+
+<br/>
+ <a href="../categories.html">Categories</a> 
+
+<br/>
+ <a href="../dictionary.html">Dictionary</a> 
+
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/files/">Download</a>
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/">Project Details</a>
+<br/>
+<a href="http://sourceforge.net/p/docjgenerator/blog/">Changes Log</a>
+<br/>
+<a href="article_linksFrom_fulltextsearcharchi.html">What Links Here</a>
+<br/>
+<a href="article_howto.html">How To</a>
+<br/>
+<a href="article_syntaxoverview.html">Syntax</a>
+<br/>
+<a href="article_wikiusage.html">Wiki usage</a>
+<br/>
+<a href="article_tutorials.html">Tutorials</a>
+<br/>
+<a href="article_faq.html">FAQ</a>
+<br/>
+<a href="article_license.html">License</a>
+<br/>
+<br/>
+</div>
+<div class="middleForIDX middleWithoutRightMenu">
+<h1>Full text search architecture</h1>
+
+<hr/>
+<div class="toc">
+&nbsp;&nbsp;&nbsp; <a href="#adding_the_context_of_the_result">1&nbsp; Adding the context of the result</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#notes">2&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">3&nbsp; See also</a>
+<br/>
+</div>
+<br/>
+<div  class="articleContent justifiedAuto alignedNone" >
+The  <a href="article_search.html#full_text_search">Full text search</a> is performed by applying  <a href="https://sourceforge.net/projects/jelasticlunr/" title="https://sourceforge.net/projects/jelasticlunr/">Elasticlunr</a> to the search term in the Search template HTML page. <br/>
+<br/>
+ The list of results contain for each relevant article found in the search:<ul>
+<li>The article name</li>
+<li>The article metadata</li>
+<li>The article URI</li>
+</ul>
+After the articles are found, the HTML page is constructed dynamically for each article in the list of results:<ul>
+<li>An item is added to the list with the article URI, and the article metadata</li>
+<li>If possible, a context for the result is added by looking for the DOM content of the article page</li>
+</ul>
+<br/>
+<img src="../images/fulltextsearcharchi.png" alt="fulltextsearcharchi" id="_image_0" onclick="openImage(_image_0)" width="60%" class="left marginSmall" />
+<br/>
+
+<div class="messageBox messageBoxWarning softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__3_0.png');background-position: 10px;">
+ It is only possible to get the context of the search for the html format if the wiki uses the  <a href="article_httpserver.html">HTTP Server</a><span class="tooltip"><a href="#_note_1" class="noteLink"><sup id="_note_1_1_">[1]</sup></a>
+<div class="tooltiptext">
+See  <a href="article_fulltextsearch.html#cross-origin_resource_sharing">Cross-origin resource sharing</a> for more information</div></span>
+. </div>
+
+<h2 id="adding_the_context_of_the_result">Adding the context of the result</h2>
+ Looking for the context of the result is performed by looking at the DOM content of each article found in the list of results:<ul>
+<li>For the  <a href="article_helpsearch.html#full_text_search">help</a> format, it is performed in the help application using  <code>jsoup</code></li>
+<li>For the html  <a href="article_fulltextsearch.html#using_the_full_text_search">html</a> format, it is only possible to get the context of the search for the html format  if the wiki uses the HTTP Server.</li>
+</ul>
+ In both cases the algorithm will look for the DOM content of each articl, beginning with the start of the article "real" content, which is tagged by the "articleContent" tag in the associated  <code>div</code> element  <code>class</code> attribute at the start of the article content.<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ There can be other  <code>div</code> elements before the start of the article content (for example to group the table of content), or after the start of the article content, but in this case there will be no "articleContent" in its associated  <code>class</code> attribute.</div>
+</div>
+
+<h2 id="notes">Notes</h2>
+<div class="note">
+<ol>
+<li id="_note_1"> <a href="#_note_1_1_" class="noteRefLink">^</a> See  <a href="article_fulltextsearch.html#cross-origin_resource_sharing">Cross-origin resource sharing</a> for more information</li>
+</ol>
+</div>
+
+<h2 id="see_also">See also</h2>
+<ul>
+<li> <a href="article_search.html#full_text_search">Full text search</a>: This article is about the Search box which is shown on articles</li>
+</ul>
+<div id="__lightbox__" class="modal">
+  <span class="modal-close" id="__lightboxClose__" onclick="closeModal()">&times;</span>
+  <img class="modal-content" id="__lightboxContent__">
+  <div class="modal-caption" id="__lightboxCaption__"></div>
+</div>
+
+<hr/>
+ <a href="../categories.html">Categories</a>:  <a href="../categories/cat_development.html">Development</a>
+</div>
+</div>
+<div class="bottom">
+<p><i>docJGenerator Copyright (c) 2016-2023 Herve Girod. All rights reserved.</i></p></div>
+</body>
+</html>

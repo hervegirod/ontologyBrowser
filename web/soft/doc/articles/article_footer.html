@@ -1,0 +1,178 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="stylesheet" type="text/css" href="../resources/stylesheet.css" />
+<link rel="stylesheet" type="text/css" href="../resources/jquery/jquery-ui.css" />
+<script type="text/javascript" src="../resources/jquery/external/jquery/jquery.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery-ui.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery.tablesorter.js"></script>
+<script type="text/javascript" src="../resources/searchOnTitles.js"></script>
+<script type="text/javascript" src="../resources/articles.js"></script>
+<script type="text/javascript" src="../resources/highlight.js"></script>
+<script>
+function initHighlight() {
+var match = RegExp('[?&]search=([^&]*)').exec(window.location.search);
+value = match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+if (value != null) {
+highlight(document.body, value);
+}
+}
+function initSearch() {
+setSearchLimit(-1);
+}
+</script>
+<script type="text/javascript" src="../resources/lightbox.js"></script>
+<title>Footer - DocGenerator</title>
+</head>
+<body onload="initSearch(); initHighlight();">
+
+<header>
+<iframe class="header" src="../header.html" frameBorder="0" scrolling="no"></iframe> 
+</header>
+<div>
+<div class="top">
+<div class="ui-widget">
+
+<input id="tags" placeholder="Search..." class="searchField" />
+</div>
+</div>
+<div class="left" >
+<br/>
+ <a href="../index.html">Home</a> 
+
+<br/>
+ <a href="../categories.html">Categories</a> 
+
+<br/>
+ <a href="../dictionary.html">Dictionary</a> 
+
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/files/">Download</a>
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/">Project Details</a>
+<br/>
+<a href="http://sourceforge.net/p/docjgenerator/blog/">Changes Log</a>
+<br/>
+<a href="article_linksFrom_footer.html">What Links Here</a>
+<br/>
+<a href="article_howto.html">How To</a>
+<br/>
+<a href="article_syntaxoverview.html">Syntax</a>
+<br/>
+<a href="article_wikiusage.html">Wiki usage</a>
+<br/>
+<a href="article_tutorials.html">Tutorials</a>
+<br/>
+<a href="article_faq.html">FAQ</a>
+<br/>
+<a href="article_license.html">License</a>
+<br/>
+<br/>
+</div>
+<div class="middleForIDX middleWithoutRightMenu">
+<h1>Footer</h1>
+
+<hr/>
+<div class="toc">
+&nbsp;&nbsp;&nbsp; <a href="#footer_content">1&nbsp; Footer content</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#left_and_right_footer">2&nbsp; Left and right footer</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#using_properties">2.1&nbsp; Using properties</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#adding_the_footer_only_is_some_properties_are_defined">2.2&nbsp; Adding the footer only is some properties are defined</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#notes">3&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">4&nbsp; See also</a>
+<br/>
+</div>
+<br/>
+<div  class="articleContent justifiedAuto alignedNone" >
+ It is possible to add a footer on every article and category HTML file. To do this, the simplest way is to define a footer file with the following structure:<br/>
+
+<pre class="margin unlimited" >
+<span class="syntaxKeyWord1">&lt;footer</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"text to show on the footer"</span><span class="syntaxKeyWord1">/&gt;</span>
+</pre>
+ The generator will add it automatically to all the processed HTML files.
+<h2 id="footer_content">Footer content</h2>
+ It is possible to add complex content in the footer rather than a basic text.<br/>
+<br/>
+ For example:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;footer&gt;</span>
+<span>   This a a test footer with an image: </span><span class="syntaxKeyWord1">&lt;img</span><span class="syntaxKeyWord2"> id</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"myImage"</span><span class="syntaxKeyWord2"> width</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"50px"</span><span class="syntaxKeyWord2"> </span><span class="syntaxKeyWord1">/&gt;</span>
+<span>   </span><span class="syntaxKeyWord1">&lt;/footer&gt;</span>
+</pre>
+ The elements allowed in the Footer are:<ul>
+<li>images</li>
+<li>article references</li>
+<li>external links</li>
+</ul>
+
+<h2 id="left_and_right_footer">Left and right footer</h2>
+ It is possible to specify a separate left and right footers. For example:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;footer&gt;</span>
+<span>      </span><span class="syntaxKeyWord1">&lt;footerLeft</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"Left Footer"</span><span class="syntaxKeyWord1">/&gt;</span>
+<span>      </span><span class="syntaxKeyWord1">&lt;footerRight</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"Right Footer"</span><span class="syntaxKeyWord1">/&gt;</span><span> </span>
+<span>   </span><span class="syntaxKeyWord1">&lt;/footer&gt;</span>
+</pre>
+
+<h3 id="using_properties">Using properties</h3>
+It is possible to use  <a href="article_properties.html">properties</a> in the footer. For example: <br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;footer&gt;</span>
+<span>      </span><span class="syntaxKeyWord1">&lt;footerLeft</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"Footer for ${version}"</span><span class="syntaxKeyWord1">/&gt;</span>
+<span>      </span><span class="syntaxKeyWord1">&lt;footerRight</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"${articleVersion}"</span><span class="syntaxKeyWord1">/&gt;</span><span> </span>
+<span>   </span><span class="syntaxKeyWord1">&lt;/footer&gt;</span>
+</pre>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ If a property is not defined (for example in the above example the  <code>articleVersion</code> is only defined on an  <a href="article_articles.html">article</a>), the property will be replaced by an empty String.</div>
+
+<h3 id="adding_the_footer_only_is_some_properties_are_defined">Adding the footer only is some properties are defined</h3>
+The  <code>onProperties</code> attribute on the  <code>footerLeft</code> and  <code>footerRight</code> elements allow to specify some properties which  must be defined for the footer part to be present. The list of properties is:<ul>
+<li> <code>version</code> for the wiki  <a href="article_version.html">version</a>. This property is defined if the version is defined</li>
+<li> <code>articleVersion</code> for the  <a href="article_articleVersion.html">version</a> of the current article (the one on which the footer is added). This property is defined if the articleVersion is defined for the current article<span class="tooltip"><a href="#_note_1" class="noteLink"><sup id="_note_1_1_">[1]</sup></a>
+<div class="tooltiptext">
+If this is not an article, then is is not defined</div></span>
+</li>
+<li> <code>errors</code> for the  <a href="article_properties.html#errors_property">errors</a> of the wiki. This property is defined if there are errors for the parsing of the wiki</li>
+<li> <code>package</code> for the  <a href="article_roots.html">package</a> of the current element. This property is defined if the current element is in a package</li>
+</ul>
+For example:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;footer&gt;</span>
+<span>      </span><span class="syntaxKeyWord1">&lt;footerLeft</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"Footer for ${version}"</span><span class="syntaxKeyWord1">/&gt;</span>
+<span>      </span><span class="syntaxKeyWord1">&lt;footerRight</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"Version ${articleVersion}"</span><span class="syntaxKeyWord2"> onProperties</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"articleVersion"</span><span class="syntaxKeyWord1">/&gt;</span><span> </span>
+<span>   </span><span class="syntaxKeyWord1">&lt;/footer&gt;</span>
+</pre>
+</div>
+
+<h2 id="notes">Notes</h2>
+<div class="note">
+<ol>
+<li id="_note_1"> <a href="#_note_1_1_" class="noteRefLink">^</a> If this is not an article, then is is not defined</li>
+</ol>
+</div>
+
+<h2 id="see_also">See also</h2>
+<ul>
+<li> <a href="article_footerAndHeader.html">Footer and header files</a>: This article is about the Footer and Header specifications</li>
+</ul>
+
+<hr/>
+ <a href="../categories.html">Categories</a>:  <a href="../categories/cat_structure.html">Structure</a>
+</div>
+</div>
+<div class="bottom">
+<p><i>docJGenerator Copyright (c) 2016-2023 Herve Girod. All rights reserved.</i></p></div>
+</body>
+</html>

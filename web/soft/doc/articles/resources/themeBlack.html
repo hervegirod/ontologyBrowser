@@ -1,0 +1,68 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="../../resources/stylesheet.css" />
+</head>
+<body style="margin-right:20; margin-bottom:20;">
+<pre style="line-height: 0.7em;">
+<span>:root {</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-background</span><span>:  black; /* the background color for the table of content, the boxes, and the left menu */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-border</span><span>: #E1E1E1; /* the border color for the table of content, and the boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-pre-background</span><span>: #f8f9fa; /* the background color for the pre */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-pre-border</span><span>: #eaecf0; /* the border color for the pre */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-apilink-background</span><span>: #f9f9f9; /* the background color for the api links */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-apilink-color</span><span>: #36B; /* the text color for the api links */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-api-headertitle</span><span>: #4A6782; /* the text color for the api headers */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-link</span><span>: darkcyan; /* color of a normal link */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-link-visited</span><span>: darkcyan; /* color of a visited link */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-link-active</span><span>: darkcyan; /* color of an active link */ </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-lighterlink-background</span><span>: rgba(255, 255, 255, .4); /* the background color for lighter links */  </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-lighterlink</span><span>: blue; /* the text color for lighter links */  </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-linktooltip-background</span><span>: #FEFFF0;  /** the background color for the links tooltips */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-linktooltip-border</span><span>: grey; /* the border color for the links tooltips */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-linktooltip-text-color</span><span>: black; /* the text color for the links tooltips */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-linktooltipbox-background</span><span>: whitesmoke;  /** the background color for the links tooltips box */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tableheader-background</span><span>: rgb(239, 239, 239); /* the background color for the table headers */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tableheader-color</span><span>: #4A6782; /* the text color for the table headers */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tablecell-even-background</span><span>: rgb(239, 239, 239); /* the background for the even rows */   </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tablecell-odd-background</span><span>: white; /* the background for the odd rows */     </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-table-border</span><span>: black; /* the border color for the table cells */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-table-row-color</span><span>: black; /* the border color for the table row text */   </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tablecaption-border</span><span>: #c8ccd1; /* the border color for the table captions */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tablecaption-background</span><span>: #c8ccd1; /* the background color for the table captions */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-infobox-background</span><span>: #f8f9fa; /* the background color for the infoboxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-infobox-border</span><span>: #a2a9b1; /* the border color for the infoboxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-default-color</span><span>: #00529B; /* the color for default message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-defaultbackground</span><span>: transparent; /* the background color for default message boxes */   </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-info-color</span><span>: #00529B; /* the color for info message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-info-background</span><span>: #00FFFF; /* the background color for info message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-success-color</span><span>: #4F8A10; /* the color for success message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-success-background</span><span>: #00FF00; /* the background color for success message boxes */  </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-warning-color</span><span>: #9F6000; /* the color for warning message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-warning-background</span><span>: #FFA500; /* the background color for warning message boxes */     </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-error-color</span><span>: #D8000C; /* the color for error message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-error-background</span><span>: #FF5237; /* the background color for error message boxes */        </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-progress-color</span><span>: #00529B; /* the color for progress message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-progress-background</span><span>: #FFFF00; /* the background color for progress message boxes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-messagebox-caption-background</span><span>: white; /* the background color for message boxes caption */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-img-border</span><span>: #c8ccd1; /* the border color for the images */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-blockquote-border</span><span>: #ccc; /* the border color for the blockquotes */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-tree-ulborder-color</span><span>: #ddd; /* the color used for the trees segments */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-comment-background</span><span>: whitesmoke; /* the background for comments */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-highlight</span><span>: lightpink; /* the color used for the background highlight for full text search */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-todo-background</span><span>: yellow; /* the background for the TODOs */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-todo-border</span><span>: grey; /* the border color for the TODOs panels */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-todo-comments-color</span><span>: black; /* the text color for the TODOs and comments panels */                             </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-lightbox-close</span><span>: #808080; /* the color of the close button for the lightbox modal dialog */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-lightbox-caption</span><span>: #ccc; /* the color of the close button for the lightbox modal dialog */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-lightbox-close-focus</span><span>: #bbb; /* the color of the close button for the lightbox modal dialog when focusing on it */  </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-syntax-keyWord1</span><span>: #6495ED; /* the color of the keyword1 elements in the pre with syntax */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-syntax-keyWord2</span><span>: #0d8200; /* the color of the keyword2 elements in the pre with syntax */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-syntax-comment</span><span>: darkgray; /* the color of the comments in the pre with syntax */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-syntax-literal</span><span>: #8E44AD; /* the color of the literal elements in the pre with syntax */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-syntax-label</span><span>: #990033; /* the color of the label elements in the pre with syntax */</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   --wiki-syntax-default</span><span>: white; /* the color of the default elements in the pre with syntax */    </span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   color</span><span>: white;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">   background-color</span><span>: black;    </span>
+<span>}   </span></pre>
+</body>
+</html>

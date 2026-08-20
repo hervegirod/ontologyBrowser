@@ -1,0 +1,143 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="stylesheet" type="text/css" href="../resources/stylesheet.css" />
+<link rel="stylesheet" type="text/css" href="../resources/jquery/jquery-ui.css" />
+<script type="text/javascript" src="../resources/jquery/external/jquery/jquery.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery-ui.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery.tablesorter.js"></script>
+<script type="text/javascript" src="../resources/searchOnTitles.js"></script>
+<script type="text/javascript" src="../resources/articles.js"></script>
+<script type="text/javascript" src="../resources/highlight.js"></script>
+<script>
+function initHighlight() {
+var match = RegExp('[?&]search=([^&]*)').exec(window.location.search);
+value = match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+if (value != null) {
+highlight(document.body, value);
+}
+}
+function initSearch() {
+setSearchLimit(-1);
+}
+</script>
+<script type="text/javascript" src="../resources/lightbox.js"></script>
+<title>resource element - DocGenerator</title>
+</head>
+<body onload="initSearch(); initHighlight();">
+
+<header>
+<iframe class="header" src="../header.html" frameBorder="0" scrolling="no"></iframe> 
+</header>
+<div>
+<div class="top">
+<div class="ui-widget">
+
+<input id="tags" placeholder="Search..." class="searchField" />
+</div>
+</div>
+<div class="left" >
+<br/>
+ <a href="../index.html">Home</a> 
+
+<br/>
+ <a href="../categories.html">Categories</a> 
+
+<br/>
+ <a href="../dictionary.html">Dictionary</a> 
+
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/files/">Download</a>
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/">Project Details</a>
+<br/>
+<a href="http://sourceforge.net/p/docjgenerator/blog/">Changes Log</a>
+<br/>
+<a href="article_linksFrom_syntaxresource.html">What Links Here</a>
+<br/>
+<a href="article_howto.html">How To</a>
+<br/>
+<a href="article_syntaxoverview.html">Syntax</a>
+<br/>
+<a href="article_wikiusage.html">Wiki usage</a>
+<br/>
+<a href="article_tutorials.html">Tutorials</a>
+<br/>
+<a href="article_faq.html">FAQ</a>
+<br/>
+<a href="article_license.html">License</a>
+<br/>
+<br/>
+</div>
+<div class="middleForIDX middleWithoutRightMenu">
+<h1>resource element</h1>
+
+<hr/>
+<div class="toc">
+&nbsp;&nbsp;&nbsp; <a href="#overview">1&nbsp; Overview</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#examples">2&nbsp; Examples</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#examples_using_an_id">2.1&nbsp; Examples using an id</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#examples_using_a_href">2.2&nbsp; Examples using a href</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">3&nbsp; See also</a>
+<br/>
+</div>
+<br/>
+<div  class="articleContent justifiedAuto alignedNone" >
+ This article explains the how to use the "resource" element.
+<h2 id="overview">Overview</h2>
+<div class="moreInfo" >
+Main Article: <a href="article_resourceFiles.html">Resource files</a></div>
+<br/>
+ The "resource" tag allows to link to a resource File internally defined in the wiki. Note that the optional "package" attribute allows to reference a resource in  <a href="article_roots.html#using_package_ids">another package</a>.<br/>
+<br/>
+ There are two ways to point to a resource file in an article:<ul>
+<li>Directly pointing to a resource file in a "doc-files" directory which is under the directory in which the article is present. Such as <code><span class="syntaxKeyWord1">&lt;resource</span><span class="syntaxKeyWord2"> href</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"myResource.xml"</span><span class="syntaxKeyWord1">&gt;</span><span>Example</span><span class="syntaxKeyWord1">&lt;/resource&gt;</span></code></li>
+<li>Referencing a resource file (which can be in this case anywhere in the wiki) by its ID. Such as <code><span class="syntaxKeyWord1">&lt;resource</span><span class="syntaxKeyWord2"> id</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"resource1"</span><span class="syntaxKeyWord1">&gt;</span><span>Example</span><span class="syntaxKeyWord1">&lt;/resource&gt;</span></code></li>
+</ul>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+<ul>
+<li>If the  <code>resource</code> element uses a  <code>href</code> and has no text content, the  <code>href</code> will be used for the text</li>
+<li>If the  <code>resource</code> element uses an  <code>id</code> and has no text content, the name of the file associated with the  <a href="article_resourceFiles.html">resource definition</a> will be used</li>
+</ul>
+</div>
+
+<h2 id="examples">Examples</h2>
+
+<h3 id="examples_using_an_id">Examples using an id</h3>
+
+<pre class="margin unlimited" >
+<span>  </span><span class="syntaxKeyWord1">&lt;resource</span><span class="syntaxKeyWord2"> id</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"resource1"</span><span class="syntaxKeyWord1">&gt;</span><span>Example resource</span><span class="syntaxKeyWord1">&lt;/resource&gt;</span>
+</pre>
+ Result:  <a href="resources/resourceExample.xml">Example resource</a>
+<h3 id="examples_using_a_href">Examples using a href</h3>
+
+<pre class="margin unlimited" >
+<span>  </span><span class="syntaxKeyWord1">&lt;resource</span><span class="syntaxKeyWord2"> href</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"resourceExample2.xml"</span><span class="syntaxKeyWord1"> &gt;</span><span>Second example</span><span class="syntaxKeyWord1">&lt;/resource&gt;</span>
+</pre>
+ Result:  <a href="resources/resourceexample2_1.xml">Second example</a>
+<pre class="margin unlimited" >
+<span>  </span><span class="syntaxKeyWord1">&lt;resource</span><span class="syntaxKeyWord2"> href</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"resourceExample2.xml"</span><span class="syntaxKeyWord2"> </span><span class="syntaxKeyWord1">/&gt;</span>
+</pre>
+ Result:  <a href="resources/resourceexample2_2.xml">resourceExample2.xml</a></div>
+
+<h2 id="see_also">See also</h2>
+<ul>
+<li> <a href="article_resourceFiles.html">Resource files</a>: This article is about specifying and using resource files</li>
+<li> <a href="article_syntax.html#resource">syntax</a>: This article explains the XML tags which can be used to specify the articles syntax</li>
+</ul>
+
+<hr/>
+ <a href="../categories.html">Categories</a>:  <a href="../categories/cat_syntax.html">Syntax</a>
+</div>
+</div>
+<div class="bottom">
+<p><i>docJGenerator Copyright (c) 2016-2023 Herve Girod. All rights reserved.</i></p></div>
+</body>
+</html>

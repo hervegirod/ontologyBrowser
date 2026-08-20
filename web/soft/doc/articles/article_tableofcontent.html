@@ -1,0 +1,158 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="stylesheet" type="text/css" href="../resources/stylesheet.css" />
+<link rel="stylesheet" type="text/css" href="../resources/jquery/jquery-ui.css" />
+<script type="text/javascript" src="../resources/jquery/external/jquery/jquery.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery-ui.js"></script>
+<script type="text/javascript" src="../resources/jquery/jquery.tablesorter.js"></script>
+<script type="text/javascript" src="../resources/searchOnTitles.js"></script>
+<script type="text/javascript" src="../resources/articles.js"></script>
+<script type="text/javascript" src="../resources/highlight.js"></script>
+<script>
+function initHighlight() {
+var match = RegExp('[?&]search=([^&]*)').exec(window.location.search);
+value = match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+if (value != null) {
+highlight(document.body, value);
+}
+}
+function initSearch() {
+setSearchLimit(-1);
+}
+</script>
+<script type="text/javascript" src="../resources/lightbox.js"></script>
+<title>Table of content configuration - DocGenerator</title>
+</head>
+<body onload="initSearch(); initHighlight();">
+
+<header>
+<iframe class="header" src="../header.html" frameBorder="0" scrolling="no"></iframe> 
+</header>
+<div>
+<div class="top">
+<div class="ui-widget">
+
+<input id="tags" placeholder="Search..." class="searchField" />
+</div>
+</div>
+<div class="left" >
+<br/>
+ <a href="../index.html">Home</a> 
+
+<br/>
+ <a href="../categories.html">Categories</a> 
+
+<br/>
+ <a href="../dictionary.html">Dictionary</a> 
+
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/files/">Download</a>
+<br/>
+<a href="http://sourceforge.net/projects/docjgenerator/">Project Details</a>
+<br/>
+<a href="http://sourceforge.net/p/docjgenerator/blog/">Changes Log</a>
+<br/>
+<a href="article_linksFrom_tableofcontent.html">What Links Here</a>
+<br/>
+<a href="article_howto.html">How To</a>
+<br/>
+<a href="article_syntaxoverview.html">Syntax</a>
+<br/>
+<a href="article_wikiusage.html">Wiki usage</a>
+<br/>
+<a href="article_tutorials.html">Tutorials</a>
+<br/>
+<a href="article_faq.html">FAQ</a>
+<br/>
+<a href="article_license.html">License</a>
+<br/>
+<br/>
+</div>
+<div class="middleForIDX middleWithoutRightMenu">
+<h1>Table of content configuration</h1>
+
+<hr/>
+<div class="toc">
+&nbsp;&nbsp;&nbsp; <a href="#general_configuration_of_the_table_of_content">1&nbsp; General configuration of the table of content</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#configuring_the_table_of_content_for_one_article">2&nbsp; Configuring the table of content for one article</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">3&nbsp; See also</a>
+<br/>
+</div>
+<br/>
+<div  class="articleContent justifiedAuto alignedNone" >
+It is possible to  <a href="article_configuration.html">configure</a> if and how the table of content is shown in the html output for each  <a href="article_articles.html">article</a>.<br/>
+<br/>
+ By default a table of content is shown for an  <a href="article_regulararticle.html">article</a> in if this article has at least 3  <a href="article_chapters.html">chapters or titles</a> in the article.
+<h2 id="general_configuration_of_the_table_of_content">General configuration of the table of content</h2>
+Several  <a href="article_commandline.html">command-line</a> or  <a href="article_configFile.html">configuration file</a> properties allow to configure the table of content for each article:<ul>
+<li> <a href="article_commandline.html#hastoc">hasTOC</a>: specifies if the table of content must be presented. If set to false, no table of content will be presented on articles, regardless of their number of titles</li>
+<li> <a href="article_commandline.html#tocmaxlevel">tocMaxLevel</a>: specifies the maximum level of the table of content for the articles</li>
+<li> <a href="article_commandline.html#tocthreshold">tocThreshold</a>: specifies the threshold of the number of titles for articles on html. By default an article must have at least 3 titles to have a table of content</li>
+</ul>
+For example:<br/>
+
+<pre class="margin unlimited" >
+<span>      java -jar docGenerator.jar -input=wiki/input -output=wiki/output -hasTOC=false</span>
+</pre>
+  will not present any table of content for any article.<br/>
+<br/>
+
+<pre class="margin unlimited" >
+<span>      java -jar docGenerator.jar -input=wiki/input -output=wiki/output -tocThreshold=5</span>
+</pre>
+  will only show table of content for articles which have at least 5 titles. <br/>
+<br/>
+
+<pre class="margin unlimited" >
+<span>      java -jar docGenerator.jar -input=wiki/input -output=wiki/output -toxMaxLevel=2</span>
+</pre>
+  will only present in the articles table of content titles up to level 2. <br/>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ The  <code>toc</code> attribute for an  <a href="article_articles.html">article</a> overrides the global  <code>hasTOC</code> property. The  <code>tocMaxLevel</code> attribute for an article overrides the global  <code>tocMaxLevel</code> property.</div>
+<br/>
+<br/>
+
+<div class="messageBox messageBoxWarning softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__3_0.png');background-position: 10px;">
+ The  <code>tocMaxLevel</code> property it used for html articles, whereas the  <code>tocLevel</code> property is used for  <a href="article_pdf.html">PDF generation</a>,  or  <a href="article_docx.html">Word generation</a>. The reason why these global attributes are different is because the default value for this option is different in html and in pdf or word.</div>
+
+<h2 id="configuring_the_table_of_content_for_one_article">Configuring the table of content for one article</h2>
+<ul>
+<li>The  <code>toc</code> attribute for an  <a href="article_articles.html">article</a> specifies that this article will not have a table of content regardless of the general  configuration (it can only have the  <code>false</code> value if present)</li>
+<li>The  <code>tocMaxLevel</code> attribute indicates the maximum level of titles to show in the Table of content</li>
+</ul>
+The following example will not show the Table of content at all:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;article</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"an article without a toc"</span><span class="syntaxKeyWord2"> toc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"false"</span><span class="syntaxKeyWord1">&gt;</span>
+<span>   ...</span>
+<span>   </span><span class="syntaxKeyWord1">&lt;/article&gt;</span>
+</pre>
+ The following example will only show the Table of content up to level 1:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;article</span><span class="syntaxKeyWord2"> desc</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"an article with a toc limited at level 1"</span><span class="syntaxKeyWord2"> tocMaxLevel</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"1"</span><span class="syntaxKeyWord1">&gt;</span>
+<span>   ...</span>
+<span>   </span><span class="syntaxKeyWord1">&lt;/article&gt;</span>
+</pre>
+</div>
+
+<h2 id="see_also">See also</h2>
+<ul>
+<li> <a href="article_configuration.html">Configuration</a>: This article explains how to configure the tool</li>
+<li> <a href="article_regulararticle.html">Regular article</a>: Regular articles are the pages composing the wiki, similar to Wikipedia articles</li>
+</ul>
+
+<hr/>
+ <a href="../categories.html">Categories</a>:  <a href="../categories/cat_configuration.html">Configuration</a>
+</div>
+</div>
+<div class="bottom">
+<p><i>docJGenerator Copyright (c) 2016-2023 Herve Girod. All rights reserved.</i></p></div>
+</body>
+</html>

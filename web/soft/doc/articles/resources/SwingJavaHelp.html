@@ -1,0 +1,129 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="../../resources/stylesheet.css" />
+</head>
+<body style="margin-right:20; margin-bottom:20;">
+<pre style="line-height: 0.7em;">
+<span class="syntaxComment" style="font-style: italic;">/*</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">Copyright (c) 2017, 2023 Herve Girod</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">All rights reserved.</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"></span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">Redistribution and use in source and binary forms, with or without</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">modification, are permitted provided that the following conditions are met:</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"></span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">1. Redistributions of source code must retain the above copyright notice, this</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">   list of conditions and the following disclaimer.</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">2. Redistributions in binary form must reproduce the above copyright notice,</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">   this list of conditions and the following disclaimer in the documentation</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">   and/or other materials provided with the distribution.</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"></span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"></span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">The views and conclusions contained in the software and documentation are those</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">of the authors and should not be interpreted as representing official policies,</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">either expressed or implied, of the FreeBSD Project.</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"></span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">Alternatively if you have any questions about this project, you can visit</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;">the project website at the project page on http://sourceforge.net/projects/docjgenerator/</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"> */</span><span></span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">package</span><span> org.docgene.help.examples;</span>
+<span></span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> java.awt.BorderLayout;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> java.awt.Container;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> java.awt.event.ActionEvent;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> java.io.IOException;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> java.net.URL;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.AbstractAction;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.JFrame;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.JMenu;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.JMenuBar;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.JPanel;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.JTextArea;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> javax.swing.border.EmptyBorder;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> org.docgene.help.JavaHelpFactory;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> org.docgene.help.gui.swing.SwingHelpContentViewer;</span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">import</span><span> org.xml.sax.SAXException;</span>
+<span></span>
+<span class="syntaxComment" style="font-style: italic;">/**</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"> *</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"> * @version 1.6.5.6</span><span> 
+</span><span class="syntaxComment" style="font-style: italic;"> */</span><span></span>
+<span class="syntaxKeyWord1" style="font-weight: bold;">public</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">class</span><span> SwingJavaHelp </span><span class="syntaxKeyWord1" style="font-weight: bold;">extends</span><span> JFrame {</span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">private</span><span> JavaHelpFactory factory = </span><span class="syntaxLiteral" style="font-weight: bold;">null</span><span>;</span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">private</span><span> SwingHelpContentViewer viewer = </span><span class="syntaxLiteral" style="font-weight: bold;">null</span><span>;</span>
+<span></span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">public</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">SwingJavaHelp</span><span>() {</span>
+<span>      </span><span class="syntaxLiteral" style="font-weight: bold;">super</span><span>();</span>
+<span>      </span><span class="syntaxLiteral" style="font-weight: bold;">this</span><span>.</span><span class="syntaxDefault" style="font-weight: bold;">setTitle</span><span>(</span><span class="syntaxLiteral" style="">"DocGenerator Help Tutorial"</span><span>);</span>
+<span>      </span><span class="syntaxDefault" style="font-weight: bold;">createFactory</span><span>();</span>
+<span>      </span><span class="syntaxDefault" style="font-weight: bold;">createLayout</span><span>();</span>
+<span>      </span><span class="syntaxLiteral" style="font-weight: bold;">this</span><span>.</span><span class="syntaxDefault" style="font-weight: bold;">setDefaultCloseOperation</span><span>(JFrame.EXIT_ON_CLOSE);</span>
+<span>   }</span>
+<span></span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">private</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">void</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">createFactory</span><span>() {</span>
+<span>      URL url = </span><span class="syntaxLiteral" style="font-weight: bold;">this</span><span>.</span><span class="syntaxDefault" style="font-weight: bold;">getClass</span><span>().</span><span class="syntaxDefault" style="font-weight: bold;">getResource</span><span>(</span><span class="syntaxLiteral" style="">"resources/articlesTutorial.zip"</span><span>);</span>
+<span></span>
+<span>      factory = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">JavaHelpFactory</span><span>(url);</span>
+<span>      </span><span class="syntaxKeyWord1" style="font-weight: bold;">try</span><span> {</span>
+<span>         factory.</span><span class="syntaxDefault" style="font-weight: bold;">create</span><span>();</span>
+<span>      } </span><span class="syntaxKeyWord1" style="font-weight: bold;">catch</span><span> (IOException | SAXException ex) {</span>
+<span>         ex.</span><span class="syntaxDefault" style="font-weight: bold;">printStackTrace</span><span>();</span>
+<span>      }</span>
+<span>   }</span>
+<span></span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">private</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">void</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">createContent</span><span>(Container cont) {</span>
+<span>      JPanel areaPanel = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">JPanel</span><span>();</span>
+<span>      areaPanel.</span><span class="syntaxDefault" style="font-weight: bold;">setLayout</span><span>(</span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">BorderLayout</span><span>());</span>
+<span>      areaPanel.</span><span class="syntaxDefault" style="font-weight: bold;">setBorder</span><span>(</span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">EmptyBorder</span><span>(10, 10, 10, 10));</span>
+<span>      JTextArea area = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">JTextArea</span><span>();</span>
+<span>      area.</span><span class="syntaxDefault" style="font-weight: bold;">setText</span><span>(</span><span class="syntaxLiteral" style="">"my area content"</span><span>);</span>
+<span>      areaPanel.</span><span class="syntaxDefault" style="font-weight: bold;">add</span><span>(area, BorderLayout.CENTER);</span>
+<span>      cont.</span><span class="syntaxDefault" style="font-weight: bold;">add</span><span>(areaPanel, BorderLayout.CENTER);</span>
+<span>   }</span>
+<span></span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">private</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">void</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">createMenu</span><span>() {</span>
+<span>      JMenuBar menuBar = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">JMenuBar</span><span>();</span>
+<span>      </span><span class="syntaxLiteral" style="font-weight: bold;">this</span><span>.</span><span class="syntaxDefault" style="font-weight: bold;">setJMenuBar</span><span>(menuBar);</span>
+<span>      JMenu menu = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">JMenu</span><span>(</span><span class="syntaxLiteral" style="">"Help"</span><span>);</span>
+<span>      menuBar.</span><span class="syntaxDefault" style="font-weight: bold;">add</span><span>(menu);</span>
+<span>      AbstractAction helpAction = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">AbstractAction</span><span>(</span><span class="syntaxLiteral" style="">"Help Content"</span><span>) {</span>
+<span>         @Override</span>
+<span>         </span><span class="syntaxKeyWord1" style="font-weight: bold;">public</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">void</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">actionPerformed</span><span>(ActionEvent e) {</span>
+<span>            viewer.</span><span class="syntaxDefault" style="font-weight: bold;">showHelpDialog</span><span>(menu);</span>
+<span>         }</span>
+<span>      };</span>
+<span>      menu.</span><span class="syntaxDefault" style="font-weight: bold;">add</span><span>(helpAction);</span>
+<span>   }</span>
+<span></span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">private</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">void</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">createLayout</span><span>() {</span>
+<span>      Container cont = </span><span class="syntaxLiteral" style="font-weight: bold;">this</span><span>.</span><span class="syntaxDefault" style="font-weight: bold;">getContentPane</span><span>();</span>
+<span>      cont.</span><span class="syntaxDefault" style="font-weight: bold;">setLayout</span><span>(</span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">BorderLayout</span><span>());</span>
+<span></span>
+<span>      </span><span class="syntaxKeyWord1" style="font-weight: bold;">try</span><span> {</span>
+<span>         viewer = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">SwingHelpContentViewer</span><span>();</span>
+<span>         factory.</span><span class="syntaxDefault" style="font-weight: bold;">install</span><span>(viewer);</span>
+<span>         viewer.</span><span class="syntaxDefault" style="font-weight: bold;">getHelpWindow</span><span>(</span><span class="syntaxLiteral" style="font-weight: bold;">this</span><span>, </span><span class="syntaxLiteral" style="">"Help Content"</span><span>, 600, 700);</span>
+<span>      } </span><span class="syntaxKeyWord1" style="font-weight: bold;">catch</span><span> (IOException ex) {</span>
+<span>         ex.</span><span class="syntaxDefault" style="font-weight: bold;">printStackTrace</span><span>();</span>
+<span>      }</span>
+<span>      </span><span class="syntaxDefault" style="font-weight: bold;">createContent</span><span>(cont);</span>
+<span>      </span><span class="syntaxDefault" style="font-weight: bold;">createMenu</span><span>();</span>
+<span>   }</span>
+<span></span>
+<span>   </span><span class="syntaxKeyWord1" style="font-weight: bold;">public</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">static</span><span> </span><span class="syntaxKeyWord1" style="font-weight: bold;">void</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">main</span><span>(String[] args) {</span>
+<span>      SwingJavaHelp helper = </span><span class="syntaxKeyWord1" style="font-weight: bold;">new</span><span> </span><span class="syntaxDefault" style="font-weight: bold;">SwingJavaHelp</span><span>();</span>
+<span>      helper.</span><span class="syntaxDefault" style="font-weight: bold;">setSize</span><span>(400, 400);</span>
+<span>      helper.</span><span class="syntaxDefault" style="font-weight: bold;">setVisible</span><span>(</span><span class="syntaxLiteral" style="font-weight: bold;">true</span><span>);</span>
+<span>   }</span>
+<span>}</span></pre>
+</body>
+</html>
