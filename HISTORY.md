@@ -1,5 +1,15 @@
 # History
 
+# 0.21
+ - Use MDIFramework 1.4.16.4
+ - Use MDIUtilities 1.3.30
+ - Use jEditor 1.2.42
+ - Use jGraphml 1.2.10
+ - Use docJGenerator 1.6.19.2
+ - Add a history window for SPARQL requests
+ - Improve the SPARQL editor syntax
+ - Don't remove the SPARQL window automatically after showing the results
+
 # 0.20
  - Use docJGenerator 1.6.18
  - Fix the parser only getting the first of multiple annotations with the same name on an element 
