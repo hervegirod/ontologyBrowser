@@ -46,10 +46,6 @@
       <image id="classDependenciesClass2" url="classDependenciesClass2.png" />
       <image id="classDependenciesDiagram" url="classDependenciesDiagram.png" />
    </category>
-   <category desc="sparql">
-      <image id="sparqlquery" url="sparqlquery.png" />
-      <image id="sparqlresult" url="sparqlresult.png" />
-   </category>
    <image id="ontologyoverview" url="ontologyoverview.png" />
    <image id="treecomments" url="treecomments.png" />
    <category desc="protege">

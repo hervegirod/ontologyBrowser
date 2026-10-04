@@ -14,14 +14,14 @@
       PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
       SELECT ?individual
       WHERE {
-      ?individual rdf:type test:Class5 .
+      _  ?individual rdf:type test:Class5 .
       }
    </pre>
    If you check the "Add Prefix in SPARQL Requests" option in the SPARQL settings, you don't need anymore to add the prefix, such as for example:
    <pre syntax="sparql">
       SELECT ?individual
       WHERE {
-      ?individual rdf:type test:Class5 .
+      _  ?individual rdf:type test:Class5 .
       }
    </pre>
 
@@ -34,7 +34,14 @@
       <code>CONSTRUCT</code> or <code>DESCRIBE</code> queries are not handled.
    </messageBox>
    
-   The query window lets you save the query to the disk, or load a query on the disk.
+   <title level="2" title="SPARQL query menu" />
+   The query window has the following menu:
+   <img id="sparqlquerymenu" />
+   <ul>
+      <li>The "File" menu allows to save the query to the disk, or load a query on the disk</li>
+      <li>The "History" menu allows to show the history of queries which were executed. The "Clear" option will clear the history. Double clicking on a query in the
+      history will set the query text on the query text window</li>      
+   </ul>
 
    <title title="query result" />
    If the query executes correctly, we will have the following result window:
