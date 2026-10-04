@@ -38,11 +38,11 @@ import org.girod.ontobrowser.model.OwlClass;
 
 /**
  *
- * @since 0.19
+ * @version 0.21
  */
 class EdgeKey {
-   private ElementKey origin;
-   private ElementKey target;
+   private final ElementKey origin;
+   private final ElementKey target;
 
    EdgeKey(OwlClass originClass, OwlClass targetClass) {
       this.origin = originClass.getKey();
@@ -53,6 +53,14 @@ class EdgeKey {
       this.origin = origin;
       this.target = target;
    }
+   
+   public ElementKey getOrigin() {
+      return origin;
+   }
+   
+   public ElementKey getTarget() {
+      return target;
+   }    
 
    @Override
    public int hashCode() {

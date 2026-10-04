@@ -33,6 +33,7 @@ the project website at the project page on https://github.com/hervegirod/ontolog
 package org.girod.ontobrowser.actions.sparql;
 
 import java.awt.Color;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -68,12 +69,14 @@ import org.mdiutil.io.FileUtilities;
 /**
  * Encapsulate a SPARQL request.
  *
- * @version 0.18
+ * @version 0.21
  */
 public class SparqlActionHelper {
    private static final Pattern TRIM_LEFT = Pattern.compile("(\\s*)(.*)");
    private final GUIApplication appli;
    private final OwlSchema schema;
+   private Window sparqlWindow = null;
+   private JEditor area = null;
    private static final CodeEditorDefaults defaults = new CodeEditorDefaults();
 
    static {
@@ -93,28 +96,50 @@ public class SparqlActionHelper {
 
    public void showDialog() {
       DefaultMDIDialogBuilder builder = new DefaultMDIDialogBuilder("SPARQL Window");
+      builder.setModal(false);
       JMenuBar menubar = new JMenuBar();
       builder.setJMenuBar(menubar);
-      JEditor area = new JEditor(defaults);
+      area = new JEditor(defaults);
       area.setTokenMarker(new SPARQLTokenMarker());
-      JMenu menu = new JMenu("File");
-      menubar.add(menu);
+
+      // file menu
+      JMenu filemenu = new JMenu("File");
+      menubar.add(filemenu);
       AbstractAction openAction = new AbstractAction("Open SPARQL") {
          @Override
          public void actionPerformed(ActionEvent e) {
             openSPARQL(area);
          }
       };
-      menu.add(new JMenuItem(openAction));
+      filemenu.add(new JMenuItem(openAction));
       AbstractAction saveAction = new AbstractAction("Save SPARQL") {
          @Override
          public void actionPerformed(ActionEvent e) {
             saveSPARQL(area.getText());
          }
       };
-      menu.add(new JMenuItem(saveAction));
+      filemenu.add(new JMenuItem(saveAction));
+
+      // history menu
+      JMenu historyMenu = new JMenu("History");
+      menubar.add(historyMenu);
+      AbstractAction openHistory = new AbstractAction("Open History") {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            openHistory();
+         }
+      };
+      historyMenu.add(new JMenuItem(openHistory));
+      AbstractAction clearHistory = new AbstractAction("Clear History") {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            clearHistory();
+         }
+      };
+      historyMenu.add(new JMenuItem(clearHistory));
 
       builder.setResizable(true);
+      builder.setDisposeOnApply(false);
       builder.addVerticalDialogPart(area);
       builder.setDialogType(MDIDialogBuilder.YES_CANCEL_DIALOG);
       builder.setYesLabel("Apply");
@@ -125,6 +150,26 @@ public class SparqlActionHelper {
          }
       });
       appli.showDialog(builder, MDIDialogType.UNIQUE_INSTANCE);
+      sparqlWindow = builder.getDialogWindow();
+   }
+
+   private void clearHistory() {
+      SparqlHistory.getInstance().clear();
+   }
+
+   private void openHistory() {
+      SPARQLHistoryWindow historyWindow = new SPARQLHistoryWindow();
+      historyWindow.setLocationRelativeTo(sparqlWindow);
+      historyWindow.setVisible(true);
+      historyWindow.addHistoryWindowListener(new SPARQLHistoryWindowListener() {
+         @Override
+         public void selectQuery(String sparql) {
+            if (area != null) {
+               area.setText(sparql);
+            }
+            historyWindow.setVisible(false);
+         }
+      });
    }
 
    private void openSPARQL(JEditor area) {

@@ -66,7 +66,7 @@ import org.mdiutil.io.FileUtilities;
 /**
  * A Sparql action, which executes a SPARQL query.
  *
- * @version 0.19
+ * @version 0.21
  */
 public class ExecuteSPARQLAction extends AbstractMDIAction {
    private final OwlSchema schema;
@@ -123,16 +123,20 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
             } else {
                resultAsString = "Undefined Query type";
             }
+            SparqlHistory.getInstance().addQuery(sparql, true);
          }
          time = System.currentTimeMillis() - initTime;
       } catch (QueryParseException e) {
          SPARQLErrorWindow error = new SPARQLErrorWindow(sparql, offset, e);
          error.setVisible(true);
          this.exception = e;
+         SparqlHistory.getInstance().addQuery(sparql, false);
+         
       } catch (Exception e) {
          SwingErrorLogger logger = new SwingErrorLogger();
          logger.showRuntimeException(e);
          this.exception = e;
+         SparqlHistory.getInstance().addQuery(sparql, false);
       }
    }
 

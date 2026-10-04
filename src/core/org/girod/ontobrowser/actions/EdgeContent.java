@@ -33,17 +33,16 @@ the project website at the project page on https://github.com/hervegirod/ontolog
 package org.girod.ontobrowser.actions;
 
 import org.girod.jgraphml.model.GraphMLEdge;
-import org.girod.jgraphml.model.GraphMLNode;
 import org.girod.jgraphml.model.IGraphMLNode;
 
 /**
  *
- * @since 0.19
+ * @version 0.21
  */
 class EdgeContent {
-   private GraphMLEdge edge;
-   private IGraphMLNode originNode;
-   private IGraphMLNode targetNode;
+   private final GraphMLEdge edge;
+   private final IGraphMLNode originNode;
+   private final IGraphMLNode targetNode;
    private int cardinality = 0;
 
    EdgeContent(GraphMLEdge edge, IGraphMLNode originNode, IGraphMLNode targetNode) {
@@ -51,6 +50,14 @@ class EdgeContent {
       this.originNode = originNode;
       this.targetNode = targetNode;
    }
+   
+   public IGraphMLNode getOriginNode() {
+      return originNode;
+   }
+   
+   public IGraphMLNode getTargetNode() {
+      return targetNode;
+   }   
    
    public GraphMLEdge getEdge() {
       return edge;
