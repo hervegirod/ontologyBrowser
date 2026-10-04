@@ -87,11 +87,13 @@ setSearchLimit(-1);
 <br/>
 &nbsp;&nbsp;&nbsp; <a href="#usage_of_altpath">6&nbsp; Usage of altPath</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#examples">7&nbsp; Examples</a>
+&nbsp;&nbsp;&nbsp; <a href="#usage_of_inherit">7&nbsp; Usage of inherit</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#notes">8&nbsp; Notes</a>
+&nbsp;&nbsp;&nbsp; <a href="#examples">8&nbsp; Examples</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#see_also">9&nbsp; See also</a>
+&nbsp;&nbsp;&nbsp; <a href="#notes">9&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">10&nbsp; See also</a>
 <br/>
 </div>
 <br/>
@@ -103,6 +105,7 @@ setSearchLimit(-1);
 <div class="tooltiptext">
 See  <a href="#internal_classes">internal classes</a> for more information</div></span>
 </li>
+<li>"inherit": the optional class which will be used to access the API. See  <a href="#usage_of_inherit">Usage of inherit</a> for more information</li>
 <li>"altPath": the optional alternate text to present for the path to the class. See  <a href="#usage_of_altpath">Usage of altPath</a> for more information</li>
 <li>"internalClass": the name of the internal class, if the path points to an internal Class<span class="tooltip"><a href="#_note_1" class="noteLink"><sup id="_note_1_2_">[1]</sup></a>
 <div class="tooltiptext">
@@ -218,6 +221,16 @@ The  <code>member</code> attribute defines a field or method of the specified cl
 
 <pre class="margin unlimited" >
 <span>   </span><span class="syntaxKeyWord1">&lt;javadoc</span><span class="syntaxKeyWord2"> path</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.AbstractButton"</span><span class="syntaxKeyWord2"> altPath</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"JButton"</span><span class="syntaxKeyWord2"> member</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"setLabel(String)"</span><span class="syntaxKeyWord1">/&gt;</span>
+</pre>
+ With the following result:<br/>
+<a href="https://docs.oracle.com/javase/8/docs/api//javax/swing/AbstractButton.html#setLabel-java.lang.String-" class="apiLink" title="JButton.setLabel(java.lang.String)">JButton.setLabel(String)</a>
+<h2 id="usage_of_inherit">Usage of inherit</h2>
+ The "inherit" attribute is an optional path for a parent class or interface of the class, which will be used to access the member.  This is an alternative to using the "altPath" attribute.<br/>
+<br/>
+ For example you can declare:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;javadoc</span><span class="syntaxKeyWord2"> inherit</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.AbstractButton"</span><span class="syntaxKeyWord2"> path</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.JButton"</span><span class="syntaxKeyWord2"> member</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"setLabel(String)"</span><span class="syntaxKeyWord1">/&gt;</span>
 </pre>
  With the following result:<br/>
 <a href="https://docs.oracle.com/javase/8/docs/api//javax/swing/AbstractButton.html#setLabel-java.lang.String-" class="apiLink" title="JButton.setLabel(java.lang.String)">JButton.setLabel(String)</a>

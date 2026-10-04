@@ -405,7 +405,7 @@ Main Article: <a href="article_css.html#adding_custom_styles_for_elements">Custo
  If you use a  <a href="article_css.html">Custom StyleSheet</a> with the following rule, this title will appear in red:<br/>
 
 <pre class="margin unlimited" >
-<span class="syntaxKeyWord2">   h2</span><span>.red {</span>
+<span class="syntaxKeyWord2">   h2.red</span><span> {</span>
 <span class="syntaxKeyWord1">   color</span><span>: red;</span>
 <span>   }</span>
 </pre>
@@ -1118,6 +1118,7 @@ Main Article: <a href="article_syntaxlangapi.html">Programmming language API</a>
 <li>"api": the API, will point to the ".NET Core 3.1" API if not present (and the location is not specified), else it will refer to the .NET API defined in the  <a href="article_configFile.html">configuration file</a>. See also  <a href="#location_of_the_.net_api">location of the .NET API</a></li>
 <li>"location": the direct location of the API (alternative to the "api" attribute)</li>
 <li>"path": the path to the class, with package names separated by "." (dot) characters</li>
+<li>"inherit": the optional class which will be used to access the API. See  <a href="article_syntaxlangapi.html#usage_of_inherit">Usage of inherit</a> for more information</li>
 <li>"altPath": the optional alternate text to present for the path to the class<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_2_">[5]</sup></a>
 <div class="tooltiptext">
 The "altPath" attribute is an optional alternate text to present for the path to the class.  It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present  the API on the class you choose and avoid any error emitted because the link is not found in the API</div></span>
@@ -1160,7 +1161,8 @@ Main Article: <a href="article_syntaxlangapi.html">Programmming language API</a>
 <li>"api": the API, will point to the QT-5 API, if not present (and the location is not specified), else it will refer to the Qt API defined in the  <a href="article_configFile.html">configuration file</a>. See also  <a href="#location_of_the_qt_api">location of the Qt API</a></li>
 <li>"location": the direct location of the API (alternative to the "api" attribute)</li>
 <li>"path": the path to the class</li>
-<li>"altPath": the optional alternate text to present for the path to the class<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_3_">[5]</sup></a>
+<li>"inherit": the optional class which will be used to access the API</li>
+<li>"altPath": the optional alternate text to present for the path to the API element<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_3_">[5]</sup></a>
 <div class="tooltiptext">
 The "altPath" attribute is an optional alternate text to present for the path to the class.  It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present  the API on the class you choose and avoid any error emitted because the link is not found in the API</div></span>
 </li>
@@ -1215,6 +1217,11 @@ Main Article: <a href="article_syntaxlangapi.html">Programmming language API</a>
 <li>"api": the API, will point to the Python 3 API, if not present (and the location is not specified), else it will refer to the Python API defined in the  <a href="article_configFile.html">configuration file</a>. See also  <a href="#location_of_the_python_api">location of the Python API</a></li>
 <li>"location": the direct location of the API (alternative to the "api" attribute)</li>
 <li>"path" or "module" : the path to the module</li>
+<li>"inherit": the optional class which will be used to access the API</li>
+<li>"altPath": the optional alternate text to present for the path to the API element<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_4_">[5]</sup></a>
+<div class="tooltiptext">
+The "altPath" attribute is an optional alternate text to present for the path to the class.  It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present  the API on the class you choose and avoid any error emitted because the link is not found in the API</div></span>
+</li>
 <li>"class" : the class (optional)</li>
 <li>"member": the method of the specified class or the module (optional)</li>
 <li>"type": the type of the link:<ul>
@@ -1263,7 +1270,8 @@ Main Article: <a href="article_syntaxlangapi.html">Programmming language API</a>
 <li>"api": must be present and refer to the Doxygen API defined in the  <a href="article_configFile.html">configuration file</a></li>
 <li>"location": the direct location of the API (alternative to the "api" attribute)</li>
 <li>"path" : the path to the API element</li>
-<li>"altPath": the optional alternate text to present for the path to the API element<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_4_">[5]</sup></a>
+<li>"inherit": the optional class which will be used to access the API</li>
+<li>"altPath": the optional alternate text to present for the path to the API element<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_5_">[5]</sup></a>
 <div class="tooltiptext">
 The "altPath" attribute is an optional alternate text to present for the path to the class.  It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present  the API on the class you choose and avoid any error emitted because the link is not found in the API</div></span>
 </li>
@@ -2258,7 +2266,7 @@ Main Article: <a href="article_syntaxEndElements.html">End elements</a></div>
 <li id="_note_2"> <a href="#_note_2_1_" class="noteRefLink">^</a> It is not allowed to have both the "boxed" and "border" attributes on the "pre" element</li>
 <li id="_note_3"> <a href="#_note_3_1_" class="noteRefLink">^</a> see  <a href="article_docfiles.html">doc-files</a></li>
 <li id="_note_4"><span class="noteRefLink">^</span> <a href="#_note_4_1_" class="noteRefLink">[1]</a> <a href="#_note_4_2_" class="noteRefLink">[2]</a> <a href="#_note_4_3_" class="noteRefLink">[3]</a> <a href="#_note_4_4_" class="noteRefLink">[4]</a> <a href="#_note_4_5_" class="noteRefLink">[5]</a> <a href="#_note_4_6_" class="noteRefLink">[6]</a> <a href="#_note_4_7_" class="noteRefLink">[7]</a> <a href="#_note_4_8_" class="noteRefLink">[8]</a> <a href="#_note_4_9_" class="noteRefLink">[9]</a> <a href="#_note_4_10_" class="noteRefLink">[10]</a> <a href="#_note_4_11_" class="noteRefLink">[11]</a> See  <a href="article_checklinks.html#not_checking_links_for_one_element">checking external links</a></li>
-<li id="_note_5"><span class="noteRefLink">^</span> <a href="#_note_5_1_" class="noteRefLink">[1]</a> <a href="#_note_5_2_" class="noteRefLink">[2]</a> <a href="#_note_5_3_" class="noteRefLink">[3]</a> <a href="#_note_5_4_" class="noteRefLink">[4]</a> The "altPath" attribute is an optional alternate text to present for the path to the class.  It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present  the API on the class you choose and avoid any error emitted because the link is not found in the API</li>
+<li id="_note_5"><span class="noteRefLink">^</span> <a href="#_note_5_1_" class="noteRefLink">[1]</a> <a href="#_note_5_2_" class="noteRefLink">[2]</a> <a href="#_note_5_3_" class="noteRefLink">[3]</a> <a href="#_note_5_4_" class="noteRefLink">[4]</a> <a href="#_note_5_5_" class="noteRefLink">[5]</a> The "altPath" attribute is an optional alternate text to present for the path to the class.  It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present  the API on the class you choose and avoid any error emitted because the link is not found in the API</li>
 <li id="_note_6"> <a href="#_note_6_1_" class="noteRefLink">^</a> For packages, the package complete path will always be presented regardless of the value of this attribute</li>
 <li id="_note_7"> <a href="#_note_7_1_" class="noteRefLink">^</a> See <a href="https://pdoc3.github.io/pdoc/doc/pdoc/" title="https://pdoc3.github.io/pdoc/doc/pdoc/">pdoc3.github.io</a> for more information of the pdoc API</li>
 <li id="_note_8"> <a href="#_note_8_1_" class="noteRefLink">^</a> A Lightbox effect is a JavaScript mechanism that displays images and videos by filling the screen, and dimming out the rest of the web page, when the image is clicked on</li>

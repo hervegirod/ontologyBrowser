@@ -496,6 +496,7 @@
             <xs:attribute name="id" type="xs:string" />
             <xs:attribute name="desc" type="xs:string" use="required" />
             <xs:attribute name="keepCase" type="xs:boolean" />
+            <xs:attribute name="italic" type="xs:boolean" />
             <xs:attribute name="searchCategory" type="xs:string" />
             <xs:attribute name="searchName" type="xs:string" />
             <xs:attribute name="notesTwoColumns" type="notesTwoColumnsType" />
@@ -660,6 +661,7 @@
       <xs:attribute name="id" type="xs:string" />
       <xs:attribute name="desc" type="xs:string" use="required" />
       <xs:attribute name="keepCase" type="xs:boolean" />
+      <xs:attribute name="italic" type="xs:boolean" />
       <xs:attribute name="redirectTo" type="xs:string" />
    </xs:complexType>
    <xs:complexType name="disambArticleType">
@@ -670,6 +672,7 @@
       <xs:attribute name="date" type="xs:string" />
       <xs:attribute name="desc" type="xs:string" use="required" />
       <xs:attribute name="keepCase" type="xs:boolean" />
+      <xs:attribute name="italic" type="xs:boolean" />
    </xs:complexType>
    <xs:complexType name="parElementType" mixed="true">
       <xs:complexContent>
@@ -1199,6 +1202,7 @@
       <xs:attribute name="path" type="xs:string" use="required"/>
       <xs:attribute name="altPath" type="xs:string"/>
       <xs:attribute name="checkLink" type="forceFalse"/>
+      <xs:attribute name="inherit" type="xs:string"/>
    </xs:complexType>
    <xs:complexType name="setAPIURL">
       <xs:attribute name="url" type="xs:anyURI" use="required"/>
@@ -1225,6 +1229,8 @@
       <xs:attribute name="full" type="apiFullPath" default="false"/>
       <xs:attribute name="module" type="xs:string"/>
       <xs:attribute name="class" type="xs:string"/>
+      <xs:attribute name="altPath" type="xs:string"/>
+      <xs:attribute name="inherit" type="xs:string"/>      
       <xs:attribute name="member" type="xs:string"/>
       <xs:attribute name="checkLink" type="forceFalse"/>
    </xs:complexType>
@@ -1567,6 +1573,7 @@
    <xs:complexType name="altTitle">
       <xs:attribute name="desc" type="xs:string" use="required" />
       <xs:attribute name="keepCase" type="xs:boolean" />
+      <xs:attribute name="italic" type="xs:boolean" />
       <xs:attribute name="dictionnary" type="xs:boolean" />
       <xs:attribute name="dictionary" type="xs:boolean" />
    </xs:complexType>

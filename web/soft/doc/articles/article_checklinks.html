@@ -89,16 +89,26 @@ setSearchLimit(-1);
 <br/>
 &nbsp;&nbsp;&nbsp; <a href="#not_checking_links_for_one_element">7&nbsp; Not checking links for one element</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#notes">8&nbsp; Notes</a>
+&nbsp;&nbsp;&nbsp; <a href="#forcing_all_the_links_to_fail">8&nbsp; Forcing all the links to fail</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#see_also">9&nbsp; See also</a>
+&nbsp;&nbsp;&nbsp; <a href="#notes">9&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">10&nbsp; See also</a>
 <br/>
 </div>
 <br/>
 <div  class="articleContent justifiedAuto alignedNone" >
- This article presents how the checking of external links is performed.
+This article presents how the checking of external links is performed. This is configured by the  <code>checkLinks</code> and  <code>checkHTTPLinks</code> properties:<ul>
+<li>The  <code>checkLinks</code> property specifies if links (local or HTTP links) validity are checked</li>
+<li>The  <code>checkHTTPLinks</code> property specifies if HTTP links validity are checked. Note that if <code>checkLinks</code> is false, the  <code>checkHTTPLinks</code> property will behave as it is if it false too</li>
+</ul>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ The default values of these properties is false.</div>
+
 <h2 id="overview">Overview</h2>
-The  <a href="article_configFile.html#checklinks">checkLinks</a> property specifies that the presence of external links must be checked:<ul>
+The  <a href="article_configFile.html#checklinks">checkLinks</a> property specifies that the presence of <span style="font-weight: bold;">all</span> external links must be checked:<ul>
 <li>For the  <a href="article_syntax.html#a">a</a> tag</li>
 <li>For the  <a href="article_syntax.html#cite">cite</a> tag</li>
 <li>For the  <a href="article_syntax.html#javadoc">javadoc</a> tag</li>
@@ -162,6 +172,13 @@ If the "checkHTTPLinks" property is not set to true, but the associated  <a href
 
 <div class="messageBox messageBoxWarning softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__3_0.png');background-position: 10px;">
  Note that  <code>false</code> is the only valid value for this attribute. You can't check the validity of a particular link if the "checkHTTPLinks" property is set to false by setting the value  <code>true</code> for this attribute for one element.</div>
+
+<h2 id="forcing_all_the_links_to_fail">Forcing all the links to fail</h2>
+ The "forceHTTPLinksInvalid" property can be set set to true if you want all the HTTP links check to fail. This property is not useful if "checkHTTPLinks" is set to false.<br/>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ This property can not be set directly on the  <a href="article_gui.html">GUI interface</a>. However, it is still possible to set it by using the  <a href="article_guigenerationoptions.html#additional_configuration">Additional Configuration</a> property on the GUI.</div>
 </div>
 
 <h2 id="notes">Notes</h2>
@@ -174,6 +191,8 @@ If the "checkHTTPLinks" property is not set to true, but the associated  <a href
 
 <h2 id="see_also">See also</h2>
 <ul>
+<li> <a href="article_commandline.html#checkhttplinks">command-line</a>: This article is about how to execute the application by the command-line without showing the UI</li>
+<li> <a href="article_configFile.html#checkhttplinks">configuration file</a>: It is possible to define an optional property / value configuration file when starting the application (using the graphical UI or the command line)</li>
 <li> <a href="article_externallinks.html">Access to external links</a>: Configure how to access external links</li>
 </ul>
 

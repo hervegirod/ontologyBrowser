@@ -74,6 +74,21 @@ setSearchLimit(-1);
 <h1>Programmming language API</h1>
 
 <hr/>
+<div class="toc">
+&nbsp;&nbsp;&nbsp; <a href="#general_attributes">1&nbsp; General attributes</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#usage_of_altpath">1.1&nbsp; Usage of altPath</a>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#usage_of_inherit">1.2&nbsp; Usage of inherit</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#examples">2&nbsp; Examples</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#notes">3&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">4&nbsp; See also</a>
+<br/>
+</div>
+<br/>
 <div  class="articleContent justifiedAuto alignedNone" >
  Several elements allows to show a link to different a programming language API:<ul>
 <li>The  <a href="article_syntaxjavadoc.html">javadoc</a> element show a link to a Java class documentation</li>
@@ -83,6 +98,53 @@ setSearchLimit(-1);
 <li>The  <a href="article_syntax.html#doxygen">doxygen</a> element show a link to a doxygen class documentation</li>
 </ul>
 
+<h2 id="general_attributes">General attributes</h2>
+ The following attributes are supported for all programmming language APIs:<ul>
+<li>"api": the API. It will point to the default API for the language, if not present (and the location is not specified), else it will refer to the API for the language defined in the  <a href="article_configFile.html">configuration file</a></li>
+<li>"location": the direct location of the API (alternative to the "api" attribute)</li>
+<li>"path" : the path to the class</li>
+<li>"inherit": the optional class which will be used to access the API<span class="tooltip"><a href="#_note_1" class="noteLink"><sup id="_note_1_1_">[1]</sup></a>
+<div class="tooltiptext">
+See  <a href="#usage_of_inherit">Usage of inherit</a> for more information</div></span>
+</li>
+<li>"altPath": the optional alternate text to present for the path to the API element<span class="tooltip"><a href="#_note_2" class="noteLink"><sup id="_note_2_1_">[2]</sup></a>
+<div class="tooltiptext">
+See  <a href="#usage_of_altpath">Usage of altPath</a> for more information</div></span>
+</li>
+<li>"member": the method of the specified class (optional)</li>
+<li>"checkLink":  <code>false</code> to not check the validity of the link even if the configuration property specifies that links should be checked<span class="tooltip"><a href="#_note_3" class="noteLink"><sup id="_note_3_1_">[3]</sup></a>
+<div class="tooltiptext">
+See  <a href="article_checklinks.html#not_checking_links_for_one_element">checking external links</a></div></span>
+</li>
+</ul>
+
+<h3 id="usage_of_altpath">Usage of altPath</h3>
+ The "altPath" attribute is an optional alternate text to present for the path to the class. It can be useful if the member is defined for a parent class but you want to show the API for a subclass. It will allow you to present the API on the class you choose and avoid any error emitted because  the link is not found in the API.<br/>
+<br/>
+ For example, if you have the following declaration:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;javadoc</span><span class="syntaxKeyWord2"> path</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.JButton"</span><span class="syntaxKeyWord2"> member</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"setLabel(String)"</span><span class="syntaxKeyWord1">/&gt;</span>
+</pre>
+ You would have an error, because the <code><span class="syntaxDefault">setLabel</span><span>(String)</span></code> method is defined in the  <code>AbstractButton</code> class, and not on its  <code>JButton</code> subclass.<br/>
+<br/>
+ But you can declare:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;javadoc</span><span class="syntaxKeyWord2"> path</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.AbstractButton"</span><span class="syntaxKeyWord2"> altPath</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"JButton"</span><span class="syntaxKeyWord2"> member</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"setLabel(String)"</span><span class="syntaxKeyWord1">/&gt;</span>
+</pre>
+ With the following result:<br/>
+<a href="https://docs.oracle.com/javase/8/docs/api//javax/swing/AbstractButton.html#setLabel-java.lang.String-" class="apiLink" title="JButton.setLabel(java.lang.String)">JButton.setLabel(String)</a>
+<h3 id="usage_of_inherit">Usage of inherit</h3>
+ The "inherit" attribute is an optional path for a parent class or interface of the class, which will be used to access the member.  This is an alternative to using the "altPath" attribute.<br/>
+<br/>
+ For example you can declare:<br/>
+
+<pre class="margin unlimited" >
+<span>   </span><span class="syntaxKeyWord1">&lt;javadoc</span><span class="syntaxKeyWord2"> inherit</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.AbstractButton"</span><span class="syntaxKeyWord2"> path</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"javax.swing.JButton"</span><span class="syntaxKeyWord2"> member</span><span class="syntaxDefault">=</span><span class="syntaxLiteral">"setLabel(String)"</span><span class="syntaxKeyWord1">/&gt;</span>
+</pre>
+ With the following result:<br/>
+<a href="https://docs.oracle.com/javase/8/docs/api//javax/swing/AbstractButton.html#setLabel-java.lang.String-" class="apiLink" title="JButton.setLabel(java.lang.String)">JButton.setLabel(String)</a>
 <h2 id="examples">Examples</h2>
 
 <pre class="margin unlimited" >
@@ -101,6 +163,15 @@ setSearchLimit(-1);
  This is a link to <a href="http://doc.qt.io/qt-5.12//QAbstractAxis.html" class="apiLink" title="QAbstractAxis">QAbstractAxis</a><br/>
 <br/>
  This is a link to <a href="https://docs.python.org/3/library/array" class="apiLink" title="array">array</a></div>
+
+<h2 id="notes">Notes</h2>
+<div class="note">
+<ol>
+<li id="_note_1"> <a href="#_note_1_1_" class="noteRefLink">^</a> See  <a href="#usage_of_inherit">Usage of inherit</a> for more information</li>
+<li id="_note_2"> <a href="#_note_2_1_" class="noteRefLink">^</a> See  <a href="#usage_of_altpath">Usage of altPath</a> for more information</li>
+<li id="_note_3"> <a href="#_note_3_1_" class="noteRefLink">^</a> See  <a href="article_checklinks.html#not_checking_links_for_one_element">checking external links</a></li>
+</ol>
+</div>
 
 <h2 id="see_also">See also</h2>
 <ul>

@@ -75,43 +75,55 @@ setSearchLimit(-1);
 
 <hr/>
 <div class="toc">
-&nbsp;&nbsp;&nbsp; <a href="#checklinks">1&nbsp; checkLinks</a>
+&nbsp;&nbsp;&nbsp; <a href="#checkhttplinks">1&nbsp; checkHTTPLinks</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#urlexceptions">2&nbsp; urlExceptions</a>
+&nbsp;&nbsp;&nbsp; <a href="#checklinks">2&nbsp; checkLinks</a>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#urlexceptions_grammar">2.1&nbsp; UrlExceptions grammar</a>
+&nbsp;&nbsp;&nbsp; <a href="#urlexceptions">3&nbsp; urlExceptions</a>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#urlexceptions_xml_file_example">2.2&nbsp; UrlExceptions XML file example</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#urlexceptions_grammar">3.1&nbsp; UrlExceptions grammar</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#timeouts">3&nbsp; timeouts</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#urlexceptions_xml_file_example">3.2&nbsp; UrlExceptions XML file example</a>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#timeouts_grammar">3.1&nbsp; Timeouts grammar</a>
+&nbsp;&nbsp;&nbsp; <a href="#timeouts">4&nbsp; timeouts</a>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#timeouts_xml_file_example">3.2&nbsp; Timeouts XML file example</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#timeouts_grammar">4.1&nbsp; Timeouts grammar</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#useragent">4&nbsp; userAgent</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#timeouts_xml_file_example">4.2&nbsp; Timeouts XML file example</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#proxy">5&nbsp; Proxy</a>
+&nbsp;&nbsp;&nbsp; <a href="#useragent">5&nbsp; userAgent</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#notes">6&nbsp; Notes</a>
+&nbsp;&nbsp;&nbsp; <a href="#proxy">6&nbsp; Proxy</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#see_also">7&nbsp; See also</a>
+&nbsp;&nbsp;&nbsp; <a href="#notes">7&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">8&nbsp; See also</a>
 <br/>
 </div>
 <br/>
 <div  class="articleContent justifiedAuto alignedNone" >
  The following properties can be used to configure the way external links are accessed during the generation:<ul>
-<li>"checkLinks": to specify that the presence of external links must be checked</li>
-<li>"urlExceptions": specifies the XML files for which URLs won't be checked</li>
-<li>"timeouts": specifies the XML file setting specific timeouts for URLs</li>
-<li>"userAgent": specifies the user agent used when accessing external links</li>
-<li>"proxy.host": specifies the host for a proxy when accessing external links</li>
-<li>"proxy.port": specifies the port for a proxy when accessing external links</li>
-<li>"proxy.authentication": specifies that the proxy must be authenticated (default is false)</li>
+<li> <code>checkLinks</code>: to specify that the presence of all external links must be checked (default is true)</li>
+<li> <code>checkHTTPLinks</code>: to specify that the presence of HTTP external links must be checked (default is true. Note that if  <code>checkLinks</code> is false,  <code>checkHTTPLinks</code> will be set to false regaldless on how the user has set its value</li>
+<li> <code>forceHTTPLinksInvalid</code>: set to true if you want all the HTTP links check to fail (default is false). Note that if  <code>checkHTTPLinks</code> is false, then this property will not be used</li>
+<li> <code>checkHTTPLinksThreaded</code> specifies if HTTP links must be checked in a Thread pool (true by default)</li>
+<li> <code>checkHTTPLinksTimeOut</code> set the timeout of the Thread pool used for checking URL links with the "http" protocol, if the check is performed in background Threads</li>
+<li> <code>checkHTTPLinksPool</code> set the number of Threads in the Thread pool used for checking URL links with the "http" protocol, if the check is performed in background Threads</li>
+<li>"forkParser": specifies if the parsing will be performed in background threads. See also  <a href="article_performance.html#forkparser_parameter">forkParser parameter</a> for more information</li>
+<li> <code>defaultHTTPTimeout</code> set the timeout for checking the availability of an http link (300 ms by default)</li>
+<li> <code>urlExceptions</code>: specifies the XML files for which URLs won't be checked</li>
+<li> <code>timeouts</code>: specifies the XML file setting specific timeouts for URLs</li>
+<li> <code>userAgent</code>: specifies the user agent used when accessing external links</li>
+<li> <code>proxy.host</code>: specifies the host for a proxy when accessing external links</li>
+<li> <code>proxy.port</code>: specifies the port for a proxy when accessing external links</li>
+<li> <code>proxy.authentication</code>: specifies that the proxy must be authenticated (default is false)</li>
 </ul>
 
-<h2 id="checklinks">checkLinks</h2>
-The "checkLinks" property specifies that the presence of external links must be checked<span class="tooltip"><a href="#_note_1" class="noteLink"><sup id="_note_1_1_">[1]</sup></a>
+<h2 id="checkhttplinks">checkHTTPLinks</h2>
+<div class="moreInfo" >
+Main Article: <a href="article_checklinks.html">Checking external links</a></div>
+<br/>
+ The "checkHTTPLinks" property specifies that the presence of HTTP external links must be checked<span class="tooltip"><a href="#_note_1" class="noteLink"><sup id="_note_1_1_">[1]</sup></a>
 <div class="tooltiptext">
 for html pages, the presence of anchors if the "#" tag is found in the link construction is also checked</div></span>
 :<ul>
@@ -123,7 +135,14 @@ for html pages, the presence of anchors if the "#" tag is found in the link cons
 <li>For the  <a href="article_syntax.html#wikipedia">wikipedia</a> tag</li>
 <li>For the  <a href="article_syntax.html#mediawiki">mediawiki</a> tag</li>
 </ul>
-See also  <a href="article_checklinks.html">checking external links</a>.
+
+<h2 id="checklinks">checkLinks</h2>
+ The "checkLinks" property specifies that the presence of all external links must be checked, regardless of the fact that they are linking to an HTTP resource or on the local network.<br/>
+<br/>
+
+<div class="messageBox messageBoxInfo softShadow" style="background-repeat:no-repeat; background-image: url('../images/__messageBoxImg__1_0.png');background-position: 10px;">
+ Interwiki links are not the target of this property. Invalid Interwiki links (for example with the "ref" element) will still emit an error even if "checkLinks" is set to false.</div>
+
 <h2 id="urlexceptions">urlExceptions</h2>
  The "urlExceptions" property specifies the XML file which will define URLs won't be checked (useful only if the "checkLinks" property is set to true).
 <h3 id="urlexceptions_grammar">UrlExceptions grammar</h3>

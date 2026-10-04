@@ -105,9 +105,11 @@ setSearchLimit(-1);
 <br/>
 &nbsp;&nbsp;&nbsp; <a href="#updates_tab">9&nbsp; Updates tab</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#notes">10&nbsp; Notes</a>
+&nbsp;&nbsp;&nbsp; <a href="#additional_configuration_property">10&nbsp; Additional Configuration property</a>
 <br/>
-&nbsp;&nbsp;&nbsp; <a href="#see_also">11&nbsp; See also</a>
+&nbsp;&nbsp;&nbsp; <a href="#notes">11&nbsp; Notes</a>
+<br/>
+&nbsp;&nbsp;&nbsp; <a href="#see_also">12&nbsp; See also</a>
 <br/>
 </div>
 <br/>
@@ -144,7 +146,7 @@ The "Apply" button will only be enabled if both these properties are specified</
 <li>"Custom CSS StyleSheet" : a  <a href="article_css.html">custom additional CSS StyleSheet</a> that will be added to each article. See  <a href="article_commandline.html#css">css</a></li>
 <li>"Additional API docs" : an optional file specifying the the custom internal API documentation.. See  <a href="article_commandline.html#apidocs">apidocs</a></li>
 <li>"Property / Values File" : an additional properties / values file. See  <a href="article_properties.html#user-defined_properties">user-defined properties</a></li>
-<li>"Additional Configuration" : the path to a  <a href="article_configFile.html">configuration file</a></li>
+<li><a class="highlightAnchor" id="additional_configuration">"Additional Configuration"</a>: the path to a  <a href="article_configFile.html">configuration file</a>. See also  <a href="#additional_configuration_property">Additional Configuration property</a> for more information</li>
 </ul>
 
 <h2 id="general_options_tab">General options tab</h2>
@@ -361,6 +363,25 @@ Main Article: <a href="article_incremental.html">Incremental generation</a></div
 <li>"Incremental Generation": check if the generator is in incremental generation mode (it will only parse and generate updated content)</li>
 <li>"Specify Update File" and "Custom Update File": used to specify the Incremental Generation file to use</li>
 </ul>
+
+<h2 id="additional_configuration_property">Additional Configuration property</h2>
+<div class="moreInfo" >
+Main Article: <a href="article_configFile.html">Configuration file</a></div>
+<br/>
+ The Additional configuration field allows to specify a properties file which will contain property / values for properties, corresponding to the  <a href="article_configFile.html">configuration file</a> supported properties.<br/>
+<br/>
+ For example, with the following GUI:<br/>
+<img src="../images/additionalConf.png" alt="additionalConf" id="_image_10" onclick="openImage(_image_10)" width="40%" class="left marginSmall" />
+<br/>
+ And the following content with the  <code>properties.properties</code> file:<br/>
+<div class="preUnlimited">
+
+<pre class="margin unlimited" >
+<span class="syntaxKeyWord1">   checkHTTPLinks</span><span>=false</span>
+</pre>
+</div>
+ We have the same result as for:<br/>
+<img src="../images/additionalConf2.png" alt="additionalConf2" id="_image_11" onclick="openImage(_image_11)" width="40%" class="left marginSmall" />
 </div>
 
 <h2 id="notes">Notes</h2>

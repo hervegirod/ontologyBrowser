@@ -166,6 +166,15 @@ Note that having true for this property (which is the default) can increase the 
 <li>"true": check the URL links with the "http" protocol</li>
 </ul>
 </li>
+<li><a class="highlightAnchor" id="checkhttplinks">"checkHTTPLinks"</a>: set if the URL links with the "http" protocol are checked. This property will only be used if the "checkLinks" property is set to true. <span class="tooltip"><a href="#_note_4" class="noteLink"><sup id="_note_4_1_">[4]</sup></a>
+<div class="tooltiptext">
+Note that having true for this property (which is the default) can increase the time for the parsing and generation, see the  <a href="article_faq.html#what_is_the_performance_of_the_wiki_generator">FAQ</a> for more information</div></span>
+. The possible values for this property are:<ul>
+<li>"false": do not check the URL links with the "http" protocol</li>
+<li>"true": (the default value) check the URL links with the "http" protocol</li>
+</ul>
+</li>
+<li><a class="highlightAnchor" id="forcehttplinksinvalid">"forceHTTPLinksInvalid"</a>: set to true if you want all the HTTP links check to fail. This property is not useful if  <code>checkHTTPLinks</code> is set to false. By default if the  <code>checkHTTPLinks</code> is true, this property is false,  so HTTP links are checked</li>
 <li><a class="highlightAnchor" id="checkinternaljavaapi">"checkInternalJavaAPI"</a>: avoid to use internal jars which hold Java APIs for the checking if the API is not available through http of  <code>checkHTTPLinks</code> is false</li>
 <li><a class="highlightAnchor" id="acceptlocallinks">"acceptLocalLinks"</a>: to specify which kinds of local links outside of the wiki are allowed (by default all local links outside of the wiki are not allowed). See also  <a href="article_acceptLocalLinks.html">checking local links</a></li>
 <li><a class="highlightAnchor" id="resolveapilinks">"resolveAPILinks"</a>: to specify if APIs which are defined internal to the wiki output will be resolved (true by default). See also  <a href="article_checklinks.html#resolving_api_links">Resolving API links</a></li>
@@ -218,11 +227,11 @@ Main Article: <a href="article_pagerank.html">PageRank</a></div>
 
 <h2 id="output_formats">Output formats</h2>
 <ul>
-<li><a class="highlightAnchor" id="allowmediawiki">"allowMediawiki"</a>: true if the Mediawiki format is also accepted for articles (the default is false)<span class="tooltip"><a href="#_note_4" class="noteLink"><sup id="_note_4_1_">[4]</sup></a>
+<li><a class="highlightAnchor" id="allowmediawiki">"allowMediawiki"</a>: true if the Mediawiki format is also accepted for articles (the default is false)<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_1_">[5]</sup></a>
 <div class="tooltiptext">
  <code>allowMediawiki</code> is incompatible with  <code>allowMarkdown</code>. If the two propeties are set to true, the result will be as if only  <code>allowMediawiki</code> has been set to true</div></span>
 . See  <a href="article_mediawiki.html">mediawiki syntax</a>.</li>
-<li><a class="highlightAnchor" id="allowmarkdown">"allowMarkdown"</a>: true if the Markdown format is also accepted for articles (the default is false)<span class="tooltip"><a href="#_note_4" class="noteLink"><sup id="_note_4_2_">[4]</sup></a>
+<li><a class="highlightAnchor" id="allowmarkdown">"allowMarkdown"</a>: true if the Markdown format is also accepted for articles (the default is false)<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_2_">[5]</sup></a>
 <div class="tooltiptext">
  <code>allowMediawiki</code> is incompatible with  <code>allowMarkdown</code>. If the two propeties are set to true, the result will be as if only  <code>allowMediawiki</code> has been set to true</div></span>
 . See  <a href="article_markdown.html">markdown syntax</a>.</li>
@@ -252,27 +261,27 @@ Main Article: <a href="article_pagerank.html">PageRank</a></div>
 <h2 id="miscellanous_parameters">Miscellanous parameters</h2>
 <ul>
 <li><a class="highlightAnchor" id="wikititle">"wikiTitle"</a>: the optional title for the wiki home page. By default the title of the home page will be "Home"</li>
-<li><a class="highlightAnchor" id="lightbox">"lightbox"</a>: true if images have a lightbox<span class="tooltip"><a href="#_note_5" class="noteLink"><sup id="_note_5_1_">[5]</sup></a>
+<li><a class="highlightAnchor" id="lightbox">"lightbox"</a>: true if images have a lightbox<span class="tooltip"><a href="#_note_6" class="noteLink"><sup id="_note_6_1_">[6]</sup></a>
 <div class="tooltiptext">
 A Lightbox effect is a JavaScript mechanism that displays images and videos by filling the screen, and dimming out the rest of the web page, when the image is clicked on</div></span>
 </li>
-<li><a class="highlightAnchor" id="hastoc">"hasTOC"</a>: false if articles Table of content must not be present on html<span class="tooltip"><a href="#_note_6" class="noteLink"><sup id="_note_6_1_">[6]</sup></a>
+<li><a class="highlightAnchor" id="hastoc">"hasTOC"</a>: false if articles Table of content must not be present on html<span class="tooltip"><a href="#_note_7" class="noteLink"><sup id="_note_7_1_">[7]</sup></a>
 <div class="tooltiptext">
 See also  <a href="article_tableofcontent.html">table of content configuration</a></div></span>
 </li>
-<li><a class="highlightAnchor" id="tocthreshold">"tocThreshold"</a>: the threshold of the numebr of titles for articles on html. By default an article must have at least 3 titles to have a table of content<span class="tooltip"><a href="#_note_6" class="noteLink"><sup id="_note_6_2_">[6]</sup></a>
+<li><a class="highlightAnchor" id="tocthreshold">"tocThreshold"</a>: the threshold of the numebr of titles for articles on html. By default an article must have at least 3 titles to have a table of content<span class="tooltip"><a href="#_note_7" class="noteLink"><sup id="_note_7_2_">[7]</sup></a>
 <div class="tooltiptext">
 See also  <a href="article_tableofcontent.html">table of content configuration</a></div></span>
 </li>
-<li><a class="highlightAnchor" id="tocmaxlevel">"tocMaxLevel"</a>: the maximum level of the table of content for the articles<span class="tooltip"><a href="#_note_6" class="noteLink"><sup id="_note_6_3_">[6]</sup></a>
+<li><a class="highlightAnchor" id="tocmaxlevel">"tocMaxLevel"</a>: the maximum level of the table of content for the articles<span class="tooltip"><a href="#_note_7" class="noteLink"><sup id="_note_7_3_">[7]</sup></a>
 <div class="tooltiptext">
 See also  <a href="article_tableofcontent.html">table of content configuration</a></div></span>
 </li>
-<li><a class="highlightAnchor" id="hasdictionary">"hasDictionary"</a>: false if the dictionary must not be generated<span class="tooltip"><a href="#_note_7" class="noteLink"><sup id="_note_7_1_">[7]</sup></a>
+<li><a class="highlightAnchor" id="hasdictionary">"hasDictionary"</a>: false if the dictionary must not be generated<span class="tooltip"><a href="#_note_8" class="noteLink"><sup id="_note_8_1_">[8]</sup></a>
 <div class="tooltiptext">
 See also  <a href="article_dictionnary.html#getting_rid_of_the_dictionary">Getting rid of the dictionary</a></div></span>
 </li>
-<li><a class="highlightAnchor" id="hascategories">"hasCategories"</a>: false if the categories must not be generated<span class="tooltip"><a href="#_note_8" class="noteLink"><sup id="_note_8_1_">[8]</sup></a>
+<li><a class="highlightAnchor" id="hascategories">"hasCategories"</a>: false if the categories must not be generated<span class="tooltip"><a href="#_note_9" class="noteLink"><sup id="_note_9_1_">[9]</sup></a>
 <div class="tooltiptext">
 See also  <a href="article_categories.html#getting_rid_of_the_categories">Getting rid of the categories</a></div></span>
 </li>
@@ -293,7 +302,7 @@ See also  <a href="article_categories.html#getting_rid_of_the_categories">Gettin
 <li><a class="highlightAnchor" id="staticmapstimeout">"staticMapsTimeOut"</a>: the timeOut value in milliseconds for  <a href="article_syntax.html#map">maps</a> processed as images. The default is 2000 milliseconds</li>
 <li>"urlExceptions": specifies the XML file for which URLs won't be checked (useful only if the "checkLinks" property is set to true). See  <a href="article_externallinks.html#urlexceptions">urlExceptions</a></li>
 <li><a class="highlightAnchor" id="timeouts">"timeouts"</a>: specifies the XML file setting specific timeouts for URLs (useful only if the "checkLinks" property is set to true). See  <a href="article_externallinks.html#timeouts">timeouts</a></li>
-<li>"userAgent": specifies the user agent used when accessing external links. The value "ie9" will set an IE9 user agent, other values will specify directly the user agent<span class="tooltip"><a href="#_note_9" class="noteLink"><sup id="_note_9_1_">[9]</sup></a>
+<li>"userAgent": specifies the user agent used when accessing external links. The value "ie9" will set an IE9 user agent, other values will specify directly the user agent<span class="tooltip"><a href="#_note_10" class="noteLink"><sup id="_note_10_1_">[10]</sup></a>
 <div class="tooltiptext">
 If this property is not set, a default Firefox 10 user agent will be used</div></span>
 </li>
@@ -338,7 +347,10 @@ By default the tool will not do anything at the end of the generation. However i
 </ul>
 
 <h2 id="access_to_external_links">Access to external links</h2>
-Several properties can be used to configure the way external links are accessed. See  <a href="article_externallinks.html">Access to external links</a> for more information.
+<div class="moreInfo" >
+Main Article: <a href="article_externallinks.html">Access to external links</a></div>
+<br/>
+ Several properties can be used to configure the way external links are accessed. See  <a href="article_externallinks.html">Access to external links</a> for more information.
 <h2 id="apis_1">APIs</h2>
  The location of APIs (local or accessible through http) can be specified using one of the two following properties:<ul>
 <li>javadoc-&lt;api name&gt;: defines a  <a href="article_javadocs.html">Javadocs API</a> whose name is  <code>api name</code> which points to the directory or http URL defined by the value of the property</li>
@@ -401,12 +413,13 @@ The application uses the <a href="http://sourceforge.net/projects/jeditor/" titl
 <li id="_note_1"> <a href="#_note_1_1_" class="noteRefLink">^</a> The property to set the configuration file on the command-line is  <a href="article_commandline.html#config">config</a></li>
 <li id="_note_2"> <a href="#_note_2_1_" class="noteRefLink">^</a> for html pages, the presence of anchors if the "#" tag is found in the link construction is also checked</li>
 <li id="_note_3"> <a href="#_note_3_1_" class="noteRefLink">^</a> Note that having true for this property (which is the default) can increase the time for the parsing and generation, see the  <a href="article_faq.html#what_is_the_performance_of_the_wiki_generator">FAQ</a> for more information</li>
-<li id="_note_4"><span class="noteRefLink">^</span> <a href="#_note_4_1_" class="noteRefLink">[1]</a> <a href="#_note_4_2_" class="noteRefLink">[2]</a>  <code>allowMediawiki</code> is incompatible with  <code>allowMarkdown</code>. If the two propeties are set to true, the result will be as if only  <code>allowMediawiki</code> has been set to true</li>
-<li id="_note_5"> <a href="#_note_5_1_" class="noteRefLink">^</a> A Lightbox effect is a JavaScript mechanism that displays images and videos by filling the screen, and dimming out the rest of the web page, when the image is clicked on</li>
-<li id="_note_6"><span class="noteRefLink">^</span> <a href="#_note_6_1_" class="noteRefLink">[1]</a> <a href="#_note_6_2_" class="noteRefLink">[2]</a> <a href="#_note_6_3_" class="noteRefLink">[3]</a> See also  <a href="article_tableofcontent.html">table of content configuration</a></li>
-<li id="_note_7"> <a href="#_note_7_1_" class="noteRefLink">^</a> See also  <a href="article_dictionnary.html#getting_rid_of_the_dictionary">Getting rid of the dictionary</a></li>
-<li id="_note_8"> <a href="#_note_8_1_" class="noteRefLink">^</a> See also  <a href="article_categories.html#getting_rid_of_the_categories">Getting rid of the categories</a></li>
-<li id="_note_9"> <a href="#_note_9_1_" class="noteRefLink">^</a> If this property is not set, a default Firefox 10 user agent will be used</li>
+<li id="_note_4"> <a href="#_note_4_1_" class="noteRefLink">^</a> Note that having true for this property (which is the default) can increase the time for the parsing and generation, see the  <a href="article_faq.html#what_is_the_performance_of_the_wiki_generator">FAQ</a> for more information</li>
+<li id="_note_5"><span class="noteRefLink">^</span> <a href="#_note_5_1_" class="noteRefLink">[1]</a> <a href="#_note_5_2_" class="noteRefLink">[2]</a>  <code>allowMediawiki</code> is incompatible with  <code>allowMarkdown</code>. If the two propeties are set to true, the result will be as if only  <code>allowMediawiki</code> has been set to true</li>
+<li id="_note_6"> <a href="#_note_6_1_" class="noteRefLink">^</a> A Lightbox effect is a JavaScript mechanism that displays images and videos by filling the screen, and dimming out the rest of the web page, when the image is clicked on</li>
+<li id="_note_7"><span class="noteRefLink">^</span> <a href="#_note_7_1_" class="noteRefLink">[1]</a> <a href="#_note_7_2_" class="noteRefLink">[2]</a> <a href="#_note_7_3_" class="noteRefLink">[3]</a> See also  <a href="article_tableofcontent.html">table of content configuration</a></li>
+<li id="_note_8"> <a href="#_note_8_1_" class="noteRefLink">^</a> See also  <a href="article_dictionnary.html#getting_rid_of_the_dictionary">Getting rid of the dictionary</a></li>
+<li id="_note_9"> <a href="#_note_9_1_" class="noteRefLink">^</a> See also  <a href="article_categories.html#getting_rid_of_the_categories">Getting rid of the categories</a></li>
+<li id="_note_10"> <a href="#_note_10_1_" class="noteRefLink">^</a> If this property is not set, a default Firefox 10 user agent will be used</li>
 </ol>
 </div>
 
