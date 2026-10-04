@@ -33,7 +33,7 @@
          <available file="${javadocAPIOut}" type="dir"/>
       </condition>
       <property name="docGeneratorDirURL" value="https://downloads.sourceforge.net/project/docjgenerator/" />
-      <property name="docGeneratorVersion" value="1.6.16" />
+      <property name="docGeneratorVersion" value="1.6.19.2" />
       <property name="docGeneratorURL" value="${docGeneratorDirURL}/Version%20${docGeneratorVersion}/docGenerator-bin-${docGeneratorVersion}.zip" />
       <property name="docGeneratorDir" value="web/soft/"/>
       <condition property="docgenerator-doc.notexists">
