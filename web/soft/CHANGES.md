@@ -1,5 +1,34 @@
 # History
 
+## Version 1.6.19.2
+- Use MDIUtilities 1.3.30
+- Use jEditor 1.2.42
+- Fix a regression in the SPARQL syntax where IRIs where not correctly parsed
+- Improve the SPARQL syntax for the NOT IN and NOT EXISTS expressions
+- Fix the jsoup.jar library not included in the help distribution
+- Fix the swing or JavaFX help library throwing an exception if the jsoup library is not provided in the Classpath
+- Add the inherit attribute for javadoc, pydoc, and qtdoc
+
+## Version 1.6.19.1
+- Use jEditor 1.2.40
+- Improve the Turtle and SPARQL syntaxes for IRI expressions (such as &lt;http://my/page&gt;)
+- Improve the pre css syntax for String literals
+- Improve the pre css syntax for @import declarations
+- Improve the pre css syntax for some selector declarations of the pattern &lt;name&gt;.&lt;selector&gt;
+- Add a configuration property to force the HTTP links checking to fail
+- Write an invalid link for invalid URL paths rather than nothing
+- Make sure the errors are sorted according to their line number
+- Allow to write the article titles in italic in the html result
+- Allow to edit the keepCase and italic properties of articles titles in the editor
+
+## Version 1.6.19
+- Use MDIUtilities 1.3.29
+- Use jSoup 1.23.2
+- Use jEditor 1.2.39
+- Emit a parsing error for invalid URL paths (for example ttps:/my/website) avoiding to crash with an exception when writing the wiki
+- Allow invisible characters by default for the pre Turtle syntax
+- Fix the pre Turtle syntax
+
 ## Version 1.6.18
 - Fix SonarQube warnings in the initSearch.js function
 - Add a fullTextSearchResultContext property allowing to not put in the full text search results the context of each result
@@ -70,6 +99,3 @@
 - Use jDependency 1.4.9
 - Fix the elements after an archiveurl element not being correctly parsed
 - Increase the lisibility of tree segments
-
-
-
