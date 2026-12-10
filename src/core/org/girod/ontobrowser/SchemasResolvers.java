@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -33,7 +33,6 @@ the project website at the project page on https://github.com/hervegirod/owlToGr
 package org.girod.ontobrowser;
 
 import java.io.File;
-import java.net.URISyntaxException;
 import java.net.URL;
 import org.apache.jena.riot.system.stream.JenaIOEnvironment;
 import org.apache.jena.riot.system.stream.LocationMapper;
@@ -42,10 +41,11 @@ import org.mdiutil.lang.ResourceLoader;
 /**
  * The schemas resolver.
  *
- * @version 0.10
+ * @version 0.22
  */
 public class SchemasResolvers {
    private static SchemasResolvers resolvers = null;
+   private static ResourceLoader loader = new ResourceLoader("org/girod/ontobrowser/standard");
 
    private SchemasResolvers() {
    }
@@ -85,38 +85,26 @@ public class SchemasResolvers {
       }
    }
 
+   private void addLocation(LocationMapper mapper, String uri, String fileName) {
+      URL url = loader.getURL(fileName);
+      mapper.addAltEntry(uri, url.toExternalForm());
+   }
+
    private void setBuiltinLocations(LocationMapper mapper) {
-      ResourceLoader loader = new ResourceLoader("org/girod/ontobrowser/standard");
-      try {
-         URL url = loader.getURL("owl-time.owl");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("dublin_core_terms.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("dublin_core_abstract_model.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("dublin_core_elements.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("geo.ttl");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("bfo.owl");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("cc.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("foaf.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("sosa.ttl");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("ssn.ttl");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("vann-vocab-20100607.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("voaf_v2.3.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("wot.rdf");
-         mapper.altMapping(url.toURI().toString());
-         url = loader.getURL("frbr-core-20050810.rdf");
-         mapper.altMapping(url.toURI().toString());
-      } catch (URISyntaxException ex) {
-      }
+      addLocation(mapper, "http://www.w3.org/2006/time#2016", "owl-time.owl");
+      addLocation(mapper, "http://purl.org/dc/terms/", "dublin_core_terms.rdf");
+      addLocation(mapper, "http://purl.org/dc/dcam/", "dublin_core_abstract_model.rdf");
+      addLocation(mapper, "http://purl.org/dc/elements/1.1/", "dublin_core_elements.rdf");
+      addLocation(mapper, "http://www.opengis.net/ont/geosparql#", "geo.ttl");
+      addLocation(mapper, "http://www.w3.org/2004/02/skos/core/", "skos.rdf");
+      addLocation(mapper, "http://purl.obolibrary.org/obo/bfo.owl", "bfo.owl");
+      addLocation(mapper, "http://web.resource.org/cc/", "cc.rdf");
+      addLocation(mapper, "http://xmlns.com/foaf/0.1/", "foaf.rdf");
+      addLocation(mapper, "http://www.w3.org/ns/sosa/", "sosa.ttl");
+      addLocation(mapper, "http://www.w3.org/ns/ssn/", "ssn.ttl");
+      addLocation(mapper, "http://purl.org/vocab/vann/", "vann-vocab-20100607.rdf");
+      addLocation(mapper, "http://purl.org/vocommons/voaf#", "voaf_v2.3.rdf");
+      addLocation(mapper, "http://xmlns.com/wot/0.1/", "wot.rdf");
+      addLocation(mapper, "http://purl.org/vocab/frbr/core#", "frbr-core-20050810.rdf");
    }
 }

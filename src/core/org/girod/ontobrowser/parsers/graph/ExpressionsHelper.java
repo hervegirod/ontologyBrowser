@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -65,7 +65,7 @@ import org.girod.ontobrowser.model.OwlSchema;
 /**
  * A helper for boolean expressions.
  *
- * @version 0.13
+ * @version 0.22
  */
 public class ExpressionsHelper {
    private final OwlSchema graph;
@@ -158,7 +158,7 @@ public class ExpressionsHelper {
                      equivalentExpression.addElement(individual);
                   } else {
                      Individual individual = ontResource.asIndividual();
-                     OwlIndividual owlIndividual = new OwlDeclaredIndividual(individual);
+                     OwlIndividual owlIndividual = new OwlDeclaredIndividual(individual, graph);
                      graph.addIndividual(owlIndividual);
                   }
                }
@@ -168,7 +168,7 @@ public class ExpressionsHelper {
                   OwlIndividual individual = graph.getIndividual(key);
                   equivalentExpression.addElement(individual);
                } else {
-                  OwlAutoIndividual owlIndividual = new OwlAutoIndividual(resource);
+                  OwlAutoIndividual owlIndividual = new OwlAutoIndividual(resource, graph);
                   graph.addIndividual(owlIndividual);
                   StmtIterator iterSmt = resource.listProperties();
                   while (iterSmt.hasNext()) {
@@ -205,7 +205,7 @@ public class ExpressionsHelper {
                         equivalentExpression.addElement(individual);
                      } else {
                         Individual individual = resource.asIndividual();
-                        OwlIndividual owlIndividual = new OwlDeclaredIndividual(individual);
+                        OwlIndividual owlIndividual = new OwlDeclaredIndividual(individual, graph);
                         graph.addIndividual(owlIndividual);
                      }
                   } else if (resource.isClass()) {
@@ -219,7 +219,7 @@ public class ExpressionsHelper {
                         equivalentExpression.addElement(theProperty);
                      }
                   } else {
-                     OwlAutoIndividual owlIndividual = new OwlAutoIndividual(resource);
+                     OwlAutoIndividual owlIndividual = new OwlAutoIndividual(resource, graph);
                      graph.addIndividual(owlIndividual);
                      equivalentExpression.addElement(owlIndividual);
                      StmtIterator iterSmt = resource.listProperties();

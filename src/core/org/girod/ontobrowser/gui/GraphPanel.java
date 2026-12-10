@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -107,7 +107,7 @@ import org.mdiutil.io.FileUtilities;
 /**
  * The panel for one ontology graph.
  *
- * @version 0.19
+ * @version 0.22
  */
 public class GraphPanel extends JSplitPane implements GUITabTypes {
    private final GUIApplication browser;
@@ -929,6 +929,14 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          }
       });
       menu.add(item);
+      item = new JMenuItem("Copy IRI to Clipboard");
+      item.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            copyURIToClipboard();
+         }
+      });
+      menu.add(item);          
       menu.show(prefixTree, x, y);
    }
 
@@ -964,7 +972,14 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
             copyToClipboard();
          }
       });
-      menu.add(item);
+      item = new JMenuItem("Copy IRI to Clipboard");
+      item.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            copyURIToClipboard();
+         }
+      });
+      menu.add(item);          menu.add(item);
       menu.show(propertiesTree, x, y);
    }
 
@@ -978,6 +993,14 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          }
       });
       menu.add(item);
+      item = new JMenuItem("Copy IRI to Clipboard");
+      item.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            copyURIToClipboard();
+         }
+      });
+      menu.add(item);          
       menu.show(datatypesTree, x, y);
    }
 
@@ -999,6 +1022,14 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          }
       });
       menu.add(item);
+      item = new JMenuItem("Copy IRI to Clipboard");
+      item.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            copyURIToClipboard();
+         }
+      });
+      menu.add(item);      
       menu.show(annotationsTree, x, y);
    }
 
@@ -1020,6 +1051,14 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          }
       });
       menu.add(item);
+      item = new JMenuItem("Copy IRI to Clipboard");
+      item.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            copyURIToClipboard();
+         }
+      });
+      menu.add(item);          
       menu.show(individualsTree, x, y);
    }
 
@@ -1041,6 +1080,14 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          }
       });
       menu.add(item);
+      item = new JMenuItem("Copy IRI to Clipboard");
+      item.addActionListener(new ActionListener() {
+         @Override
+         public void actionPerformed(ActionEvent e) {
+            copyURIToClipboard();
+         }
+      });
+      menu.add(item);          
       menu.addSeparator();
       if (selectedElement.isPackage()) {
          item = new JMenuItem("Export Package");
@@ -1118,6 +1165,19 @@ public class GraphPanel extends JSplitPane implements GUITabTypes {
          clpbrd.setContents(stringSelection, null);
       }
    }
+   
+   private void copyURIToClipboard() {
+      Clipboard clpbrd = Toolkit.getDefaultToolkit().getSystemClipboard();
+      if (selectedElement != null) {
+         NamedOwlElement theElement = selectedElement.getOwlElement();
+         StringSelection stringSelection = new StringSelection(theElement.toURI().toString());
+         clpbrd.setContents(stringSelection, null);
+      } else {
+         String namespace = selectedPrefix.getNamespace();
+         StringSelection stringSelection = new StringSelection(namespace);
+         clpbrd.setContents(stringSelection, null);
+      }
+   }   
 
    private void showDependencies(int x, int y) {
       BrowserConfiguration conf = BrowserConfiguration.getInstance();

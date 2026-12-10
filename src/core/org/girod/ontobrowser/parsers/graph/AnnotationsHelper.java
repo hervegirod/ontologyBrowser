@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import org.apache.jena.datatypes.RDFDatatype;
 import org.apache.jena.ontology.AnnotationProperty;
 import org.apache.jena.ontology.Individual;
 import org.apache.jena.ontology.OntClass;
@@ -47,15 +48,18 @@ import org.apache.jena.ontology.OntResource;
 import org.apache.jena.ontology.Ontology;
 import org.apache.jena.ontology.OntologyException;
 import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
 import org.apache.jena.util.iterator.ExtendedIterator;
 import org.girod.ontobrowser.model.AnnotatedElement;
 import org.girod.ontobrowser.model.AnnotationValue;
 import org.girod.ontobrowser.model.ElementKey;
 import org.girod.ontobrowser.model.OwlAnnotation;
 import org.girod.ontobrowser.model.OwlClass;
+import org.girod.ontobrowser.model.OwlDatatype;
 import org.girod.ontobrowser.model.OwlDatatypeProperty;
 import org.girod.ontobrowser.model.OwlIndividual;
 import org.girod.ontobrowser.model.OwlObjectProperty;
@@ -222,7 +226,7 @@ public class AnnotationsHelper {
       if (isDefinedBy != null) {
          OwlAnnotation annotation = graph.getOrCreateAnnotation(AnnotatedElement.DEFINED_BY);
          if (isDefinedBy.isLiteral()) {
-            String _definedBy = isDefinedBy.asLiteral().getString();            
+            String _definedBy = isDefinedBy.asLiteral().getString();
             element.setIsDefinedBy(new AnnotationValue.LiteralAnnotationValue(annotation, _definedBy));
          } else if (isDefinedBy.isURIResource()) {
             String uriAsString = isDefinedBy.getURI();
@@ -311,7 +315,7 @@ public class AnnotationsHelper {
          element.setVersionInfo(versionInfo);
       }
    }
-   
+
    public AnnotationValue addAnnotationValue(OntClass theClass, OwlClass owlClass, OwlAnnotation annotation, Statement statement) {
       ElementKey annotationKey = annotation.getKey();
       if (skipped.isSkipped(annotationKey)) {
@@ -363,7 +367,7 @@ public class AnnotationsHelper {
          owlClass.addAnnotation(annotationKey, value);
       }
       return value;
-   }   
+   }
 
    public AnnotationValue addAnnotationValue(RDFNode theNode, OwlAnnotation annotation, ElementKey annotationKey) {
       if (skipped.isSkipped(annotationKey)) {
@@ -449,7 +453,36 @@ public class AnnotationsHelper {
             value = new AnnotationValue.URIAnnotationValue(annotation, uri);
          } catch (URISyntaxException ex) {
          }
+      } else if (theNode.isResource()) {
+         Resource resource = theNode.asResource();
+         StmtIterator iterSmt = resource.listProperties();
+         while (iterSmt.hasNext()) {
+            Statement statement = iterSmt.next();
+            RDFNode node = statement.getObject();
+            Property predicate = statement.getPredicate();
+            ElementKey theKey = ElementKey.create(predicate.getNameSpace(), predicate.getLocalName());
+            if (graph.hasElementAnnotation(theKey)) {
+               if (node.isLiteral()) {
+                  Literal literal = node.asLiteral();
+                  RDFDatatype datatype = literal.getDatatype();
+                  String uri = datatype.getURI();
+                  ElementKey typeKey = OwlSchema.getKey(uri);
+                  if (typeKey != null) {
+                     OwlDatatype owlDatatype;
+                     if (graph.hasDatatype(typeKey)) {
+                        owlDatatype = graph.getDatatype(typeKey);
+                     } else {
+                        owlDatatype = new OwlDatatype(typeKey);
+                        graph.addDatatype(owlDatatype);
+                     }
+                     String literalValue = literal.getString();
+                     value = new AnnotationValue.LiteralAnnotationValue(annotation, owlDatatype, literalValue);
+                  }
+               }
+            }
+         }
       }
+
       if (value != null) {
          owlIndividual.addAnnotation(annotationKey, value);
       }

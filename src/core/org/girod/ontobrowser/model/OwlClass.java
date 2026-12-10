@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023, 2024, 2025 Hervé Girod
+Copyright (c) 2021, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -45,7 +45,7 @@ import org.girod.ontobrowser.model.restriction.OwlRestriction;
 /**
  * Represents an Owl class.
  *
- * @version 0.17
+ * @version 0.22
  */
 public class OwlClass extends NamedOwlElement<OwlClass> {
    private final Map<ElementKey, Set<PropertyClassRef>> fromDomain = new HashMap<>();
@@ -73,6 +73,10 @@ public class OwlClass extends NamedOwlElement<OwlClass> {
       super(namespace, ontClass.getLocalName());
       this.ontClass = ontClass;
    }
+   
+   public OwlClass(ElementKey key) {
+      super(key.getNamespace(), key.getName());
+   }   
 
    public OwlClass(String namespace, String name) {
       super(namespace, name);
@@ -93,8 +97,44 @@ public class OwlClass extends NamedOwlElement<OwlClass> {
     * @return true if this Class is the Thing class
     */
    public boolean isThing() {
-      return getKey().equals(ElementKey.THING);
+      return getKey().isThing();
    }
+   
+   /**
+    * Return true if this is the Class definition Class.
+    *
+    * @return true if this is the Class definition Class
+    */
+   public boolean isClass() {
+      return getKey().isClass();
+   }
+   
+   /**
+    * Return true if this is the DatatypeProperty definition Class.
+    *
+    * @return true if this is the DatatypeProperty definition Class
+    */
+   public boolean isDatatypeProperty() {
+      return getKey().isDatatypeProperty();
+   }   
+   
+   /**
+    * Return true if this is the ObjectProperty definition Class.
+    *
+    * @return true if this is the ObjectProperty definition Class
+    */
+   public boolean isObjectProperty() {
+      return getKey().isObjectProperty();
+   }      
+   
+   /**
+    * Return true if this is a construction definition Class.
+    *
+    * @return true if this is a construction definition Class
+    */
+   public boolean isConstructionDefinitionClass() {
+      return getKey().isConstructionDefinitionClass();
+   }       
 
    /**
     * Set if this class is a package.

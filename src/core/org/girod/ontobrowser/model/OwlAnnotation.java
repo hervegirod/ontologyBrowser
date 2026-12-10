@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -33,21 +33,16 @@ the project website at the project page on https://github.com/hervegirod/ontolog
 package org.girod.ontobrowser.model;
 
 import org.apache.jena.ontology.AnnotationProperty;
-import org.apache.jena.rdf.model.Resource;
 
 /**
  * Represents an Owl annotation.
  *
- * @version 0.13
+ * @version 0.22
  */
 public class OwlAnnotation extends NamedOwlElement<OwlAnnotation> {
 
    public OwlAnnotation(AnnotationProperty annotation) {
       super(annotation.getNameSpace(), annotation.getLocalName());
-   }
-
-   public OwlAnnotation(Resource resource) {
-      super(resource.getNameSpace(), resource.getLocalName());
    }
 
    public OwlAnnotation(String namespace, String name) {

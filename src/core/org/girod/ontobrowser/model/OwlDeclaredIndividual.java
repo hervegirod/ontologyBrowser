@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023 Hervé Girod
+Copyright (c) 2021, 2023, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -38,31 +38,31 @@ import org.apache.jena.ontology.Individual;
 /**
  * Represents a declared Individual.
  *
- * @version 0.13
+ * @version 0.22
  */
 public class OwlDeclaredIndividual extends OwlIndividual<Individual> {
    
-   public OwlDeclaredIndividual(Individual individual) {
-      super(individual);
+   public OwlDeclaredIndividual(Individual individuall, OwlSchema schema) {
+      super(individuall, schema);
    }     
    
-   public OwlDeclaredIndividual(Individual individual, String namespace) {
-      super(individual, namespace);
+   public OwlDeclaredIndividual(Individual individuall, OwlSchema schema, String namespace) {
+      super(individuall, schema, namespace);
    }      
 
-   public OwlDeclaredIndividual(OwlClass parentClass, Individual individual) {
-      super(parentClass, individual);
+   public OwlDeclaredIndividual(OwlClass parentClass, Individual individual, OwlSchema schema) {
+      super(parentClass, individual, schema);
    }
    
-   public OwlDeclaredIndividual(OwlClass parentClass, Individual individual, String namespace) {
-      super(parentClass, individual, namespace);
+   public OwlDeclaredIndividual(OwlClass parentClass, Individual individual, OwlSchema schema, String namespace) {
+      super(parentClass, individual, schema, namespace);
    }   
    
-   public OwlDeclaredIndividual(Map<ElementKey, OwlClass> parentClasses, Individual individual) {
-      super(parentClasses, individual);
+   public OwlDeclaredIndividual(Map<ElementKey, OwlClass> parentClasses, Individual individual, OwlSchema schema) {
+      super(parentClasses, individual, schema);
    }   
    
-   public OwlDeclaredIndividual(Map<ElementKey, OwlClass> parentClasses, Individual individual, String namespace) {
-      super(parentClasses, individual, namespace);
+   public OwlDeclaredIndividual(Map<ElementKey, OwlClass> parentClasses, Individual individual, OwlSchema schema, String namespace) {
+      super(parentClasses, individual, schema, namespace);
    }    
 }

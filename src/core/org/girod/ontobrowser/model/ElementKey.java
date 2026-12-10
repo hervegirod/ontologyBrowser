@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2023 Hervé Girod
+Copyright (c) 2021, 2023, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -35,14 +35,16 @@ package org.girod.ontobrowser.model;
 import java.io.Serializable;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
  * The element key, with a name and namespace.
  *
- * @version 0.19
+ * @version 0.22
  */
 public class ElementKey implements Comparable<ElementKey>, Cloneable, Serializable {
    private static Pattern IRI_PAT = Pattern.compile("([a-zA-Z-0-9\\/:]+#)([a-zA-Z-0-9\\/]+)");
@@ -51,6 +53,44 @@ public class ElementKey implements Comparable<ElementKey>, Cloneable, Serializab
     * The Thing key.
     */
    public static final ElementKey THING = ElementKey.create("http://www.w3.org/2002/07/owl#", "Thing");
+   /**
+    * The Class key.
+    */
+   public static final ElementKey CLASS = ElementKey.create("http://www.w3.org/2002/07/owl#", "Class");   
+   /**
+    * The DatatypeProperty key.
+    */
+   public static final ElementKey DATATYPE_PROPERTY = ElementKey.create("http://www.w3.org/2002/07/owl#", "DatatypeProperty");   
+   /**
+    * The ObjectProperty key.
+    */
+   public static final ElementKey OBJECT_PROPERTY = ElementKey.create("http://www.w3.org/2002/07/owl#", "ObjectProperty");   
+   /**
+    * The SymmetricProperty key.
+    */
+   public static final ElementKey SYMMETRIC_PROPERTY = ElementKey.create("http://www.w3.org/2002/07/owl#", "SymmetricProperty");     
+   /**
+    * The AnnotationProperty key.
+    */
+   public static final ElementKey ANNOTATION_PROPERTY = ElementKey.create("http://www.w3.org/2002/07/owl#", "AnnotationProperty");  
+   /**
+    * The Ontology key.
+    */
+   public static final ElementKey ONTOLOGY = ElementKey.create("http://www.w3.org/2002/07/owl#", "Ontology");       
+   /**
+    * The Datatype key.
+    */
+   public static final ElementKey DATATYPE = ElementKey.create("http://www.w3.org/2000/01/rdf-schema#", "Datatype");  
+   private static final Set<ElementKey> CONSTRUCTION_KEYS = new HashSet<>();  
+   static {
+      CONSTRUCTION_KEYS.add(CLASS);
+      CONSTRUCTION_KEYS.add(DATATYPE_PROPERTY);      
+      CONSTRUCTION_KEYS.add(OBJECT_PROPERTY); 
+      CONSTRUCTION_KEYS.add(SYMMETRIC_PROPERTY); 
+      CONSTRUCTION_KEYS.add(ANNOTATION_PROPERTY); 
+      CONSTRUCTION_KEYS.add(DATATYPE); 
+      CONSTRUCTION_KEYS.add(ONTOLOGY); 
+   }
    private final String namespace;
    private final String name;
 
@@ -82,6 +122,69 @@ public class ElementKey implements Comparable<ElementKey>, Cloneable, Serializab
    public boolean isThing() {
       return this.equals(ElementKey.THING);
    }
+   
+   /**
+    * Return true if this is the Class definition Class.
+    *
+    * @return true if this is the Class definition Class
+    */
+   public boolean isClass() {
+      return this.equals(ElementKey.CLASS);
+   }
+   
+   /**
+    * Return true if this is the DatatypeProperty definition Class.
+    *
+    * @return true if this is the DatatypeProperty definition Class
+    */
+   public boolean isDatatypeProperty() {
+      return this.equals(ElementKey.DATATYPE_PROPERTY);
+   }   
+   
+   /**
+    * Return true if this is the ObjectProperty or SymmetricProperty definition Class.
+    *
+    * @return true if this is the ObjectProperty or SymmetricProperty definition Class
+    */
+   public boolean isObjectProperty() {
+      return this.equals(ElementKey.OBJECT_PROPERTY) || this.equals(ElementKey.SYMMETRIC_PROPERTY);
+   }      
+   
+   /**
+    * Return true if this is the AnnotationProperty definition Class.
+    *
+    * @return true if this is the AnnotationProperty definition Class
+    */
+   public boolean isAnnotationProperty() {
+      return this.equals(ElementKey.ANNOTATION_PROPERTY);
+   }    
+   
+   /**
+    * Return true if this is the Datatype definition Class.
+    *
+    * @return true if this is the Datatype definition Class
+    */
+   public boolean isDatatype() {
+      return this.equals(ElementKey.DATATYPE);
+   }       
+   
+   /**
+    * Return true if this is the Ontology definition Class.
+    *
+    * @return true if this is the Ontology definition Class
+    */
+   public boolean isOntology() {
+      return this.equals(ElementKey.ONTOLOGY);
+   }         
+   
+   /**
+    * Return true if this is a construction definition Class.
+    *
+    * @return true if this is a construction definition Class
+    */
+   public boolean isConstructionDefinitionClass() {
+      return CONSTRUCTION_KEYS.contains(this);
+   }         
 
    /**
     * Return the prefixed name for the key.
@@ -164,8 +267,10 @@ public class ElementKey implements Comparable<ElementKey>, Cloneable, Serializab
    public String toString() {
       if (namespace == null) {
          return name;
+      } else if (namespace.endsWith("#")) {
+         return namespace + name;         
       } else {
-         return namespace + name;
+         return namespace + ":" + name;
       }
    }
 

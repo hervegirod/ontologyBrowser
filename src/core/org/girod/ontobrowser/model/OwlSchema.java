@@ -63,7 +63,7 @@ import org.girod.ontobrowser.utils.SchemaUtils;
 /**
  * Specifies the graph of an Owl ontology.
  *
- * @version 0.19
+ * @version 0.22
  */
 public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDeclaredSchema, OwlSchemaProperties, Cloneable, Serializable {
    private File file = null;
@@ -186,6 +186,10 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
          Entry<String, String> entry = it.next();
          String ns = NamespaceUtils.fixNamespace(entry.getValue());
          String prefix = entry.getKey();
+         if (ns.endsWith("#") || ns.endsWith("/")) {
+            String ns1 = ns.substring(0, ns.length() - 1);
+            prefixMap.put(ns1, prefix);
+         }
          prefixMap.put(ns, prefix);
          prefixToNamespace.put(prefix, ns);
       }
@@ -615,6 +619,7 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
     * @param individual the individual
     */
    public void addIndividual(OwlIndividual individual) {
+      ElementKey key = individual.getKey();
       addNamespace(individual);
       individuals.put(individual.getKey(), individual);
       Iterator<OwlClass> it = individual.getParentClasses().values().iterator();
@@ -660,6 +665,29 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
       }
    }
 
+   /**
+    * Return the key for specified URI.
+    *
+    * @param uriAsString the URI
+    * @return the key
+    */
+   public static ElementKey getKey(String uriAsString) {
+      if (uriAsString.contains("#")) {
+         String namespace = uriAsString.substring(0, uriAsString.indexOf('#') + 1);
+         String name = uriAsString.substring(uriAsString.indexOf('#') + 1);
+         ElementKey key = ElementKey.create(namespace, name);
+         return key;
+      } else {
+         return null;
+      }
+   }
+
+   /**
+    * Return the element of a specified URI.
+    *
+    * @param uri the URI
+    * @return the element
+    */
    public NamedOwlElement getElement(URI uri) {
       String uriAsString = uri.toString();
       if (uriAsString.contains("#")) {
@@ -861,6 +889,38 @@ public class OwlSchema extends AnnotatedElement implements NamedElement, OwlDecl
          namespaces.add(namespace);
       }
    }
+   
+   public NamedOwlElement getElement(ElementKey key) {
+      if (classes.containsKey(key)) {
+         return classes.get(key);
+      } else if (individuals.containsKey(key)) {
+         return individuals.get(key);
+      } else if (properties.containsKey(key)) {
+         return properties.get(key);
+      } else if (elementsAnnotations.containsKey(key)) {
+         return elementsAnnotations.get(key);         
+      } else if (datatypes.containsKey(key)) {
+         return datatypes.get(key);
+      } else {
+         return null;
+      }
+   }
+   
+   public boolean hasElement(ElementKey key) {
+      if (classes.containsKey(key)) {
+         return true;
+      } else if (individuals.containsKey(key)) {
+         return true;
+      } else if (properties.containsKey(key)) {
+         return true;
+      } else if (elementsAnnotations.containsKey(key)) {
+         return true;
+      } else if (datatypes.containsKey(key)) {
+         return true;
+      } else {
+         return false;
+      }
+   }   
 
    /**
     * Return the Owl classes.

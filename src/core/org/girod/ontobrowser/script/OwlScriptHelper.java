@@ -829,7 +829,7 @@ public class OwlScriptHelper implements ScriptHelper {
          URI uri = individualKey.toURI();
          if (uri != null) {
             Individual individual = ontModel.createIndividual(uri.toString(), owlClass.getOntClass());
-            OwlIndividual owlIndividual = new OwlIndividual(owlClass, individual);
+            OwlIndividual owlIndividual = new OwlIndividual(owlClass, individual, schema);
             schema.addIndividual(owlIndividual);
 
             return owlIndividual.getKey();

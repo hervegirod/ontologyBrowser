@@ -45,14 +45,24 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import org.apache.jena.query.Dataset;
+import org.apache.jena.query.DatasetFactory;
 import org.apache.jena.query.Query;
 import org.apache.jena.query.QueryExecution;
 import org.apache.jena.query.QueryExecutionFactory;
 import org.apache.jena.query.QueryFactory;
 import org.apache.jena.query.QueryParseException;
+import org.apache.jena.query.ReadWrite;
 import org.apache.jena.query.ResultSet;
 import org.apache.jena.query.ResultSetFormatter;
 import org.apache.jena.rdf.model.InfModel;
+import org.apache.jena.update.UpdateExecutionFactory;
+import org.apache.jena.update.UpdateFactory;
+import org.apache.jena.update.UpdateProcessor;
+import org.apache.jena.update.UpdateRequest;
+import org.da.sparqlhelper.sparql.model.SparqlRequest;
+import org.da.sparqlhelper.sparql.parser.MalformedQueryException;
+import org.da.sparqlhelper.sparql.parser.SPARQLParser;
 import org.girod.ontobrowser.BrowserConfiguration;
 import org.girod.ontobrowser.gui.errors.SwingErrorLogger;
 import org.girod.ontobrowser.model.OwlSchema;
@@ -66,7 +76,7 @@ import org.mdiutil.io.FileUtilities;
 /**
  * A Sparql action, which executes a SPARQL query.
  *
- * @version 0.21
+ * @version 0.22
  */
 public class ExecuteSPARQLAction extends AbstractMDIAction {
    private final OwlSchema schema;
@@ -92,24 +102,7 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
       this.setDescription("Execute SPARQL", "Execute SPARQL");
    }
 
-   @Override
-   public void run() throws Exception {
-      InfModel model = schema.getEffectiveInfModel();
-      BrowserConfiguration conf = BrowserConfiguration.getInstance();
-      boolean addPrefix = conf.addPrefixInSPARQL;
-      if (conf.addGeoSPARQLPrefixInSPARQL) {
-         GeosparqlConfiguration.configure();
-      }
-      String queryAsString;
-      int offset = 0;
-      if (addPrefix && !helper.hasPrefix(sparql)) {
-         queryAsString = helper.addPrefixToRequest(sparql);
-         String[] lines = sparql.split("\r\n|\r|\n");
-         String[] lines2 = queryAsString.split("\r\n|\r|\n");
-         offset = lines2.length - lines.length;
-      } else {
-         queryAsString = sparql;
-      }
+   private void runQueryRequest(InfModel model, String queryAsString, int offset) {
       try {
          long initTime = System.currentTimeMillis();
          Query query = QueryFactory.create(queryAsString);
@@ -131,8 +124,70 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
          error.setVisible(true);
          this.exception = e;
          SparqlHistory.getInstance().addQuery(sparql, false);
-         
+
       } catch (Exception e) {
+         SwingErrorLogger logger = new SwingErrorLogger();
+         logger.showRuntimeException(e);
+         this.exception = e;
+         SparqlHistory.getInstance().addQuery(sparql, false);
+      }
+   }
+
+   private void runUpdateRequest(InfModel model, String queryAsString, int offset) {
+      try {
+         long initTime = System.currentTimeMillis();
+         UpdateRequest query = UpdateFactory.create(queryAsString);
+         Dataset dataset = DatasetFactory.wrap(model);
+         try {
+            dataset.begin(ReadWrite.WRITE);
+            UpdateProcessor qexec = UpdateExecutionFactory.create(query, dataset);
+            qexec.execute();
+            time = System.currentTimeMillis() - initTime;
+            dataset.commit();
+         } finally {
+            dataset.end();
+         }
+      } catch (QueryParseException e) {
+         SPARQLErrorWindow error = new SPARQLErrorWindow(sparql, offset, e);
+         error.setVisible(true);
+         this.exception = e;
+         SparqlHistory.getInstance().addQuery(sparql, false);
+
+      } catch (Exception e) {
+         SwingErrorLogger logger = new SwingErrorLogger();
+         logger.showRuntimeException(e);
+         this.exception = e;
+         SparqlHistory.getInstance().addQuery(sparql, false);
+      }
+   }
+
+   @Override
+   public void run() throws Exception {
+      InfModel model = schema.getEffectiveInfModel();
+      BrowserConfiguration conf = BrowserConfiguration.getInstance();
+      boolean addPrefix = conf.addPrefixInSPARQL;
+      if (conf.addGeoSPARQLPrefixInSPARQL) {
+         GeosparqlConfiguration.configure();
+      }
+      String queryAsString;
+      int offset = 0;
+      if (addPrefix && !helper.hasPrefix(sparql)) {
+         queryAsString = helper.addPrefixToRequest(sparql);
+         String[] lines = sparql.split("\r\n|\r|\n");
+         String[] lines2 = queryAsString.split("\r\n|\r|\n");
+         offset = lines2.length - lines.length;
+      } else {
+         queryAsString = sparql;
+      }
+      SPARQLParser sparqlParser = new SPARQLParser(schema.getDefaultPrefix());
+      try {
+         SparqlRequest request = sparqlParser.parseOperation(queryAsString);
+         if (request.isUpdateQuery()) {
+            runUpdateRequest(model, queryAsString, offset);
+         } else if (request.getSelectForm() != null) {
+            runQueryRequest(model, queryAsString, offset);
+         }
+      } catch (MalformedQueryException e) {
          SwingErrorLogger logger = new SwingErrorLogger();
          logger.showRuntimeException(e);
          this.exception = e;
@@ -180,7 +235,7 @@ public class ExecuteSPARQLAction extends AbstractMDIAction {
             if (time < 1000) {
                timeLbl.setText("SPARQL request performed in " + time + " ms");
             } else {
-               timeLbl.setText("SPARQL request performed in " + (float)(time /1000) + " s");
+               timeLbl.setText("SPARQL request performed in " + (float) (time / 1000) + " s");
             }
             builder.addVerticalDialogPart(timeLbl);
          }

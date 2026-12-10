@@ -37,7 +37,7 @@ import java.net.URI;
 /**
  * The value of an annotation on an element.
  *
- * @version 0.20
+ * @version 0.22
  */
 public interface AnnotationValue {
    public static final short LITERAL_TYPE = 0;
@@ -149,7 +149,7 @@ public interface AnnotationValue {
          this.annotation = annotation;
          this.element = element;
       }
-      
+
       /**
        * Return the associated annotation.
        *
@@ -158,7 +158,7 @@ public interface AnnotationValue {
       @Override
       public OwlAnnotation getAnnotation() {
          return annotation;
-      }      
+      }
 
       public NamedOwlElement getElement() {
          return element;
@@ -192,20 +192,30 @@ public interface AnnotationValue {
 
    public static class LiteralAnnotationValue implements AnnotationValue {
       private final String literal;
+      private final OwlDatatype datatype;
       private final String lang;
       private final OwlAnnotation annotation;
 
       public LiteralAnnotationValue(OwlAnnotation annotation, String literal) {
          this.literal = literal;
          this.lang = null;
+         this.datatype = null;
          this.annotation = annotation;
       }
-      
+
+      public LiteralAnnotationValue(OwlAnnotation annotation, OwlDatatype datatype, String literal) {
+         this.literal = literal;
+         this.datatype = datatype;
+         this.lang = null;
+         this.annotation = annotation;
+      }
+
       public LiteralAnnotationValue(OwlAnnotation annotation, String literal, String lang) {
          this.literal = literal;
+         this.datatype = null;
          this.lang = lang;
          this.annotation = annotation;
-      }      
+      }
       
       /**
        * Return the associated annotation.
@@ -215,20 +225,24 @@ public interface AnnotationValue {
       @Override
       public OwlAnnotation getAnnotation() {
          return annotation;
-      }           
+      }
 
       @Override
       public String toString() {
          if (lang == null) {
-            return literal;
-         } else {
+            if (datatype == null) {
+               return literal;
+            } else {
+               return "\"" + literal + "\"^^" + datatype.name;
+            }
+         } else {       
             return "\"" + literal + "\"@" + lang;
          }
       }
-      
+
       public String getLanguage() {
          return lang;
-      }      
+      }
 
       @Override
       public String getLiteral() {

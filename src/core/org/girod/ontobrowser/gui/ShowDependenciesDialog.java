@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023, 2024 Hervé Girod
+Copyright (c) 2023, 2024, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -64,7 +64,7 @@ import org.mdiutil.swing.GenericDialog;
 /**
  * This Dialog shows the dependencies of an element.
  *
- * @version 0.13
+ * @version 0.22
  */
 public class ShowDependenciesDialog extends GenericDialog implements MDIDialog {
    private NamedOwlElement element;

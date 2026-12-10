@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 Hervé Girod
+Copyright (c) 2023, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -38,31 +38,31 @@ import org.apache.jena.rdf.model.Resource;
 /**
  * Represents an Individual coming from a Resource.
  *
- * @version 0.13
+ * @version 0.22
  */
 public class OwlAutoIndividual extends OwlIndividual<Resource> {
    
-   public OwlAutoIndividual(Resource resource) {
-      super(resource);
+   public OwlAutoIndividual(Resource resource, OwlSchema schema) {
+      super(resource, schema);
    }     
    
-   public OwlAutoIndividual(Resource resource, String namespace) {
-      super(resource, namespace);
+   public OwlAutoIndividual(Resource resource, OwlSchema schema, String namespace) {
+      super(resource, schema, namespace);
    }       
 
-   public OwlAutoIndividual(OwlClass parentClass, Resource resource) {
-      super(parentClass, resource);
+   public OwlAutoIndividual(OwlClass parentClass, Resource resource, OwlSchema schema) {
+      super(parentClass, resource, schema);
    }
    
-   public OwlAutoIndividual(OwlClass parentClass, Resource resource, String namespace) {
-      super(parentClass, resource, namespace);
+   public OwlAutoIndividual(OwlClass parentClass, Resource resource, OwlSchema schema, String namespace) {
+      super(parentClass, resource, schema, namespace);
    }   
    
-   public OwlAutoIndividual(Map<ElementKey, OwlClass> parentClasses, Resource resource) {
-      super(parentClasses, resource);
+   public OwlAutoIndividual(Map<ElementKey, OwlClass> parentClasses, Resource resource, OwlSchema schema) {
+      super(parentClasses, resource, schema);
    }      
    
-   public OwlAutoIndividual(Map<ElementKey, OwlClass> parentClasses, Resource resource, String namespace) {
-      super(parentClasses, resource, namespace);
+   public OwlAutoIndividual(Map<ElementKey, OwlClass> parentClasses, Resource resource, OwlSchema schema, String namespace) {
+      super(parentClasses, resource, schema, namespace);
    }         
 }

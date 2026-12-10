@@ -35,6 +35,7 @@ package org.girod.ontobrowser.gui;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.SortedMap;
 import java.util.TreeMap;
 import javax.swing.DefaultListModel;
@@ -43,6 +44,7 @@ import org.girod.ontobrowser.model.ElementFilter;
 import org.girod.ontobrowser.model.ElementKey;
 import org.girod.ontobrowser.model.NamedOwlElement;
 import org.girod.ontobrowser.model.ObjectPropertyValue;
+import org.girod.ontobrowser.model.OwlAnnotation;
 import org.girod.ontobrowser.model.OwlClass;
 import org.girod.ontobrowser.model.OwlDatatype;
 import org.girod.ontobrowser.model.OwlDatatypeProperty;
@@ -56,7 +58,7 @@ import org.girod.ontobrowser.utils.SchemaUtils;
 /**
  * The dependencies helper.
  *
- * @version 0.19
+ * @version 0.22
  */
 public class DependenciesHelper {
    private final OwlSchema schema;
@@ -124,6 +126,100 @@ public class DependenciesHelper {
             }
          }
       }
+   }
+   
+   /**
+    * Create the dependencies list for an Owl annotation.
+    *
+    * @param element the element
+    * @filter the filter
+    */
+   private void createDependenciesList(OwlAnnotation theAnnotation, ElementFilter filter) {   
+      ElementKey annotationKey = theAnnotation.getKey();
+      // Classes which have the Annotation
+      model.addElement("Classes");
+      Map<ElementKey, OwlClass> mapc = new TreeMap<>();
+      Iterator<Entry<ElementKey, OwlClass>> it = schema.getOwlClasses().entrySet().iterator();
+      while (it.hasNext()) {
+         Entry<ElementKey, OwlClass> entry = it.next();
+         OwlClass theClass = entry.getValue();
+         if (theClass.hasAnnotation(annotationKey)) {
+            mapc.put(entry.getKey(), theClass);
+         }
+      }
+      Iterator<OwlClass> it2 = mapc.values().iterator();
+      while (it2.hasNext()) {
+         OwlClass theClass = it2.next();
+         model.addElement(theClass);
+      }    
+      
+      // Data Properties which have the Annotation
+      model.addElement("Data Properties");      
+      Map<ElementKey, OwlDatatypeProperty> mapd = new TreeMap<>();
+      Iterator<Entry<ElementKey, OwlDatatypeProperty>> itd = schema.getOwlDatatypeProperties().entrySet().iterator();
+      while (itd.hasNext()) {
+         Entry<ElementKey, OwlDatatypeProperty> entry = itd.next();
+         OwlDatatypeProperty property = entry.getValue();
+         if (property.hasAnnotation(annotationKey)) {
+            mapd.put(entry.getKey(), property);
+         }
+      }
+      Iterator<OwlDatatypeProperty> it5 = mapd.values().iterator();
+      while (it5.hasNext()) {
+         OwlDatatypeProperty property = it5.next();
+         model.addElement(property);
+      }      
+      
+      // Object Properties which have the Annotation
+      model.addElement("Object Properties");      
+      Map<ElementKey, OwlObjectProperty> mapo = new TreeMap<>();
+      Iterator<Entry<ElementKey, OwlObjectProperty>> ito = schema.getOwlObjectProperties().entrySet().iterator();
+      while (ito.hasNext()) {
+         Entry<ElementKey, OwlObjectProperty> entry = ito.next();
+         OwlObjectProperty property = entry.getValue();
+         if (property.hasAnnotation(annotationKey)) {
+            mapo.put(entry.getKey(), property);
+         }
+      }
+      Iterator<OwlObjectProperty> it6 = mapo.values().iterator();
+      while (it6.hasNext()) {
+         OwlObjectProperty property = it6.next();
+         model.addElement(property);
+      }          
+      
+      // Individuals which have the Annotation
+      model.addElement("Individuals");
+      Map<ElementKey, OwlIndividual> mapi = new TreeMap<>();
+      Iterator<Entry<ElementKey, OwlIndividual>> it3 = schema.getIndividuals().entrySet().iterator();
+      while (it3.hasNext()) {
+         Entry<ElementKey, OwlIndividual> entry = it3.next();
+         OwlIndividual individual = entry.getValue();
+         if (individual.hasAnnotation(annotationKey)) {
+            mapi.put(entry.getKey(), individual);
+         }
+      }
+      Iterator<OwlIndividual> it4 = mapi.values().iterator();
+      while (it4.hasNext()) {
+         OwlIndividual individual = it4.next();
+         model.addElement(individual);
+      }
+      
+      // Datatypes which have the Annotation
+      model.addElement("Datatypes");
+      Map<ElementKey, OwlDatatype> mapt = new TreeMap<>();
+      Iterator<Entry<ElementKey, OwlDatatype>> itt = schema.getDatatypes().entrySet().iterator();
+      while (itt.hasNext()) {
+         Entry<ElementKey, OwlDatatype> entry = itt.next();
+         OwlDatatype datatype = entry.getValue();
+         if (datatype.hasAnnotation(annotationKey)) {
+            mapt.put(entry.getKey(), datatype);
+         }
+      }
+      Iterator<OwlDatatype> it7 = mapt.values().iterator();
+      while (it7.hasNext()) {
+         OwlDatatype datatype = it7.next();
+         model.addElement(datatype);
+      }      
    }
 
    /**
@@ -401,6 +497,8 @@ public class DependenciesHelper {
          } else {
             createDependenciesList((OwlDatatypeProperty) theProperty);
          }
+      } else if (element instanceof OwlAnnotation) {       
+         createDependenciesList((OwlAnnotation) element, filter);
       }
 
    }

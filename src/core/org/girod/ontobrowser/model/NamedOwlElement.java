@@ -39,7 +39,7 @@ import java.util.Map;
 /**
  * Represents a named Owl element.
  *
- * @version 0.19
+ * @version 0.22
  * @param <T> the element type
  */
 public abstract class NamedOwlElement<T extends NamedOwlElement> extends AnnotatedElement implements NamedElement, Cloneable {
@@ -71,18 +71,33 @@ public abstract class NamedOwlElement<T extends NamedOwlElement> extends Annotat
       this.namespace = namespace;
       this.name = name;
    }
-   
-   public NamedOwlElement(String uri) {
+
+   public NamedOwlElement(String uri, OwlSchema schema) {
       super();
       int index = uri.indexOf("#");
       if (index != -1) {
          this.namespace = uri.substring(0, index + 1);
+         if (schema.hasPrefix(namespace)) {
+            this.prefix = schema.getPrefix(namespace);
+         }
          this.name = uri.substring(index + 1);
       } else {
-         this.namespace = "";
-         this.name = uri;
+         index = uri.lastIndexOf("/");
+         if (index != -1) {
+            this.namespace = uri.substring(0, index);
+            if (schema.hasPrefix(namespace)) {
+               this.namespace = schema.getPrefix(namespace);
+               this.name = uri.substring(index + 1);
+            } else {
+               this.namespace = "";
+               this.name = uri;
+            }
+         } else {
+            this.namespace = "";
+            this.name = uri;
+         }
       }
-   }   
+   }
 
    /**
     * Set if the element is foreign (does not belong to the default namespace - in the case where there is a default namespace.
@@ -97,7 +112,7 @@ public abstract class NamedOwlElement<T extends NamedOwlElement> extends Annotat
     * Return true if the element is foreign (does not belong to the default namespace - in the case where there is a default namespace.
     *
     * @return true if if the element is foreign
-    */   
+    */
    public boolean isForeign() {
       return isForeign;
    }

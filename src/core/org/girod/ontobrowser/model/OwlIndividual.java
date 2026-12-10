@@ -42,7 +42,7 @@ import org.apache.jena.rdf.model.Resource;
 /**
  * Represents an Individual.
  *
- * @version 0.19
+ * @version 0.22
  * @param <I> the type of the underlying class
  */
 public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndividual> {
@@ -52,36 +52,36 @@ public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndivi
    private final Map<ElementKey, List<ObjectPropertyValue>> objectTargetPropertyValues = new HashMap<>();
    private final Map<ElementKey, List<DatatypePropertyValue>> datatypePropertyValues = new HashMap<>();
 
-   public OwlIndividual(I individual) {
-      this(individual, individual.getNameSpace());
+   public OwlIndividual(I individual, OwlSchema schema) {
+      this(individual, schema, individual.getNameSpace());   
    }
 
-   public OwlIndividual(I individual, String namespace) {
+   public OwlIndividual(I individual, OwlSchema schema, String namespace) {
       super(namespace, individual.getLocalName());
       this.parentClasses = new HashMap<>();
-      this.individual = individual;
+      this.individual = individual;   
    }
 
-   public OwlIndividual(OwlClass parentClass, I individual) {
-      this(parentClass, individual, individual.getNameSpace());
+   public OwlIndividual(OwlClass parentClass, I individual, OwlSchema schema) {
+      this(parentClass, individual, schema, individual.getNameSpace());
    }
 
-   public OwlIndividual(OwlClass parentClass, I individual, String namespace) {
-      super(namespace, individual.getLocalName());
+   public OwlIndividual(OwlClass parentClass, I individual, OwlSchema schema, String namespace) {
+      super(individual.getURI(), schema);
       this.parentClasses = new HashMap<>();
       this.parentClasses.put(parentClass.getKey(), parentClass);
-      this.individual = individual;
+      this.individual = individual;    
       updateNameSpace();
    }
 
-   public OwlIndividual(Map<ElementKey, OwlClass> parentClasses, I individual) {
-      this(parentClasses, individual, individual.getNameSpace());
+   public OwlIndividual(Map<ElementKey, OwlClass> parentClasses, I individual, OwlSchema schema) {
+      this(parentClasses, individual, schema, individual.getNameSpace());      
    }
 
-   public OwlIndividual(Map<ElementKey, OwlClass> parentClasses, I individual, String namespace) {
-      super(individual.getURI());
+   public OwlIndividual(Map<ElementKey, OwlClass> parentClasses, I individual, OwlSchema schema, String namespace) {
+      super(individual.getURI(), schema);
       this.parentClasses = parentClasses;
-      this.individual = individual;
+      this.individual = individual;      
       updateNameSpace();
    }
 
@@ -127,18 +127,18 @@ public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndivi
    public Map<ElementKey, OwlClass> getParentClasses() {
       return parentClasses;
    }
-   
-   /** 
+
+   /**
     * Return true if this individual has a specified Class as a direct or indirect parent.
-    * 
+    *
     * @param classKey the potential class key
     * @param recursive true if the check should be recursive
     * @return true if this individual has a specified Class as a direct or indirect parent
-    */   
+    */
    public boolean hasParentClass(ElementKey classKey, boolean recursive) {
       boolean hasParent = parentClasses.containsKey(classKey);
       if (hasParent) {
-      return true;         
+         return true;
       } else if (!parentClasses.isEmpty() && recursive) {
          Iterator<OwlClass> it = parentClasses.values().iterator();
          while (it.hasNext()) {
@@ -153,8 +153,6 @@ public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndivi
          return false;
       }
    }
-   
-   
 
    /**
     * Add an object property value.
@@ -200,7 +198,7 @@ public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndivi
    public boolean hasDatatypePropertyValues() {
       return !datatypePropertyValues.isEmpty();
    }
-   
+
    /**
     * Return true if this class has data property values for a specified key.
     *
@@ -209,7 +207,7 @@ public class OwlIndividual<I extends Resource> extends NamedOwlElement<OwlIndivi
     */
    public boolean hasDatatypePropertyValues(ElementKey propertyKey) {
       return datatypePropertyValues.containsKey(propertyKey);
-   }   
+   }
 
    /**
     * Return true if this class has object property values.

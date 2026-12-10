@@ -6,6 +6,7 @@ Class-Path: lib/MDIFramework-swingAll.jar
             lib/jEditor.jar
             lib/jgraphx.jar
             lib/JGraphml.jar
+            lib/sparqlHelper.jar
             lib/scriptHelper.jar
             lib/scriptHelperGroovy.jar
             lib/scriptHelperSwing.jar

@@ -40,6 +40,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.StringTokenizer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JComponent;
 import javax.swing.JEditorPane;
 import javax.swing.JLabel;
@@ -54,9 +56,11 @@ import org.girod.ontobrowser.model.NamedOwlElement;
 /**
  * Used to wrap the text inside a table cell.
  *
- * @version 0.17
+ * @version 0.22
  */
 public class WordWrapCellRenderer extends JTextArea implements TableCellRenderer {
+   private static Pattern HTML_PAT = Pattern.compile("\\<html\\>(.*)\\</html\\>");
+   
    // see https://stackoverflow.com/questions/37768335/how-to-word-wrap-inside-a-jtable-row
    // see https://stackoverflow.com/questions/965023/how-to-wrap-lines-in-a-jtable-cell
    public WordWrapCellRenderer() {
@@ -159,7 +163,10 @@ public class WordWrapCellRenderer extends JTextArea implements TableCellRenderer
    }
 
    private String getText(JLabel label, int columnWidth, Font font, String text) {
-      boolean encloseHTML = text.startsWith("<html>");
+      Matcher m = HTML_PAT.matcher(text);
+      if (m.matches()) {
+         text = m.group(1);
+      }
       JLabel testLabel = new JLabel();
       FontMetrics metrics = testLabel.getFontMetrics(font);
       int charWidth = metrics.charWidth('A');
@@ -167,9 +174,7 @@ public class WordWrapCellRenderer extends JTextArea implements TableCellRenderer
       int count = 0;
       // see https://stackoverflow.com/questions/33937074/jtable-jtextarea-cell-wrapping/38932843#38932843
       StringBuilder buf = new StringBuilder();
-      if (!encloseHTML) {
-         buf.append("<html>");
-      }
+      buf.append("<html>");
       StringTokenizer tok = new StringTokenizer(text, "\n");
       while (tok.hasMoreTokens()) {
          String tk = tok.nextToken();
@@ -202,9 +207,7 @@ public class WordWrapCellRenderer extends JTextArea implements TableCellRenderer
             count = 0;
          }
       }
-      if (!encloseHTML) {
-         buf.append("</html>");
-      }
+      buf.append("</html>");
       return buf.toString();
    }
 }

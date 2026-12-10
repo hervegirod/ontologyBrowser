@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2021, 2022, 2023, 2024, 2025 Hervé Girod
+Copyright (c) 2021, 2022, 2023, 2024, 2025, 2026 Hervé Girod
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -43,6 +43,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import org.apache.jena.datatypes.DatatypeFormatException;
 import org.apache.jena.ontology.AllValuesFromRestriction;
+import org.apache.jena.ontology.AnnotationProperty;
 import org.apache.jena.ontology.CardinalityRestriction;
 import org.apache.jena.ontology.ConversionException;
 import org.apache.jena.ontology.DatatypeProperty;
@@ -71,6 +72,7 @@ import org.apache.jena.vocabulary.OWL;
 import org.apache.jena.vocabulary.OWL2;
 import org.girod.ontobrowser.BrowserConfiguration;
 import org.girod.ontobrowser.actions.AbstractWarningAction;
+import org.girod.ontobrowser.model.AnnotationValue;
 import org.girod.ontobrowser.model.ElementKey;
 import org.girod.ontobrowser.model.NamedOwlElement;
 import org.girod.ontobrowser.model.OwlAnnotation;
@@ -101,7 +103,7 @@ import org.girod.ontobrowser.utils.DatatypeUtils;
 /**
  * This class allows to extract the graph from an Owl model.
  *
- * @version 0.19
+ * @version 0.22
  */
 public class GraphExtractor extends AbstractWarningAction {
    private static final ElementKey TYPE_NS = ElementKey.create("http://www.w3.org/1999/02/22-rdf-syntax-ns#", "type");
@@ -222,8 +224,8 @@ public class GraphExtractor extends AbstractWarningAction {
    }
 
    /**
-    * Return the list of Owl classes which have an existing individual. There may be more than one of course. The getOntClass() method from Jena is not what we
-    * look for here because we will only have the first one in that case.
+    * Return the list of Owl classes which have an existing individual. There may be more than one of course. The getOntClass() method from
+    * Jena is not what we look for here because we will only have the first one in that case.
     *
     * @param individual the Individual
     * @return the list of Owl classes which have the specified individual
@@ -247,7 +249,7 @@ public class GraphExtractor extends AbstractWarningAction {
    public AnnotationsHelper getAnnotationsHelper() {
       return annotationsHelper;
    }
-   
+
    private String getNamespace(Individual individual) {
       String uri = individual.getURI();
       int index = uri.indexOf("#");
@@ -261,13 +263,17 @@ public class GraphExtractor extends AbstractWarningAction {
    private OwlIndividual createOwlIndividual(Map<ElementKey, OwlClass> parentClasses, Individual individual) {
       OwlIndividual owlIndividual;
       if (defaultNamespace == null) {
-         owlIndividual = new OwlDeclaredIndividual(parentClasses, individual);
+         owlIndividual = new OwlDeclaredIndividual(parentClasses, individual, graph);
+         ElementKey key = owlIndividual.getKey();
+         if (graph.hasIndividual(key)) {
+            owlIndividual = graph.getIndividual(key);
+         }
       } else {
          String namespace = getNamespace(individual);
          if (namespace.startsWith(namespaceFromFile)) {
-            owlIndividual = new OwlDeclaredIndividual(parentClasses, individual, defaultNamespace);
+            owlIndividual = new OwlDeclaredIndividual(parentClasses, individual, graph, defaultNamespace);
          } else {
-            owlIndividual = new OwlDeclaredIndividual(parentClasses, individual);
+            owlIndividual = new OwlDeclaredIndividual(parentClasses, individual, graph);
          }
       }
       setPrefix(owlIndividual);
@@ -336,16 +342,55 @@ public class GraphExtractor extends AbstractWarningAction {
             owlProp = addDatatypeProperty(thisProperty, nameSpace, equivalentProperties, domainClassToProperties, restrictions);
          } else if (thisProperty.isResource()) {
             Resource resource = thisProperty.asResource();
-            OwlAnnotation annotation = new OwlAnnotation(resource);
+//            OwlAnnotation annotation = new OwlAnnotation(resource);
+//            graph.addElementAnnotation(annotation);
+//            StmtIterator iterSmt = resource.listProperties();
+//            while (iterSmt.hasNext()) {
+//               Statement statement = iterSmt.next();
+//               Property predicate = statement.getPredicate();
+//               RDFNode node = statement.getObject();
+//               ElementKey theKey = ElementKey.create(predicate.getNameSpace(), predicate.getLocalName());
+//               annotationsHelper.addAnnotationValue(node, annotation, theKey);
+//            }
+         } else if (thisProperty.isAnnotationProperty()) {
+            AnnotationProperty annotationProperty = thisProperty.asAnnotationProperty();
+            OwlAnnotation annotation = new OwlAnnotation(annotationProperty);
             graph.addElementAnnotation(annotation);
-            StmtIterator iterSmt = resource.listProperties();
-            while (iterSmt.hasNext()) {
-               Statement statement = iterSmt.next();
-               Property predicate = statement.getPredicate();
-               RDFNode node = statement.getObject();
-               ElementKey theKey = ElementKey.create(predicate.getNameSpace(), predicate.getLocalName());
-               annotationsHelper.addAnnotationValue(node, annotation, theKey);
+         }
+         StmtIterator its = model.listStatements();
+         while (its.hasNext()) {
+            Statement statement = its.next();
+            Property predicate = statement.getPredicate();
+            if (predicate.isResource()) {
+               Resource predResource = predicate.asResource();
+               ElementKey key = new ElementKey(predResource.getNameSpace(), predResource.getLocalName());
+               if (predResource instanceof AnnotationProperty) {
+                  if (!graph.hasAnnotation(key)) {
+                     OwlAnnotation annotation = new OwlAnnotation((AnnotationProperty) predResource);
+                     graph.addElementAnnotation(annotation);
+                  }
+               } else if (predResource instanceof DatatypeProperty) {
+                  if (!graph.hasOwlProperty(key)) {
+                     OwlDatatypeProperty property = new OwlDatatypeProperty((DatatypeProperty) predResource, key.getNamespace(), key.getName());
+                     graph.addOwlProperty(property);
+                  }
+               } else if (predResource instanceof ObjectProperty) {
+                  if (!graph.hasOwlProperty(key)) {
+                     OwlObjectProperty property = new OwlObjectProperty((ObjectProperty) predResource, key.getNamespace(), key.getName());
+                     graph.addOwlProperty(property);
+                  }
+               }
             }
+//            RDFNode node = statement.getObject();
+//            if (node.toString().contains("POINT(")) {
+//               ElementKey key = ElementKey.create(predicate.getNameSpace(), predicate.getLocalName());
+//               System.out.println("Property: " + predicate.getURI());
+//               System.out.println("Value:    " + node.toString());
+//               if (graph.hasElement(key)) {
+//                  NamedOwlElement element = graph.getElement(key);
+//                  System.out.println(key +": " + element.getClass());
+//               }
+//            }
          }
          if (owlProp != null) {
             getRestrictions(thisProperty, owlProp);
@@ -389,6 +434,13 @@ public class GraphExtractor extends AbstractWarningAction {
       }
       if (!hasThingClass && addThingClass) {
          graph.addOwlClass(owlThingClass);
+      }
+
+      ExtendedIterator annotIt = model.listAnnotationProperties();
+      while (annotIt.hasNext()) {
+         AnnotationProperty annot = (AnnotationProperty) annotIt.next();
+         ElementKey theKey = ElementKey.create(annot.getNameSpace(), annot.getLocalName());
+         graph.getOrCreateAnnotation(theKey);
       }
 
       Iterator<OwlProperty> it2 = graph.getOwlProperties().values().iterator();
@@ -443,6 +495,7 @@ public class GraphExtractor extends AbstractWarningAction {
                }
             }
 
+            List<WrappedNullAnnotationValue> wrappedNullAnnotationValues = new ArrayList<>();
             StmtIterator stmts = model.listStatements();
             while (stmts.hasNext()) {
                Statement stmt = stmts.next();
@@ -457,15 +510,60 @@ public class GraphExtractor extends AbstractWarningAction {
                      Resource subjectResource = subject.asResource();
                      String namespace2 = graph.getNamespace(subjectResource);
                      ElementKey subjectKey = ElementKey.create(namespace2, subjectResource.getLocalName());
-                     if (graph.hasOwlClass(objectKey) && !graph.hasIndividual(subjectKey)) {
-                        OwlClass owlClass = graph.getOwlClass(objectKey);
-                        OwlIndividual individual = new OwlAutoIndividual(owlClass, subjectResource, namespace2);
-                        graph.addIndividual(individual);
+                     if (graph.hasOwlClass(objectKey)) {
+                        if (!graph.hasIndividual(subjectKey)) {
+                           OwlClass owlClass = graph.getOwlClass(objectKey);
+                           if (!owlClass.isConstructionDefinitionClass()) {
+                              OwlIndividual individual = new OwlAutoIndividual(owlClass, subjectResource, graph, namespace2);
+                              ElementKey key = individual.getKey();
+                              if (!graph.hasIndividual(key)) {
+                                 graph.addIndividual(individual);
+                                 StmtIterator iterSmt = subjectResource.listProperties();
+                                 while (iterSmt.hasNext()) {
+                                    Statement statement = iterSmt.next();
+                                    RDFNode node = statement.getObject();
+                                    Property predicate = statement.getPredicate();
+                                    ElementKey theKey = ElementKey.create(predicate.getNameSpace(), predicate.getLocalName());
+                                    if (!graph.hasOwlProperty(theKey)) {
+                                       OwlAnnotation annotation = graph.getOrCreateAnnotation(theKey);
+                                       AnnotationValue annValue = annotationsHelper.addAnnotationValue(node, individual, annotation);
+                                       if (annValue == null) {
+                                          wrappedNullAnnotationValues.add(new WrappedNullAnnotationValue(node, individual, annotation));
+                                       }
+                                    }
+                                 }
+                              }
+                           }
+                        }
+                     } else if (isOwlClass(objectKey)) {
+                        OwlClass owlClass = new OwlClass(objectKey);
+                        graph.addOwlClass(owlClass);
+                        if (!graph.hasIndividual(subjectKey)) {
+                           if (!owlClass.isConstructionDefinitionClass()) {
+                              OwlIndividual individual = new OwlAutoIndividual(owlClass, subjectResource, graph, namespace2);
+                              graph.addIndividual(individual);
+                              StmtIterator iterSmt = subjectResource.listProperties();
+                              while (iterSmt.hasNext()) {
+                                 Statement statement = iterSmt.next();
+                                 RDFNode node = statement.getObject();
+                                 Property predicate = statement.getPredicate();
+                                 ElementKey theKey = ElementKey.create(predicate.getNameSpace(), predicate.getLocalName());
+                                 if (!graph.hasOwlProperty(theKey)) {
+                                    OwlAnnotation annotation = graph.getOrCreateAnnotation(theKey);
+                                    annotationsHelper.addAnnotationValue(node, individual, annotation);
+                                 }
+                              }
+                           }
+                        }
                      }
                   }
                }
             }
-
+            Iterator<WrappedNullAnnotationValue> itna = wrappedNullAnnotationValues.iterator();
+            while (itna.hasNext()) {
+               WrappedNullAnnotationValue wann = itna.next();
+               AnnotationValue annValue = annotationsHelper.addAnnotationValue(wann.node, wann.owlIndividual, wann.annotation);
+            }
          } catch (ConversionException ex) {
             this.addError(ex);
          }
@@ -565,6 +663,10 @@ public class GraphExtractor extends AbstractWarningAction {
 
       return graph;
    }
+   
+   private boolean isOwlClass(ElementKey objectKey) {
+      return ! objectKey.isConstructionDefinitionClass();
+   }
 
    private void addClassToGraph(OntClass thisClass, OwlClass owlThingClass) {
       if (thisClass.getLocalName() == null) {
@@ -622,8 +724,8 @@ public class GraphExtractor extends AbstractWarningAction {
    }
 
    private OwlProperty addDatatypeProperty(OntProperty thisProperty, String nameSpace,
-           Map<ElementKey, Set<ElementKey>> equivalentProperties, Map<ElementKey, Set<ElementKey>> domainClassToProperties,
-           List<OwlRestriction> restrictions) {
+      Map<ElementKey, Set<ElementKey>> equivalentProperties, Map<ElementKey, Set<ElementKey>> domainClassToProperties,
+      List<OwlRestriction> restrictions) {
       try {
          DatatypeProperty datatypeProperty = thisProperty.asDatatypeProperty();
          OwlDatatypeProperty owlProperty = new OwlDatatypeProperty(datatypeProperty, nameSpace, thisProperty.getLocalName());
@@ -685,8 +787,8 @@ public class GraphExtractor extends AbstractWarningAction {
    }
 
    private OwlProperty addObjectProperty(OntProperty thisProperty, String nameSpace,
-           Map<ElementKey, Set<ElementKey>> equivalentProperties, Map<ElementKey, Set<ElementKey>> domainClassToProperties,
-           Map<ElementKey, Set<ElementKey>> rangeClassToProperties, List<OwlRestriction> restrictions) {
+      Map<ElementKey, Set<ElementKey>> equivalentProperties, Map<ElementKey, Set<ElementKey>> domainClassToProperties,
+      Map<ElementKey, Set<ElementKey>> rangeClassToProperties, List<OwlRestriction> restrictions) {
       try {
          ObjectProperty objProperty = thisProperty.asObjectProperty();
          OwlObjectProperty owlProperty = new OwlObjectProperty(objProperty, nameSpace, thisProperty.getLocalName());
@@ -1114,7 +1216,7 @@ public class GraphExtractor extends AbstractWarningAction {
    }
 
    private void addDependencies(OwlSchema graph, List<OwlRestriction> restrictions, Map<ElementKey, Set<ElementKey>> domainClassToProperties,
-           Map<ElementKey, Set<ElementKey>> rangeClassToProperties) {
+      Map<ElementKey, Set<ElementKey>> rangeClassToProperties) {
       Map<ElementKey, OwlProperty> modelProps = graph.getOwlProperties();
       Map<ElementKey, OwlClass> classes = graph.getOwlClasses();
 
@@ -1256,8 +1358,19 @@ public class GraphExtractor extends AbstractWarningAction {
       }
    }
 
-   private static class WrappedValue {
+   private static class WrappedNullAnnotationValue {
+      private final RDFNode node;
+      private final OwlIndividual owlIndividual;
+      private final OwlAnnotation annotation;
 
+      private WrappedNullAnnotationValue(RDFNode node, OwlIndividual owlIndividual, OwlAnnotation annotation) {
+         this.node = node;
+         this.owlIndividual = owlIndividual;
+         this.annotation = annotation;
+      }
+   }
+
+   private static class WrappedValue {
       private final Object value;
       private final boolean exist;
 
