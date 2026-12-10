@@ -12,7 +12,7 @@
  - Use sparqlHelper 0.9.9.4
  - Use MDIUtilities 1.3.32
  - Fix the namespace of Owl element sometimes  being incorrect
- - Fix the SPARQL execution not working with udate queries
+ - Fix the SPARQL execution not working with update queries
  - Add a Copy URI to Clipboard option to elements in the tree
 
 # 0.21
