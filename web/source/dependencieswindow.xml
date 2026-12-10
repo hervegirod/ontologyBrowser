@@ -15,7 +15,7 @@
       <li>The object properties associated with the Class, for the domain or the range of the property</li>
       <li>The elements used in equivalent expressions for this Class</li>
       <li>The Classes for which this Class is used in equivalent expressions</li>
-      <li>The individuals associated with the Class</li>
+      <li>The Individuals which have the Class as a Parent</li>
    </ul>
    <img id="classDependencies" />
 
@@ -45,6 +45,16 @@
       <li>The Classes for which this Individual is used in equivalent expressions</li>
    </ul>
    <img id="individualDependencies" />
+   
+   <title title="Annotations dependencies" />
+   The dependencies for an Annotation show:
+   <ul>
+      <li>The Classes which have the Annotation</li>
+      <li>The Data properties which have the Annotation</li>
+      <li>The Object properties which have the Annotation</li>
+      <li>The Individuals which have the Annotation</li>
+      <li>The Datatypes which have the Annotation</li>
+   </ul>
 
    <cat id="browser" />
 </article>

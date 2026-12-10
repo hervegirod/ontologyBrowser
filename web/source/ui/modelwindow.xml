@@ -55,7 +55,8 @@
    <img id="classMenu" />
    <ul>
       <li>Show Dependencies: show the <ref id="Dependencies window" desc="dependencies" /> of the Class</li>
-      <li>Copy to Clipboard: copy the Class IRI to the system Clipboard</li>
+      <li>Copy to Clipboard: copy the Class prefix and name to the system Clipboard</li>
+      <li>Copy IRI to Clipboard: copy the Class IRI to the system Clipboard</li>
       <li>Export Class: export the Class and its associated Classes / Individuals and Properties as a GraphML diagram</li>
       <li>Show Class in yEd: open the Class and its associated Classes / Individuals and Properties in <ref id="yEd"/></li>
    </ul>
@@ -70,7 +71,8 @@
    <img id="packageMenu" />
    <ul>
       <li>Show Dependencies: show the <ref id="Dependencies window" desc="dependencies" /> of the Class</li>
-      <li>Copy to Clipboard: copy the Class IRI to the system Clipboard</li>
+      <li>Copy to Clipboard: copy the Class prefix and name to the system Clipboard</li>
+      <li>Copy IRI to Clipboard: copy the Class IRI to the system Clipboard</li>
       <li>Export Package: export the Package and its associated Classes / Individuals and Properties as a GraphML diagram</li>
       <li>Show Package in yEd: open the Package and its associated Classes / Individuals and Properties in <ref id="yEd"/></li>
    </ul>
@@ -84,7 +86,8 @@
    <img id="propertyMenu" />
    <ul>
       <li>Show Dependencies: show the <ref id="Dependencies window" desc="dependencies" /> of the Property</li>
-      <li>Copy to Clipboard: copy the Property IRI to the system Clipboard</li>
+      <li>Copy to Clipboard: copy the Class prefix and name to the system Clipboard</li>
+      <li>Copy IRI to Clipboard: copy the Class IRI to the system Clipboard</li>
    </ul>
 
    <title title="Annotations tab" />
@@ -100,7 +103,8 @@
    <img id="individualMenu" />
    <ul>
       <li>Show Dependencies: show the <ref id="Dependencies window" desc="dependencies" /> of the Individual</li>
-      <li>Copy to Clipboard: copy the Individual IRI to the system Clipboard</li>
+      <li>Copy to Clipboard: copy the Class prefix and name to the system Clipboard</li>
+      <li>Copy IRI to Clipboard: copy the Class IRI to the system Clipboard</li>
    </ul>
 
    <title title="element comments" />
