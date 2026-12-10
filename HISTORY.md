@@ -1,5 +1,20 @@
 # History
 
+# 0.22
+ - Fix cases where classes used in imported schemas where not seen
+ - Fix cases where annotations used in imported schemas where not seen
+ - Fix cases where individuals were wrongly created in the browser tree
+ - Fix cases where some datatypes where not created in the browser tree
+ - Fix cases where the width of cells in the browser for annotations was incorrect, leading to incorrect line breaks inside the text
+ - Add the skos schema in built-in schemas
+ - Fix the way the SchemaResolver resolves uris to local ontologies
+ - Show dependencies for Annotations
+ - Use sparqlHelper 0.9.9.4
+ - Use MDIUtilities 1.3.32
+ - Fix the namespace of Owl element sometimes  being incorrect
+ - Fix the SPARQL execution not working with udate queries
+ - Add a Copy URI to Clipboard option to elements in the tree
+
 # 0.21
  - Use MDIFramework 1.4.16.4
  - Use MDIUtilities 1.3.30
