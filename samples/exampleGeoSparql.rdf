@@ -1,0 +1,458 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.w3.org/2002/07/owl"
+     xmlns:eg="http://example.com/geo-demo/"
+     xmlns:geo="http://www.opengis.net/ont/geosparql#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:sdo="https://schema.org/"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:dcat="http://www.w3.org/ns/dcat#"
+     xmlns:locn="http://www.w3.org/ns/locn#"
+     xmlns:qudt="http://qudt.org/schema/qudt/"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:unit="http://qudt.org/vocab/unit/"
+     xmlns:vcard="http://www.w3.org/2006/vcard/ns#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <Ontology/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.com/geo-demo/hasFeatureCategory -->
+
+    <AnnotationProperty rdf:about="http://example.com/geo-demo/hasFeatureCategory"/>
+    
+
+
+    <!-- http://qudt.org/schema/qudt/numericValue -->
+
+    <AnnotationProperty rdf:about="http://qudt.org/schema/qudt/numericValue"/>
+    
+
+
+    <!-- http://qudt.org/schema/qudt/unit -->
+
+    <AnnotationProperty rdf:about="http://qudt.org/schema/qudt/unit"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#asWKT -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#asWKT"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasArea -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasArea"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasBoundingBox -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasBoundingBox"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasCentroid -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasCentroid"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasDefaultGeometry -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasDefaultGeometry"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasGeometry -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasLength -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasLength"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasMetricArea -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasMetricArea"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasMetricLength -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasMetricLength"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasMetricPerimeterLength -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasMetricPerimeterLength"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasMetricVolume -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasMetricVolume"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasPerimeterLength -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasPerimeterLength"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasSpatialResolution -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasSpatialResolution"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#hasVolume -->
+
+    <AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasVolume"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#prefLabel -->
+
+    <AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#preferredLabel -->
+
+    <AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#preferredLabel"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#wktLiteral -->
+
+    <rdfs:Datatype rdf:about="http://www.opengis.net/ont/geosparql#wktLiteral"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#Feature -->
+
+    <Class rdf:about="http://www.opengis.net/ont/geosparql#Feature"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#Geometry -->
+
+    <Class rdf:about="http://www.opengis.net/ont/geosparql#Geometry"/>
+    
+
+
+    <!-- http://www.opengis.net/ont/geosparql#SpatialObject -->
+
+    <Class rdf:about="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.com/geo-demo/lake-x -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/lake-x">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <eg:hasFeatureCategory rdf:resource="http://example.com/cat/lake"/>
+        <geo:hasMetricArea rdf:datatype="http://www.w3.org/2001/XMLSchema#double">92600.0</geo:hasMetricArea>
+        <geo:hasMetricVolume rdf:datatype="http://www.w3.org/2001/XMLSchema#double">600000.0</geo:hasMetricVolume>
+        <skos:prefLabel>Lake X</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/moreton-island -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/moreton-island">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+        <geo:hasMetricPerimeterLength rdf:datatype="http://www.w3.org/2001/XMLSchema#double">92367.0</geo:hasMetricPerimeterLength>
+        <geo:hasPerimeterLength>
+            <rdf:Description>
+                <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#float">92.367</qudt:numericValue>
+                <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloM"/>
+            </rdf:Description>
+        </geo:hasPerimeterLength>
+        <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://en.wikipedia.org/wiki/Moreton_Island</rdfs:seeAlso>
+        <skos:prefLabel>Moreton Island</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x1 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x1">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+        <skos:prefLabel>Object X1</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x10 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x10">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasArea>
+            <rdf:Description>
+                <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.7</qudt:numericValue>
+                <qudt:unit rdf:resource="http://qudt.org/vocab/unit/HA"/>
+            </rdf:Description>
+        </geo:hasArea>
+        <geo:hasBoundingBox>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">&lt;http://www.opengis.net/def/crs/EPSG/0/4326&gt; POLYGON ((149.060 -35.236, 149.060 -35.236)))</geo:asWKT>
+            </rdf:Description>
+        </geo:hasBoundingBox>
+        <geo:hasCentroid>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT (149.06017 -35.23612)</geo:asWKT>
+            </rdf:Description>
+        </geo:hasCentroid>
+        <geo:hasDefaultGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">&lt;http://www.opengis.net/def/crs/EPSG/0/4326&gt; POLYGON ((149.0601 -35.2361, 149.0601 -35.2361)))</geo:asWKT>
+            </rdf:Description>
+        </geo:hasDefaultGeometry>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">&lt;http://www.opengis.net/def/crs/EPSG/0/4326&gt; POLYGON ((149.06016 -35.23610, 149.06016 -35.23610)))</geo:asWKT>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <geo:hasLength>
+            <rdf:Description>
+                <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">355</qudt:numericValue>
+                <qudt:unit rdf:resource="http://qudt.org/vocab/unit/M"/>
+            </rdf:Description>
+        </geo:hasLength>
+        <geo:hasMetricArea rdf:datatype="http://www.w3.org/2001/XMLSchema#double">87000.0</geo:hasMetricArea>
+        <geo:hasMetricLength rdf:datatype="http://www.w3.org/2001/XMLSchema#double">355.0</geo:hasMetricLength>
+        <geo:hasMetricSpatialResolution rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.0</geo:hasMetricSpatialResolution>
+        <geo:hasMetricVolume rdf:datatype="http://www.w3.org/2001/XMLSchema#double">624432.0</geo:hasMetricVolume>
+        <geo:hasSpatialResolution>
+            <rdf:Description>
+                <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</qudt:numericValue>
+                <qudt:unit rdf:resource="http://qudt.org/vocab/unit/M"/>
+            </rdf:Description>
+        </geo:hasSpatialResolution>
+        <geo:hasVolume>
+            <rdf:Description>
+                <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">624432</qudt:numericValue>
+                <qudt:unit rdf:resource="http://qudt.org/vocab/unit/M3"/>
+            </rdf:Description>
+        </geo:hasVolume>
+        <skos:preferredLabel>Feature X10</skos:preferredLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x2 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x2">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <skos:prefLabel>Feature X2</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x3 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x3">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT (141.0068201 -28.9911208)</geo:asWKT>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <skos:prefLabel>Feature X3</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x4 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x4">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))</geo:asWKT>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <geo:hasMetricArea rdf:datatype="http://www.w3.org/2001/XMLSchema#double">89000.0</geo:hasMetricArea>
+        <skos:prefLabel>Feature X4</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x5 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x5">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasArea>
+            <rdf:Description>
+                <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#double">220000.0</qudt:numericValue>
+                <qudt:unit rdf:resource="http://qudt.org/vocab/unit/AC"/>
+            </rdf:Description>
+        </geo:hasArea>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))</geo:asWKT>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <skos:prefLabel>Feature X5</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x6 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x6">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))</geo:asWKT>
+                <rdfs:comment>Unofficial boundary as actually used by everyone</rdfs:comment>
+                <rdfs:label>Unofficial boundary</rdfs:label>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))</geo:asWKT>
+                <rdfs:comment>Official boundary from the Department of Xxx</rdfs:comment>
+                <rdfs:label>Official boundary</rdfs:label>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <skos:prefLabel>Feature X6</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x7 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x7">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))</geo:asWKT>
+                <geo:hasMetricSpatialResolution rdf:datatype="http://www.w3.org/2001/XMLSchema#double">100.0</geo:hasMetricSpatialResolution>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT (141.0068201 -28.9911208)</geo:asWKT>
+                <geo:hasMetricSpatialResolution rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.0</geo:hasMetricSpatialResolution>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <skos:prefLabel>Feature X7</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x8 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x8">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasCentroid>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT (149.06017784 -35.23612321)</geo:asWKT>
+            </rdf:Description>
+        </geo:hasCentroid>
+        <geo:hasGeometry>
+            <rdf:Description>
+                <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))</geo:asWKT>
+            </rdf:Description>
+        </geo:hasGeometry>
+        <skos:prefLabel>Feature X8</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x9 -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x9">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <geo:hasGeometry rdf:resource="http://example.com/geo-demo/x-geo"/>
+        <skos:prefLabel>Feature X9</skos:prefLabel>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/x9-geo -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/x9-geo">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+        <geo:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT (141.0068201 -28.9911208)</geo:asWKT>
+        <geo:hasMetricArea rdf:datatype="http://www.w3.org/2001/XMLSchema#double">87000.0</geo:hasMetricArea>
+    </NamedIndividual>
+    
+
+
+    <!-- http://example.com/geo-demo/y -->
+
+    <NamedIndividual rdf:about="http://example.com/geo-demo/y">
+        <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+        <skos:prefLabel>Geometry Y</skos:prefLabel>
+    </NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

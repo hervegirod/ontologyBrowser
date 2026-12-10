@@ -1,0 +1,389 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:inav="http://localhost/INAV"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:owlgred="http://lumii.lv/2011/1.0/owlgred#"
+    xmlns:INAV="http://localhost/INAV#"
+    xmlns:geo="http://www.opengis.net/ont/geosparql#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:sf="http://www.opengis.net/ont/sf#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <owl:Ontology rdf:about="http://localhost/INAV"/>
+  <owl:Class rdf:about="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:Class rdf:about="http://localhost/INAV#AlarmType">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://localhost/INAV#Event"/>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#FlightPlan">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:allValuesFrom>
+          <owl:Class rdf:about="http://localhost/INAV#Waypoint"/>
+        </owl:allValuesFrom>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://localhost/INAV#hasWaypoint"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://localhost/INAV#Line"/>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#Waypoint">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://localhost/INAV#Point"/>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#Aircraft">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://www.opengis.net/ont/geosparql#Feature"/>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#Environment">
+    <owl:disjointWith rdf:resource="http://localhost/INAV#Event"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#Alarm">
+    <rdfs:subClassOf rdf:resource="http://localhost/INAV#Event"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#Point">
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="http://localhost/INAV#Environment"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#Line">
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="http://localhost/INAV#Environment"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://localhost/INAV#WaypointType">
+    <rdfs:subClassOf rdf:resource="http://localhost/INAV#Environment"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#hasFlightPlan">
+    <rdfs:range>
+      <owl:Restriction>
+        <owl:onClass rdf:resource="http://localhost/INAV#FlightPlan"/>
+        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+        >1</owl:maxQualifiedCardinality>
+        <owl:onProperty rdf:resource="http://localhost/INAV#hasFlightPlan"/>
+      </owl:Restriction>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Aircraft"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://localhost/INAV#isFlightPlanOf"/>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#hasPoint">
+    <rdfs:range rdf:resource="http://localhost/INAV#Point"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Line"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#hasWaypoint">
+    <rdfs:range>
+      <owl:Restriction>
+        <owl:someValuesFrom rdf:resource="http://localhost/INAV#Waypoint"/>
+        <owl:onProperty rdf:resource="http://localhost/INAV#hasWaypoint"/>
+      </owl:Restriction>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://localhost/INAV#FlightPlan"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://localhost/INAV#isWaypointFrom"/>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#hasWaypointType">
+    <rdfs:range>
+      <owl:Restriction>
+        <owl:onClass rdf:resource="http://localhost/INAV#WaypointType"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+        >1</owl:qualifiedCardinality>
+        <owl:onProperty rdf:resource="http://localhost/INAV#hasWaypointType"/>
+      </owl:Restriction>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Waypoint"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#hasAlarmType">
+    <rdfs:range>
+      <owl:Restriction>
+        <owl:allValuesFrom rdf:resource="http://localhost/INAV#AlarmType"/>
+        <owl:onProperty rdf:resource="http://localhost/INAV#hasAlarmType"/>
+      </owl:Restriction>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Alarm"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#isFlightPlanOf">
+    <rdfs:range>
+      <owl:Restriction>
+        <owl:onClass rdf:resource="http://localhost/INAV#Aircraft"/>
+        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+        >1</owl:maxQualifiedCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://localhost/INAV#isWaypointFrom"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://localhost/INAV#FlightPlan"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#isWaypointFrom">
+    <rdfs:range rdf:resource="http://localhost/INAV#FlightPlan"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Waypoint"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://localhost/INAV#hasAlarms">
+    <rdfs:range>
+      <owl:Restriction>
+        <owl:someValuesFrom rdf:resource="http://localhost/INAV#Alarm"/>
+        <owl:onProperty rdf:resource="http://localhost/INAV#hasAlarms"/>
+      </owl:Restriction>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Aircraft"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#AlarmNumber">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Alarm"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#AlarmMessage">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Alarm"/>
+    <rdfs:subPropertyOf>
+      <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#topDataProperty">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+      </rdf:Description>
+    </rdfs:subPropertyOf>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#SpeedNorth">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Aircraft"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#SpeedVertical">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Aircraft"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#Altitude">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Aircraft"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#WaypointOrientation">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Waypoint"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#Label">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://localhost/INAV#SpeedEast">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:domain rdf:resource="http://localhost/INAV#Aircraft"/>
+  </owl:DatatypeProperty>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_5">
+    <INAV:Label>ac_5</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_5ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(126.4360122680664 166.79971313476562)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_9">
+    <INAV:Label>ac_9</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_9ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(128.3645782470703 166.38531494140625)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:WaypointType rdf:about="http://localhost/INAV#ATT">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </INAV:WaypointType>
+  <owl:AnnotationProperty rdf:about="http://lumii.lv/2011/1.0/owlgred#Container"/>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_16">
+    <INAV:Label>ac_16</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_16ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.53129577636719 167.55690002441406)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_1">
+    <INAV:Label>ac_1</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_1ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(128.29270935058594 167.90731811523438)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_12">
+    <INAV:Label>ac_12</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_12ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.92789459228516 168.6092987060547)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_6">
+    <INAV:Label>ac_6</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_6ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(129.7804412841797 168.72979736328125)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <owl:AnnotationProperty rdf:about="http://localhost/INAV#hasPointGeometry">
+    <rdfs:subPropertyOf>
+      <owl:AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    </rdfs:subPropertyOf>
+  </owl:AnnotationProperty>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_17">
+    <INAV:Label>ac_17</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_17ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.1429443359375 169.50799560546875)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_2">
+    <INAV:Label>ac_2</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_2ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.15286254882812 168.25289916992188)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_13">
+    <INAV:Label>ac_13</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_13ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.97245025634766 167.7443084716797)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_3">
+    <INAV:Label>ac_3</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_3ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(126.75872802734375 167.4880828857422)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_7">
+    <INAV:Label>ac_7</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_7ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.55237579345703 166.7113037109375)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_14">
+    <INAV:Label>ac_14</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_14ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.25226593017578 166.71791076660156)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_10">
+    <INAV:Label>ac_10</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_10ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(128.7141571044922 168.89805603027344)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:WaypointType rdf:about="http://localhost/INAV#NAV">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </INAV:WaypointType>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_18">
+    <INAV:Label>ac_18</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_18ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(128.7130889892578 166.38331604003906)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_4">
+    <INAV:Label>ac_4</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_4ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.9696044921875 167.9864501953125)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <owl:AnnotationProperty rdf:about="http://localhost/INAV#hasExactGeometry">
+    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <rdfs:subPropertyOf>
+      <owl:AnnotationProperty rdf:about="http://www.opengis.net/ont/geosparql#hasDefaultGeometry"/>
+    </rdfs:subPropertyOf>
+  </owl:AnnotationProperty>
+  <owl:AllDifferent>
+    <owl:distinctMembers rdf:parseType="Collection">
+      <INAV:AlarmType rdf:about="http://localhost/INAV#AmberAlarm">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+      </INAV:AlarmType>
+      <INAV:AlarmType rdf:about="http://localhost/INAV#RedAlarm">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+      </INAV:AlarmType>
+      <INAV:AlarmType rdf:about="http://localhost/INAV#WhiteAlarm">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+      </INAV:AlarmType>
+    </owl:distinctMembers>
+  </owl:AllDifferent>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_8">
+    <INAV:Label>ac_8</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_8ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.87300872802734 166.84921264648438)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_15">
+    <INAV:Label>ac_15</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_15ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(128.64378356933594 166.4414520263672)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_11">
+    <INAV:Label>ac_11</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_11ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(129.35511779785156 168.52195739746094)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_0">
+    <INAV:Label>ac_0</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_0ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(127.82464599609375 166.4586639404297)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+  <INAV:Aircraft rdf:about="http://localhost/INAV#ac_19">
+    <INAV:Label>ac_19</INAV:Label>
+    <INAV:hasExactGeometry>
+      <INAV:Point rdf:about="http://localhost/INAV#ac_19ExactGeom">
+        <INAV:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral"
+        >POINT(126.79232025146484 168.64495849609375)</INAV:asWKT>
+      </INAV:Point>
+    </INAV:hasExactGeometry>
+  </INAV:Aircraft>
+</rdf:RDF>

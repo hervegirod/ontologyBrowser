@@ -1,0 +1,279 @@
+@prefix eg: <http://example.com/geo-demo/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sdo: <https://schema.org/> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <http://www.w3.org/2002/07/owl#> .
+
+[ rdf:type owl:Ontology
+ ] .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://example.com/geo-demo/hasFeatureCategory
+eg:hasFeatureCategory rdf:type owl:AnnotationProperty .
+
+
+###  http://qudt.org/schema/qudt/numericValue
+qudt:numericValue rdf:type owl:AnnotationProperty .
+
+
+###  http://qudt.org/schema/qudt/unit
+qudt:unit rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#asWKT
+geo:asWKT rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasArea
+geo:hasArea rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasBoundingBox
+geo:hasBoundingBox rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasCentroid
+geo:hasCentroid rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasDefaultGeometry
+geo:hasDefaultGeometry rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasGeometry
+geo:hasGeometry rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasLength
+geo:hasLength rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasMetricArea
+geo:hasMetricArea rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasMetricLength
+geo:hasMetricLength rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasMetricPerimeterLength
+geo:hasMetricPerimeterLength rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution
+geo:hasMetricSpatialResolution rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasMetricVolume
+geo:hasMetricVolume rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasPerimeterLength
+geo:hasPerimeterLength rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasSpatialResolution
+geo:hasSpatialResolution rdf:type owl:AnnotationProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#hasVolume
+geo:hasVolume rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+skos:prefLabel rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#preferredLabel
+skos:preferredLabel rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.opengis.net/ont/geosparql#wktLiteral
+geo:wktLiteral rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.opengis.net/ont/geosparql#Feature
+geo:Feature rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/geosparql#Geometry
+geo:Geometry rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/geosparql#SpatialObject
+geo:SpatialObject rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.com/geo-demo/lake-x
+eg:lake-x rdf:type owl:NamedIndividual ,
+                   geo:Feature ;
+          eg:hasFeatureCategory <http://example.com/cat/lake> ;
+          geo:hasMetricArea "92600.0"^^xsd:double ;
+          geo:hasMetricVolume "600000.0"^^xsd:double ;
+          skos:prefLabel "Lake X" .
+
+
+###  http://example.com/geo-demo/moreton-island
+eg:moreton-island rdf:type owl:NamedIndividual ,
+                           geo:SpatialObject ;
+                  geo:hasMetricPerimeterLength "92367.0"^^xsd:double ;
+                  geo:hasPerimeterLength [ qudt:numericValue "92.367"^^xsd:float ;
+                                           qudt:unit unit:KiloM
+                                         ] ;
+                  rdfs:seeAlso "https://en.wikipedia.org/wiki/Moreton_Island"^^xsd:anyURI ;
+                  skos:prefLabel "Moreton Island" .
+
+
+###  http://example.com/geo-demo/x1
+eg:x1 rdf:type owl:NamedIndividual ,
+               geo:SpatialObject ;
+      skos:prefLabel "Object X1" .
+
+
+###  http://example.com/geo-demo/x10
+eg:x10 rdf:type owl:NamedIndividual ,
+                geo:Feature ;
+       geo:hasArea [ qudt:numericValue 8.7 ;
+                     qudt:unit unit:HA
+                   ] ;
+       geo:hasBoundingBox [ geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4326> POLYGON ((149.060 -35.236, 149.060 -35.236)))"^^geo:wktLiteral
+                          ] ;
+       geo:hasCentroid [ geo:asWKT "POINT (149.06017 -35.23612)"^^geo:wktLiteral
+                       ] ;
+       geo:hasDefaultGeometry [ geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4326> POLYGON ((149.0601 -35.2361, 149.0601 -35.2361)))"^^geo:wktLiteral
+                              ] ;
+       geo:hasGeometry [ geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4326> POLYGON ((149.06016 -35.23610, 149.06016 -35.23610)))"^^geo:wktLiteral
+                       ] ;
+       geo:hasLength [ qudt:numericValue 355 ;
+                       qudt:unit unit:M
+                     ] ;
+       geo:hasMetricArea "87000.0"^^xsd:double ;
+       geo:hasMetricLength "355.0"^^xsd:double ;
+       geo:hasMetricSpatialResolution "5.0"^^xsd:double ;
+       geo:hasMetricVolume "624432.0"^^xsd:double ;
+       geo:hasSpatialResolution [ qudt:numericValue 5 ;
+                                  qudt:unit unit:M
+                                ] ;
+       geo:hasVolume [ qudt:numericValue 624432 ;
+                       qudt:unit unit:M3
+                     ] ;
+       skos:preferredLabel "Feature X10" .
+
+
+###  http://example.com/geo-demo/x2
+eg:x2 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      skos:prefLabel "Feature X2" .
+
+
+###  http://example.com/geo-demo/x3
+eg:x3 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasGeometry [ geo:asWKT "POINT (141.0068201 -28.9911208)"^^geo:wktLiteral
+                      ] ;
+      skos:prefLabel "Feature X3" .
+
+
+###  http://example.com/geo-demo/x4
+eg:x4 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasGeometry [ geo:asWKT "POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))"^^geo:wktLiteral
+                      ] ;
+      geo:hasMetricArea "89000.0"^^xsd:double ;
+      skos:prefLabel "Feature X4" .
+
+
+###  http://example.com/geo-demo/x5
+eg:x5 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasArea [ qudt:numericValue "220000.0"^^xsd:double ;
+                    qudt:unit unit:AC
+                  ] ;
+      geo:hasGeometry [ geo:asWKT "POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))"^^geo:wktLiteral
+                      ] ;
+      skos:prefLabel "Feature X5" .
+
+
+###  http://example.com/geo-demo/x6
+eg:x6 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasGeometry [ geo:asWKT "POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))"^^geo:wktLiteral ;
+                        rdfs:comment "Unofficial boundary as actually used by everyone" ;
+                        rdfs:label "Unofficial boundary"
+                      ] ,
+                      [ geo:asWKT "POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))"^^geo:wktLiteral ;
+                        rdfs:comment "Official boundary from the Department of Xxx" ;
+                        rdfs:label "Official boundary"
+                      ] ;
+      skos:prefLabel "Feature X6" .
+
+
+###  http://example.com/geo-demo/x7
+eg:x7 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasGeometry [ geo:asWKT "POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))"^^geo:wktLiteral ;
+                        geo:hasMetricSpatialResolution "100.0"^^xsd:double
+                      ] ,
+                      [ geo:asWKT "POINT (141.0068201 -28.9911208)"^^geo:wktLiteral ;
+                        geo:hasMetricSpatialResolution "5.0"^^xsd:double
+                      ] ;
+      skos:prefLabel "Feature X7" .
+
+
+###  http://example.com/geo-demo/x8
+eg:x8 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasCentroid [ geo:asWKT "POINT (149.06017784 -35.23612321)"^^geo:wktLiteral
+                      ] ;
+      geo:hasGeometry [ geo:asWKT "POLYGON (((149.06016 -35.23610, 149.06062 -35.23604, 149.06016 -35.23610)))"^^geo:wktLiteral
+                      ] ;
+      skos:prefLabel "Feature X8" .
+
+
+###  http://example.com/geo-demo/x9
+eg:x9 rdf:type owl:NamedIndividual ,
+               geo:Feature ;
+      geo:hasGeometry eg:x-geo ;
+      skos:prefLabel "Feature X9" .
+
+
+###  http://example.com/geo-demo/x9-geo
+eg:x9-geo rdf:type owl:NamedIndividual ,
+                   geo:Geometry ;
+          geo:asWKT "POINT (141.0068201 -28.9911208)"^^geo:wktLiteral ;
+          geo:hasMetricArea "87000.0"^^xsd:double .
+
+
+###  http://example.com/geo-demo/y
+eg:y rdf:type owl:NamedIndividual ,
+              geo:Geometry ;
+     skos:prefLabel "Geometry Y" .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

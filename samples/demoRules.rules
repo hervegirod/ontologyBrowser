@@ -1,0 +1,3 @@
+[validationIndiv2: (?v rb:validation on()) (?X owl:disjointWith ?Y) ->
+  [validationIndiv: (?I rb:violation error('conflict', 'Individual a member of disjoint classes', ?X, ?Y))
+        <- (?I rdf:type ?X), (?I rdf:type ?Y) noValue(?T rb:prototype ?I)] ]
